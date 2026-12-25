@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>잔향 · 곡 선택</title>
 <style>
 *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-*{box-sizing:border-box}body{margin:0;background:#0a1521;color:#e9f1f8;font:15px/1.55 "Malgun Gothic",sans-serif}main{max-width:1500px;margin:auto;padding:20px 3vw}header,nav,footer,#keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font:normal 34px Georgia}small,a{color:#8ad9c5;letter-spacing:1px}button{background:#192c40;border:1px solid #3a5168;border-radius:9px;color:inherit;font:inherit;padding:9px 15px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled){border-color:white}#wrap{overflow-x:auto;scrollbar-color:#507078 #112233;background:radial-gradient(ellipse at 45% 44%,#1f3447,#101f31);border:1px solid #2d4459;border-radius:16px;margin:12px 0}svg{display:block;width:100%;min-width:900px}g[role]{cursor:pointer}g[role]:hover .node,g[role]:focus .node{stroke:white;stroke-width:4}.hit .node{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 8px #fff)}.fault{opacity:1!important;stroke:#ff4666!important;stroke-width:9!important;filter:drop-shadow(0 0 5px #fe3655)}rect.fault{stroke-width:3!important}#keys button{width:47px;color:#102030;font-weight:bold;font-size:18px;padding:7px}#keys .on{outline:2px solid white;outline-offset:2px}#quick{margin-left:auto}#play{background:#94ebce;color:#132333;font-weight:bold;margin-left:0}#msg{color:#ffe1a3;min-height:26px;margin:10px 0}p,footer{color:#afc4d6}footer{font-size:13px;justify-content:space-between}p{margin:10px 0}.row{display:flex;gap:20px;flex-wrap:wrap}label{cursor:pointer}input{accent-color:#94ebce}#track{height:3px;background:#29415a}#bar{height:100%;background:#94ebce;width:0}summary{cursor:pointer}details{font-size:14px;color:#bdcede;margin:10px 0}.clocks{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:12px;color:#acbfd2}
+*{box-sizing:border-box}body{margin:0;background:#0a1521;color:#e9f1f8;font:15px/1.55 "Malgun Gothic",sans-serif}main{max-width:1500px;margin:auto;padding:20px 3vw}header,nav,footer,#keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font:normal 34px Georgia}small,a{color:#8ad9c5;letter-spacing:1px}button{background:#192c40;border:1px solid #3a5168;border-radius:9px;color:inherit;font:inherit;padding:9px 15px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled){border-color:white}#wrap{overflow-x:auto;scrollbar-color:#507078 #112233;background:radial-gradient(ellipse at 45% 44%,#1f3447,#101f31);border:1px solid #2d4459;border-radius:16px;margin:12px 0}svg{display:block;width:100%;min-width:900px}g[role]{cursor:pointer}g[role]:hover .node,g[role]:focus .node{stroke:white;stroke-width:4}.hit .node{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 8px #fff)}.fault{opacity:1!important;stroke:#ff4666!important;stroke-width:9!important;filter:drop-shadow(0 0 5px #fe3655)}rect.fault{stroke-width:3!important}#keys button{width:47px;color:#102030;font-weight:bold;font-size:18px;padding:7px}#keys .on{outline:2px solid white;outline-offset:2px}#play{background:#94ebce;color:#132333;font-weight:bold;margin-left:0}#msg{color:#ffe1a3;min-height:26px;margin:10px 0}p,footer{color:#afc4d6}footer{font-size:13px;justify-content:space-between}p{margin:10px 0}.row{display:flex;gap:20px;flex-wrap:wrap}label{cursor:pointer}input{accent-color:#94ebce}#track{height:3px;background:#29415a}#bar{height:100%;background:#94ebce;width:0}summary{cursor:pointer}details{font-size:14px;color:#bdcede;margin:10px 0}.clocks{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:12px;color:#acbfd2}
 .clocks time{font:600 15px/1.2 ui-monospace,monospace;color:#ecf6ff;letter-spacing:.02em}
 #clockWarning{color:#ffc280}
 #library header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -62,7 +62,7 @@
 <div id="msg" aria-live="polite"></div>
 <div id="keys"></div>
 <button id="refine" aria-keyshortcuts="S" title="빈 원에는 가능한 색을 채우고, 후보가 있으면 불가능한 색만 뺍니다."><kbd>S</kbd> 후보 정리</button>
-<nav><button id="undo">↶ 취소</button><button id="overview">전체 보기</button><button id="quick">검사</button><button id="play">▶ 재생 · 검사</button></nav>
+<nav><button id="undo">↶ 취소</button><button id="overview">전체 보기</button><button id="play" aria-keyshortcuts="Space">검사</button><button id="halt" hidden aria-keyshortcuts="Escape" title="소리만 정지 (Esc)">■ 정지 · Esc</button></nav>
 <div id="track"><div id="bar"></div></div>
 <footer id="credit"></footer></aside>
 <dialog id="manual" aria-labelledby="ruleTitle"><form method="dialog"><button autofocus style="float:right">닫기</button></form><h2 id="ruleTitle">퍼즐 규칙</h2><p>Q · W · E · R · T 순서로 색을 선택합니다. 마우스를 올린 원이 없으면 클릭해 둔 원에 입력됩니다.</p><b>S　후보 정리</b><p>빈 원에는 이웃과 그룹에 한 색으로 확정된 정보만 반영합니다. 이미 색이 있으면 불가능한 색만 뺍니다. 취소로 되돌릴 수 있습니다.</p>
@@ -72,8 +72,8 @@
 <svg viewBox="0 0 300 38" style="min-width:0;width:100%;max-width:300px" aria-hidden="true"><path d="M20 19H280" stroke="#ffbb65" stroke-width="4"/><circle cx="20" cy="19" r="13" fill="#ff9381" data-color="1"/><circle cx="85" cy="19" r="13" fill="#ffdc72" data-color="2"/><circle cx="150" cy="19" r="13" fill="#69e1bd" data-color="3"/><circle cx="215" cy="19" r="13" fill="#8abaff" data-color="4"/><circle cx="280" cy="19" r="13" fill="#d5a4ff" data-color="5"/></svg>
 2·1·1·1　한 색만 두 번
 <svg viewBox="0 0 300 38" style="min-width:0;width:100%;max-width:300px" aria-hidden="true"><path d="M20 19H280" stroke="#82ddfe" stroke-width="4"/><circle cx="20" cy="19" r="13" fill="#ff9381" data-color="1"/><circle cx="85" cy="19" r="13" fill="#8abaff" data-color="4"/><circle cx="150" cy="19" r="13" fill="#ff9381" data-color="1"/><circle cx="215" cy="19" r="13" fill="#69e1bd" data-color="3"/><circle cx="280" cy="19" r="13" fill="#ffdc72" data-color="2"/></svg>
-<b>한 원에 한 색으로 확정</b><p>여러 색을 선택해 후보를 메모할 수 있습니다. 다시 누르면 빠집니다. 후보가 여러 개인 원은 소리가 나지 않습니다. F 또는 Delete 키로 마우스가 가리키는 원을 비웁니다. 이번 단계의 모든 원을 한 색씩 확정한 뒤 검사하세요.</p>
-<p>빈 곳을 좌클릭한 채 끌어 이동하고 휠로 확대하거나 축소합니다. 빛나는 흰 점에서 재생이 시작됩니다.</p><b>검사</b>　소리 없이 즉시 판정<br><b>재생 · 검사</b>　음악을 들으며 판정</dialog></main>
+<b>한 원에 한 색으로 확정</b><p>여러 색을 선택해 후보를 메모할 수 있습니다. 다시 누르면 빠집니다. 검사할 때 빈 원과 후보가 여러 개인 원은 가느다란 소리로 들립니다. F 또는 Delete 키로 마우스가 가리키는 원을 비웁니다. 이번 단계의 모든 원을 한 색씩 확정한 뒤 검사하세요.</p>
+<p>빈 곳을 좌클릭한 채 끌어 이동하고 휠로 확대하거나 축소합니다. 빛나는 흰 점에서 재생이 시작됩니다.</p><b>검사 · Space</b><p>충돌과 미완성 원을 모두 표시하고, 연주 순서상 첫 문제 주변을 4초간 들려줍니다. 통과하면 지금까지 완성한 악기가 처음부터 연주됩니다. 재생 중에도 다음 단계를 풀 수 있습니다. 정지 버튼이나 Esc로 소리만 멈춥니다.</p></dialog></main>
 <div hidden id="show"><canvas id="night"></canvas></div>
 <style>
 body{background:#091522;overflow:hidden}
@@ -91,7 +91,9 @@ h1{font-size:clamp(21px,1.8vw,30px);letter-spacing:-1px;font-family:inherit;font
 #keys,nav{display:grid;gap:8px;grid-template-columns:repeat(5,1fr);margin:0}
 #keys button{width:auto;min-width:0;padding:10px 0;font-size:16px}
 nav{grid-template-columns:1fr 1fr}nav button{padding:11px 3px;font-size:14px}
-#quick{margin:0}#play{margin:0}#msg{font-size:13px;margin:0}#track{margin:0}
+#play{margin:0;grid-column:1/-1}nav:has(#halt:not([hidden])) #play{grid-column:auto}#halt{font-size:13px;color:#ffe3c2;padding-inline:2px}#halt[hidden]{display:none}
+#board .pending>.node{stroke:#ffbf68;stroke-width:5;stroke-dasharray:9 4}
+#board .pending>.cross{stroke:#ffbf68}#msg{font-size:13px;margin:0}#track{margin:0}
 details{position:relative;margin:0}summary{list-style:none;padding:3px 9px;color:#bcd0db;letter-spacing:3px}
 .preferences{border-top:1px solid #334557;padding-top:12px;display:grid;gap:10px;font-size:14px}
 .preferences label,.settingsRow,.volumeRow{display:flex;align-items:center;gap:8px}
@@ -348,7 +350,7 @@ const playLog=(()=>{
    }
   }catch{}
   runs.forEach(r=>records.set(r.id,r))
-  const lines=[['플레이 ID','곡 선택명','난이도(별)','단계','시도','입력 노드 수','상태','시작(UTC)','종료(UTC)','시도 시간(초)','재생 제외 시간(초)','재생 시간(초)','곡 누적 시간(초)','일반 검사','재생 검사','검사 실패','수동 변경','취소','후보 정리','정답 채우기']]
+  const lines=[['플레이 ID','곡 선택명','난이도(별)','단계','시도','입력 노드 수','상태','시작(UTC)','종료(UTC)','시도 시간(초)','재생 제외 시간(초)','재생 시간(초)','곡 누적 시간(초)','검사','이전 버전 재생 검사','검사 실패','수동 변경','취소','후보 정리','정답 채우기']]
   const sec=n=>(n/1000).toFixed(2)
   for(const r of [...records.values()].sort((a,b)=>a.id.localeCompare(b.id))){
    let sum=0
@@ -677,7 +679,7 @@ function groupPossible(g,k){
  return can(0,[])
 }
 function hoverAt(e){
- if(playing||e.pointerType==='touch')return clearHover()
+ if(e.pointerType==='touch')return clearHover()
  const hit=e.target.closest('[data-hover]')
  if(!hit)return clearHover()
  const key=hit.dataset.hover
@@ -763,7 +765,7 @@ $('tools').onclick=e=>{if(e.target.tagName==='BUTTON')$('tools').open=false}
 $('wrap').onpointerdown=()=>$('tools').open=false
 b.onpointerleave=clearHover;b.onpointercancel=clearHover
 b.onwheel=e=>{clearHover();
-if(done&&!$('show').hidden)return
+
 e.preventDefault();let r=b.getBoundingClientRect(),scale=Math.min(r.width/cam[2],r.height/cam[3])
 zoom(e.deltaY>0?1.15:.87,.5+(e.clientX-r.left-r.width/2)/(cam[2]*scale),.5+(e.clientY-r.top-r.height/2)/(cam[3]*scale))
 }
@@ -790,7 +792,7 @@ function spentClues(){
  for(const [id,ns] of pinTargets)if(visible(id)&&ns.every(i=>single(i)&&!conflict(i,id)))pins.add(id)
  return {groups,pins}
 }
-let checkedGroups=new Set()
+let checkedGroups=new Set(),reported=[],pending=[]
 function flagIssue(r){
  if(r.type==='연결'){document.querySelectorAll(r.q).forEach(el=>el.classList.add('fault'));return}
  checkedGroups.add(r.k)
@@ -816,7 +818,7 @@ const groupFade=k=>spent.groups[k]&&k!==marked?' spent':''
 const pinFade=i=>spent.pins.has(i)?' spent':''
 clearHover()
 layout()
-const b=$('board'),near=new Set(edges.filter(([i,j])=>visible(i)&&visible(j)&&(i===sel||j===sel)).flat()),focus=!playing&&!done
+const b=$('board'),near=new Set(edges.filter(([i,j])=>visible(i)&&visible(j)&&(i===sel||j===sel)).flat()),focus=!done
 setCam(...cam)
 let s=''
 for(let k=0;k<phase;k++){
@@ -845,6 +847,10 @@ if(!z.length)s+='<path class="cross" d="M-10 0H10 M0 -10V10"/>'
 if(z.length>1)z.forEach((u,k)=>{let t=k*2*Math.PI/z.length+(z.length===2?Math.PI:-Math.PI/2);s+='<circle cx="'+14*Math.cos(t)+'" cy="'+14*Math.sin(t)+'" r="'+(z.length<4?8:6.8)+'" fill="'+C[u]+'"/>'})
 s+='</g>'})
 b.innerHTML=s+rays();controls()
+pending=pending.filter(i=>visible(i)&&v[i].length!==1)
+for(const i of pending)$('n'+i).classList.add('pending')
+reported=reported.filter(r=>r.type==='그룹'?!groupPossible(G[r.k],r.k):conflict(...r.ids))
+reported.forEach(flagIssue)
 for(let k of checkedGroups){
  if(!G[k].every(visible)||groupPossible(G[k],k))checkedGroups.delete(k)
  else flagIssue({k,q:'.g'+k,type:'그룹'})
@@ -855,13 +861,13 @@ let layer=''
 for(let k=0;k<phase;k++)layer+='<g id="flow'+k+'" pointer-events="none" visibility="hidden"><line stroke="#fff7ba" stroke-width="8" stroke-linecap="round"/><circle r="25" fill="#ffec824d"/><circle r="11" fill="#fffcea"/></g>'
 return layer
 }
-function flow(t){
-for(let k=0;k<phase;k++){
+function flow(t,layers=phase){
+for(let k=0;k<layers;k++){
 const p=paths[k],g=$('flow'+k)
 if(!g?.children)continue
 const z=p.findIndex(i=>P[i][0]>t),tail=z<0?p.length:z
 let i=p[tail-1],j=p[tail]
-if(i!==undefined)$('n'+i).classList.toggle('hit',t-P[i][0]<.68&&v[i].length===1)
+
 if(j===undefined||t< -1.7){g.setAttribute('visibility','hidden');continue}
 let [x,y]=i===undefined?center:coords[i],u=i===undefined?-1.7:P[i][0],f=(t-u)/(P[j][0]-u),r=Math.max(0,f-.40),dx=X(j)-x,dy=Y(j)-y
 g.setAttribute('visibility','visible')
@@ -870,19 +876,19 @@ line.setAttribute('x1',x+dx*r);line.setAttribute('y1',y+dy*r);line.setAttribute(
 for(let o of [halo,spark]){o.setAttribute('cx',x+dx*f);o.setAttribute('cy',y+dy*f)}
 }}
 
-function controls(){ $('refine').disabled=playing||!editable(sel); $('fillAnswer').disabled=playing||done; $('quick').disabled=playing||done;
+function controls(){ $('halt').hidden=!playing||done; $('refine').disabled=!editable(sel); $('fillAnswer').disabled=done;
 busOrder.forEach((bus,k)=>{let m=$('m'+bus),hide=!instruments.slice(0,phase).includes(k);m.parentElement.hidden=hide;m.disabled=hide})
 
 $('steps').textContent=done?(piece?'완성':'완성　·　16마디'):phase+' / '+stages+'　·　'+names[instruments[phase-1]]+'　·　'+paths[phase-1].filter(i=>!given.has(i)).length+'개'
-$('keys').innerHTML=all.map(c=>'<button aria-keyshortcuts="'+L[c]+'" style="background:'+C[c]+';color:'+(assist.checked&&c===4?'white':'#081421')+'" class="'+(v[sel].includes(c)?'on':'')+'" onclick="toggle('+c+')" '+(playing||!editable(sel)||!allowed(sel).includes(c)?'disabled':'')+'>'+L[c]+'</button>').join('')
-$('keys').innerHTML+='<button id="erase" title="비우기 (F)" aria-label="선택한 원 비우기" aria-keyshortcuts="F" '+(playing||!editable(sel)||!v[sel].length?'disabled':'')+'><strong>F</strong>비우기</button>'
+$('keys').innerHTML=all.map(c=>'<button aria-keyshortcuts="'+L[c]+'" style="background:'+C[c]+';color:'+(assist.checked&&c===4?'white':'#081421')+'" class="'+(v[sel].includes(c)?'on':'')+'" onclick="toggle('+c+')" '+(!editable(sel)||!allowed(sel).includes(c)?'disabled':'')+'>'+L[c]+'</button>').join('')
+$('keys').innerHTML+='<button id="erase" title="비우기 (F)" aria-label="선택한 원 비우기" aria-keyshortcuts="F" '+(!editable(sel)||!v[sel].length?'disabled':'')+'><strong>F</strong>비우기</button>'
 $('erase').onclick=()=>change([])
-$('undo').disabled=playing||!past.length||done;$('play').textContent=playing?'■ 정지':done?'▶ 완성곡 듣기':'▶ 재생 · 검사'}
-function mark(k){if(!playing){marked=marked==k?-1:k;draw()}}
-function pick(i){marked=-1;if(!playing&&editable(i)){sel=i;draw()}}
+$('undo').disabled=!past.length||done;$('play').textContent=done?(playing?'■ 정지':'▶ 완성곡 듣기'):'검사'}
+function mark(k){marked=marked==k?-1:k;draw()}
+function pick(i){marked=-1;if(editable(i)){sel=i;draw()}}
 function change(z,i=sel,manual=true){
  if(!z.length&&!v[i].length)return
- if(playing||!editable(i))return
+ if(!editable(i))return
  if(manual)playLog.count("edits")
  const pos=pointer
  past.push([i,v[i],null,sel])
@@ -898,7 +904,7 @@ function toggle(c,i=sel){
 // A single, local deduction from the visible board. Ignore the target's old
 // value while checking its peers, then narrow only the user's existing notes.
 function refineCandidates(i){
- if(playing||!editable(i))return
+ if(!editable(i))return
  playLog.count('hints')
  // Use only the colors shown in this node's neighbor and group summaries.
  const excluded=new Set()
@@ -923,7 +929,7 @@ function refineCandidates(i){
 const keyboardNode=()=>hoverKey.startsWith('0:')?Number(hoverKey.slice(2)):sel
 $('undo').onclick=()=>{if(past.length){playLog.count('undo');let t=past.pop();sel=t[3]??t[0];if(t[2])v=t[2];else v[t[0]]=t[1];draw();$('msg').textContent=''}}
 $('fillAnswer').onclick=()=>{
- if(playing||done||!v.some((_,i)=>editable(i)&&!correct(i)))return
+ if(done||!v.some((_,i)=>editable(i)&&!correct(i)))return
  playLog.count('answers')
  past.push([sel,null,v.slice()])
  v=v.map((z,i)=>editable(i)?target(i).slice():z)
@@ -935,7 +941,7 @@ const inputCount=()=>paths[phase-1].filter(i=>!given.has(i)).length
 function resetPuzzle(whole){
  if(!confirm(whole?'이 곡을 첫 단계부터 다시 풀까요?':'현재 단계만 다시 풀까요? 이전 단계는 유지됩니다.'))return
  if(playing)stop()
- checkedGroups.clear()
+ checkedGroups.clear();reported=[];pending=[]
  playLog.finish(whole?'곡 초기화':'단계 초기화')
  const fresh=initial()
  if(whole){phase=1;v=fresh}
@@ -950,9 +956,10 @@ $('resetStage').onclick=()=>resetPuzzle(false)
 $('restart').onclick=()=>resetPuzzle(true)
 function inspect(){
 let issues=[],missing=false,extra=false
-for(let [i,j] of edges)if(visible(i)&&visible(j)&&conflict(i,j))issues.push({at:Math.max(P[i][0],P[j][0]),q:'#e'+i+'-'+j,type:'연결'})
+const earliest=ids=>Math.min(...ids.filter(editable).map(i=>P[i][0]))
+for(let [i,j] of edges)if(visible(i)&&visible(j)&&conflict(i,j))issues.push({ids:[i,j],at:earliest([i,j]),q:'#e'+i+'-'+j,type:'연결'})
 G.forEach((g,k)=>{if(!g.every(visible))return
-if(!groupPossible(g,k))issues.push({at:P[g[0]][0],q:'.g'+k,k,type:'그룹'})})
+if(!groupPossible(g,k))issues.push({at:earliest(g),q:'.g'+k,k,type:'그룹'})})
 P.forEach((_,i)=>{if(visible(i)&&!d[i]){if(!v[i].length)missing=true;else if(v[i].length>1)extra=true}})
 return {issues,missing,extra}}
 let concert
@@ -1153,100 +1160,168 @@ $('show').hidden=false;document.body.classList.add('concert')
 $('wrap').scrollLeft=0;$('wrap').scrollTop=0
 let previous=-1
 
-function animate(){if(id!==run)return;let dt=ctx.currentTime-t0;paint(dt,beat);flow(dt/beat);let pos=Math.floor(dt/beat*4)/4;if(pos!==previous){previous=pos;P.forEach(([t],i)=>{if(!d[i])$("n"+i).classList.toggle("hit",t===pos)})}if(dt<64*beat+3)requestAnimationFrame(animate);else{stop()}}
+function animate(){if(id!==run)return;let dt=ctx.currentTime-t0;$('bar').style.width=Math.max(0,Math.min(100,100*dt/(64*beat)))+'%';paint(dt,beat);flow(dt/beat);let pos=Math.floor(dt/beat*4)/4;if(pos!==previous){previous=pos;P.forEach(([t],i)=>{if(!d[i])$("n"+i).classList.toggle("hit",t===pos)})}if(dt<64*beat+3)requestAnimationFrame(animate);else{stop()}}
 animate()
 }
 
 function mix(){if(buses)buses.forEach((b,k)=>b.gain.setTargetAtTime($('m'+k).checked?1:0,ctx.currentTime,.009))}
 for(let i=0;i<6;i++)$('m'+i).onchange=mix
-function stop(){playLog.audio(false);run++;closeShow();if(buses)buses.forEach(b=>b.disconnect());playing=false;draw();$('bar').style.width='0%';$('msg').textContent=done?'완성 · '+reveal:''}
-
+let previewTimeout
+function stop(){
+ if(previewTimeout!=null){clearTimeout(previewTimeout);previewTimeout=null}
+ playLog.audio(false);run++;closeShow()
+ if(buses)buses.forEach(b=>b.disconnect())
+ buses=null;playing=false
+ $('bar').style.width='0%'
+ for(let k=0;k<phase;k++)$('flow'+k)?.setAttribute('visibility','hidden')
+ document.querySelectorAll('#board .hit').forEach(n=>n.classList.remove('hit'))
+ controls()
+}
 function goNext(){
-playLog.finish('단계 완료')
-marked=-1;const prevPhase=phase++
-playLog.attempt(phase,inputCount())
-past=[]
-sel=first(phase)
-overview()
-$('msg').textContent=''
-$('bar').style.width='0%'
-const toast=$('passed')
-toast.classList.remove('pop')
-toast.textContent='✓　'+prevPhase+'단계 완료'
-void toast.offsetWidth
-toast.classList.add('pop')
-$('n'+sel).classList.add('arrive')
+ playLog.finish('단계 완료')
+ marked=-1;const prevPhase=phase++
+ playLog.attempt(phase,inputCount())
+ past=[];sel=first(phase)
+ overview()
+ $('msg').textContent=''
+ const toast=$('passed')
+ toast.classList.remove('pop')
+ toast.textContent='✓　'+prevPhase+'단계 완료'
+ void toast.offsetWidth
+ toast.classList.add('pop')
+ $('n'+sel).classList.add('arrive')
 }
 function finishCheck({issues,missing,extra}){
-playLog.audio(false)
-if(issues.length||missing||extra)playLog.count('failures')
-let wrap=$('wrap')
-playing=false;checkedGroups.clear();draw();issues.forEach(flagIssue)
-if(extra||missing||issues.length){
-let count=type=>issues.filter(r=>r.type==type).length
-$('msg').textContent=[count('그룹')?'그룹 충돌 '+count('그룹')+'곳':'',count('연결')?'연결 충돌 '+count('연결')+'곳':'',extra?'여러 색이 남은 원을 한 색으로 확정하세요.':'',missing?'빈 원이 있습니다.':''].filter(Boolean).join('　·　')
-if(issues.length){
-let el=$('board').querySelector?.(issues[0].q)
-if(el){let box=el.getBBox();setCam(box.x+box.width/2,box.y+box.height/2,Math.max(1200,box.width*2),Math.max(660,box.height*2))}
+ const unfinished=paths[phase-1].filter(i=>v[i].length!==1)
+ checkedGroups.clear();reported=issues.slice();pending=unfinished.filter(i=>v[i].length>1)
+ if(issues.length||missing||extra){
+  playLog.count('failures')
+  const count=type=>issues.filter(r=>r.type===type).length
+  $('msg').textContent=[count('그룹')?'그룹 충돌 '+count('그룹')+'곳':'',count('연결')?'연결 충돌 '+count('연결')+'곳':'',unfinished.length?'미완성 '+unfinished.length+'개':''].filter(Boolean).join('　·　')
+  draw()
+  return Math.min(...issues.map(r=>r.at),...unfinished.map(i=>P[i][0]))
+ }
+ if(phase<stages)goNext()
+ else{
+  playLog.finish('곡 완료');done=true;past=[];marked=-1
+  if(piece)$('credit').textContent=reveal;else $('credit').innerHTML='<a target="_blank" href="https://commons.wikimedia.org/wiki/File:Jingle_bells.gif">J. Pierpont · Jingle Bells · 공개 악보 ↗</a>'
+  $('msg').textContent='완성'
+  overview()
+ }
+ return null
 }
-}else if(phase<stages){
-goNext()
-}
-else{playLog.finish('곡 완료');done=true;if(piece)$('credit').textContent=reveal;past=[];draw();$('msg').textContent='완성';}controls()}
-
 $('rules').onclick=()=>$('manual').showModal()
-$('quick').onclick=()=>{if(!playing&&!done){playLog.count('checks');$('bar').style.width='0%';finishCheck(inspect())}}
 async function play(){
-if(playing)return
-checkedGroups.clear();playing=true;drag=null;overview();let id=++run
-try{ctx=context??=new AudioContext();await ctx.resume();if(id!=run)return
-buses=Array.from({length:6},(_,k)=>{let b=ctx.createGain(),pan=ctx.createStereoPanner();pan.pan.value=[-.09,.08,.32,-.34,0,.13][k];b.gain.value=$('m'+k).checked?1:0;b.connect(pan);pan.connect(output());return b})
-let {issues,missing,extra}=inspect(),beat=piece?.speed??.325,end=span()*16,t0=ctx.currentTime+.59
-playLog.count('plays')
-if(phase===stages&&!issues.length&&!missing&&!extra){playLog.finish('곡 완료');done=true;past=[];draw();if(piece)$('credit').textContent=reveal;else $('credit').innerHTML='<a target="_blank" href="https://commons.wikimedia.org/wiki/File:Jingle_bells.gif">J. Pierpont · Jingle Bells · 공개 악보 ↗</a>';return finale(id)}
-playLog.audio(true)
+ if(playing)stop()
+ const layers=phase,beat=piece?.speed??.325
+ const snapshot=v.slice()
+ let at=null
+ if(!done){
+  playLog.count('checks')
+  at=finishCheck(inspect())
+ }else overview()
+ const preview=at!==null
+ const duration=preview?Math.min(64,4/beat):64
+ const playable=([,k],i)=>k<layers&&!d[i]&&snapshot[i].length===1
+ let from=preview?Math.max(0,Math.min(64-duration,at-duration/2)):0
+ if(preview){
+  const notes=P.filter(playable)
+  if(!notes.length)return
+  if(!notes.some(([t])=>t>=from&&t<from+duration)){
+   const nearest=notes.reduce((a,b)=>Math.abs(b[0]-at)<Math.abs(a[0]-at)?b:a)
+   from=Math.min(nearest[0],64-duration)
+  }
+ }
+ const end=from+duration
+ const audible=([t,k],i)=>playable(P[i],i)&&t<end&&t+schedule[i].length>from
+ const id=++run
+ playing=true;controls()
+ try{
+ if(context?.state==='closed'){context=null;outputGain=null}
+ ctx=context??=new AudioContext()
+ const resume=ctx.resume()
+ if(ctx.state==='suspended'||ctx.state==='interrupted'){
+  await Promise.race([resume,new Promise(resolve=>setTimeout(resolve,1200))])
+  if(id!==run)return
+  if(ctx.state!=='running'){
+   stop();$('msg').textContent+='  브라우저에서 소리 재생이 중지됐습니다. 소리 권한을 확인해 주세요.';return
+  }
+ }else await resume
+ if(id!==run)return
+ if(!gainLevel()||(!done&&!instruments.slice(0,layers).some(k=>$('m'+busOrder[k]).checked))){
+  $('msg').textContent+=!gainLevel()?'  음량이 0%입니다.':'  재생할 악기가 모두 꺼져 있습니다.'
+ }
+ if(done)return finale(id)
+ if(preview){
+  playLog.audio(true)
+  previewTimeout=window.setTimeout?.(()=>{if(id===run&&playing)stop()},duration*beat*1000+250)
+ }
+ buses=Array.from({length:6},(_,k)=>{let b=ctx.createGain(),pan=ctx.createStereoPanner();pan.pan.value=[-.09,.08,.32,-.34,0,.13][k];b.gain.value=$('m'+k).checked?1:0;b.connect(pan);pan.connect(output());return b})
+ const t0=ctx.currentTime+.06,limit=t0+duration*beat
+ const boost=layers===1?2.1:layers===2?1.45:1
+ P.forEach(([t,k],i)=>{
+ if(!audible(P[i],i))return
+ const detune=snapshot[i][0]===a[i]?1:.86
+ let when=t0+Math.max(0,t-from)*beat,len=schedule[i].length*beat
+ let f=440*2**((schedule[i].note-69)/12)*detune
+ function voice(bus,mul,amp,attack,decay,type='sine',cents=0){
+  let finish=Math.min(limit,when+decay)
+  if(finish-when<.005)return
+  let o=ctx.createOscillator(),g=ctx.createGain()
+  o.type=type;o.frequency.value=f*mul;o.detune.value=cents
+  g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(amp*boost,when+Math.min(attack,(finish-when)*.4));g.gain.exponentialRampToValueAtTime(.0001,finish)
+  o.connect(g);g.connect(buses[bus]);o.start(when);o.stop(finish+.01)
+ }
+ if(piece){
+  k=instruments[k]
+  const events=schedule[i].events
+  events.forEach(([start,note],j)=>{
+   const next=events[j+1]?.[0]??(t+schedule[i].length)
+   if(start>=end||next<=from)return
+   when=t0+(Math.max(start,from)-from)*beat
+   len=(next-Math.max(start,from))*beat
+   f=440*2**((note-69)/12)*detune
+   const bus=busOrder[k],level=[.13,.09,.076,.062,.06,.15][k]
 
-$('msg').textContent=''
-P.forEach(([t,k],i)=>{if(!visible(i)||v[i].length!==1||d[i])return
-let when=t0+t*beat,len=schedule[i].length*beat
-let f=440*2**((schedule[i].note-69)/12)*(correct(i)?1:.86)
-function voice(bus,mul,amp,attack,decay,type='sine',detune=0){
-let o=ctx.createOscillator(),g=ctx.createGain(),finish=when+decay
-o.type=type;o.frequency.value=f*mul;o.detune.value=detune
-g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(amp,when+attack);g.gain.exponentialRampToValueAtTime(.0001,finish)
-o.connect(g);g.connect(buses[bus]);o.start(when);o.stop(finish+.01)}
-if(piece){
- k=instruments[k]
- let events=schedule[i].events
- events.forEach(([start,note],j)=>{
- when=t0+start*beat
- len=((events[j+1]?.[0]??(t+schedule[i].length))-start)*beat
- f=440*2**((note-69)/12)*(correct(i)?1:.86)
- let bus=busOrder[k],level=[.13,.09,.076,.062,.06,.15][k];if(bee&&k<5&&start<63)len*=k===4?.38:.69
- voice(bus,1,level,k===4?.003:.019,len*1.3,k===4?'sine':'triangle')
- voice(bus,2,level*.36,.008,k===4?.29:len*1.1)
- })
- return
- return
-}
-if(k===0){voice(4,.5,.10,.023,len*1.65);voice(4,1,.031,.009,len*.93)}
+   if(k===0){voice(bus,2,.056,.018,len*1.22);voice(bus,3,.031,.01,len*.95)}
+   if(bee&&k<5&&start<63)len*=k===4?.38:.69
+   voice(bus,1,level,k===4?.003:.019,len*1.3,k===4?'sine':'triangle')
+   voice(bus,2,level*.36,.008,k===4?.29:len*1.1)
+  })
+  return
+ }
+
+if(k===0){voice(4,.5,.10,.023,len*1.65);voice(4,1,.062,.009,len*1.15);voice(4,2,.029,.008,len*.85)}
 if(k===1){voice(5,.25,.13,.004,.48);voice(5,.377,.06,.003,.32);voice(5,.495,.041,.003,.15);voice(5,2.13,.02,.002,.039)}
 if(k===2){voice(1,1,.084,.01,len*1.32,'triangle');voice(1,2,.017,.008,.56)}
 if(k===3)for(let det of [-5,5]){voice(3,1,.034,.09,len+.3,'triangle',det);voice(3,2,.012,.08,len+.16,'sine',det)}
 if(k===4){voice(2,2,.042,.003,1.16);voice(2,4.01,.009,.002,.45)}
 if(k===5){voice(0,1,.119,.006,len*1.45);voice(0,2,.042,.003,len*.96);voice(0,3,.018,.004,.22)}
-})
-function frame(){
-if(id!=run)return
-let t=(ctx.currentTime-t0)/beat
-$('bar').style.width=Math.max(0,Math.min(100,100*t/end))+'%'
-P.forEach(([s],i)=>{if(visible(i)&&!d[i])$('n'+i).classList.toggle('hit',v[i].length===1&&t>=s&&t<s+.68)})
-flow(t)
-for(let r of issues)if(t>=r.at&&!r.shown){r.shown=true;flagIssue(r);$('msg').textContent=r.type=='연결'?'연결 충돌　·　이웃한 두 원의 후보를 확인하세요.':'그룹 충돌　·　강조된 선 전체의 색 조합을 확인하세요.'}
-if(t<end){requestAnimationFrame(frame);return}
-finishCheck({issues,missing,extra})}
-frame()}catch(e){stop();$('msg').textContent='재생을 시작하지 못했습니다. 브라우저의 소리 권한을 확인해 주세요.';console.error(e)}}
-$('play').onclick=()=>playing?stop():play();document.onkeydown=e=>{if($('game').hidden)return;if($('manual').open||e.target?.tagName==='BUTTON'&&e.code==='Space')return;if(!$('show').hidden){if(e.key==='Escape'||e.code==='Space'){e.preventDefault();stop()}return}if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='KeyS'||e.key.toLowerCase()==='s'){e.preventDefault();if(!e.repeat)refineCandidates(keyboardNode());return}if(e.key==='Delete'||e.key==='Backspace'||e.code==='KeyF'||e.key.toLowerCase()==='f'){e.preventDefault();change([],keyboardNode());return}if(e.code=='Space'&&e.target.tagName!='INPUT'){e.preventDefault();if(!e.repeat)playing?stop():play()}else{let c=L.indexOf(/^Key[QWERT]$/.test(e.code)?e.code.slice(3):e.key.toUpperCase());if(c>0&&!e.repeat)toggle(c,keyboardNode())}}
+ })
+ function frame(){
+  if(id!==run)return
+  let elapsed=(ctx.currentTime-t0)/beat,t=from+elapsed
+  if(t>=end){stop();return}
+  $('bar').style.width=Math.max(0,100*elapsed/duration)+'%'
+  if(elapsed>=0){
+   for(let k=0;k<layers;k++)for(const i of paths[k]){
+    let start=Math.max(from,P[i][0])
+    $('n'+i).classList.toggle('hit',audible(P[i],i)&&t>=start&&t<start+.68)
+   }
+   flow(t,layers)
+  }
+  requestAnimationFrame(frame)
+ }
+ frame()
+ }catch(e){
+  if(id!==run)return
+  stop();$('msg').textContent+='  소리를 재생하지 못했습니다. 브라우저의 소리 권한을 확인해 주세요.';console.error(e)
+ }
+}
+$('play').onclick=()=>done&&playing?stop():play()
+
+$('halt').onclick=()=>{if(playing)stop()}
+document.onkeydown=e=>{if($('game').hidden)return;if(e.key==='Escape'&&playing&&!$('manual').open){e.preventDefault();stop();return}if($('manual').open||e.target?.tagName==='BUTTON'&&e.code==='Space')return;if(!$('show').hidden){if(e.key==='Escape'||e.code==='Space'){e.preventDefault();stop()}return}if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='KeyS'||e.key.toLowerCase()==='s'){e.preventDefault();if(!e.repeat)refineCandidates(keyboardNode());return}if(e.key==='Delete'||e.key==='Backspace'||e.code==='KeyF'||e.key.toLowerCase()==='f'){e.preventDefault();change([],keyboardNode());return}if(e.code=='Space'&&e.target.tagName!='INPUT'){e.preventDefault();if(!e.repeat)$('play').onclick()}else{let c=L.indexOf(/^Key[QWERT]$/.test(e.code)?e.code.slice(3):e.key.toUpperCase());if(c>0&&!e.repeat)toggle(c,keyboardNode())}}
 
 Object.assign(window,{mark,pick,toggle})
 if(saves[index]){
