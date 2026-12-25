@@ -53,10 +53,11 @@
 <div class="spacer"></div>
 <div id="msg" aria-live="polite"></div>
 <div id="keys"></div>
+<button id="refine" aria-keyshortcuts="S" title="빈 원에는 가능한 색을 채우고, 후보가 있으면 불가능한 색만 뺍니다."><kbd>S</kbd> 후보 정리</button>
 <nav><button id="undo">↶ 취소</button><button id="overview">전체 보기</button><button id="quick">검사</button><button id="play">▶ 재생 · 검사</button></nav>
 <div id="track"><div id="bar"></div></div>
 <footer id="credit"></footer></aside>
-<dialog id="manual" aria-labelledby="ruleTitle"><form method="dialog"><button autofocus style="float:right">닫기</button></form><h2 id="ruleTitle">퍼즐 규칙</h2><p>Q · W · E · R · T 순서로 색을 선택합니다. 마우스를 올린 원이 없으면 클릭해 둔 원에 입력됩니다.</p>
+<dialog id="manual" aria-labelledby="ruleTitle"><form method="dialog"><button autofocus style="float:right">닫기</button></form><h2 id="ruleTitle">퍼즐 규칙</h2><p>Q · W · E · R · T 순서로 색을 선택합니다. 마우스를 올린 원이 없으면 클릭해 둔 원에 입력됩니다.</p><b>S　후보 정리</b><p>빈 원에는 이웃과 그룹에 한 색으로 확정된 정보만 반영합니다. 이미 색이 있으면 불가능한 색만 뺍니다. 취소로 되돌릴 수 있습니다.</p>
 <b>이웃한 원은 서로 다른 색</b><p>흰 선과 색 선 모두 적용됩니다. 작은 육각형에서 점선으로 이어진 모든 원에는 그 색을 쓸 수 없습니다.</p><p id="hintRule">작은 테두리 안에 이미 채워진 색은 고정된 단서입니다.</p>
 <b>색 선 하나가 한 그룹</b><p>숫자는 각 색을 몇 번 쓰는지 나타냅니다. 순서와 선의 색은 자유입니다. 숫자판을 누르면 해당 그룹이 강조됩니다. 그룹은 한 단계 안에서만 이어집니다. 단계 사이의 흰 선에도 이웃 규칙이 적용됩니다.</p>
 1·1·1·1·1　다섯 색을 한 번씩
@@ -140,6 +141,8 @@ aside{position:relative;z-index:2;background:#091522}
 #board line.clash{stroke-width:11!important}
 
 #keys{grid-template-columns:repeat(5,minmax(0,1fr)) 1.45fr;gap:5px}
+#refine{display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 4px;font:inherit;font-size:14px;background:#142d3c;color:#b9f4e4}
+#refine kbd{border:1px solid #73abac;border-radius:5px;min-width:22px;font:bold 13px/20px system-ui;background:#0c202d}
 #keys #erase{color:#edf6ff;font-size:12px;line-height:1.15;padding:4px 0}
 #erase strong{display:block;font-size:15px}
 #board line.groupError{opacity:1;stroke-width:11;filter:drop-shadow(0 0 5px #ff365c)}
@@ -422,14 +425,33 @@ let path=levels[k-1].out[j].map(i=>offsets[k-1]+i).concat(l.map(i=>offset+i))
 edges.push([path[1],path[2]])
 })
 })
+edges.push(...[[1,31],[4,33],[8,36],[18,45],[4,36],[32,62],[35,64],[39,67],[49,76],[35,62],[63,93],[66,95],[70,98],[80,107],[86,112],[94,124],[97,126],[101,129],[111,138],[117,143],[125,155],[128,157],[132,160],[142,169],[148,174],[156,0],[159,2],[168,9],[173,14],[159,0]].filter(pair=>pair.every(i=>i<schedule.length)))
+// Only fixed neighbors already visible when this stage opens replace an exclusion.
+const exclusions=schedule.map(()=>new Set())
+for(const [u,w] of edges){
+ for(const [i,j] of [[u,w],[w,u]]){
+  if(starts[j]<starts[i]||starts[j]===starts[i]&&given.has(j))exclusions[i].add(a[j])
+ }
+}
+const pinSlots=[]
+let slot=0
 for(let [idx,[k,ns,c,p]] of pinData.entries()){if(k>=stages||config?.skip.includes(idx))continue
 ns=ns.filter(j=>!given.has(offsets[k]+j))
 if(!ns.length)continue
+const position=slot++
+ns=ns.filter(j=>{
+ const seen=exclusions[offsets[k]+j]
+ if(seen.has(c))return false
+ seen.add(c)
+ return true
+})
+if(!ns.length)continue
+pinSlots.push(position)
 let i=offsets[k]+ns[0],id=insert(P[i][0],k,c,...p,k+1);local[id]=p;a[id]=c
 pinTargets.set(id,ns.map(j=>offsets[k]+j))
 ns.forEach(j=>edges.push([offsets[k]+j,id]))
 }
-edges.push(...[[1,31],[4,33],[8,36],[18,45],[4,36],[32,62],[35,64],[39,67],[49,76],[35,62],[63,93],[66,95],[70,98],[80,107],[86,112],[94,124],[97,126],[101,129],[111,138],[117,143],[125,155],[128,157],[132,160],[142,169],[148,174],[156,0],[159,2],[168,9],[173,14],[159,0]].filter(pair=>pair.every(i=>i<schedule.length)))
+
 
 for(let [i,j] of edges)nodeLinks.add(edgekey(i,j))
 const initial=()=>d.map((c,i)=>c||given.has(i)?[a[i]]:[])
@@ -489,7 +511,7 @@ function layout(){
   const scale=index===1||index===4?1.16:1
   schedule.forEach((_,i)=>coords[i]=rotate(local[i],P[i][1]).map(v=>v*scale))
  }
- placement.pins.forEach((p,j)=>coords[schedule.length+j]=p)
+ pinSlots.forEach((pos,j)=>coords[schedule.length+j]=placement.pins[pos])
  groupInfo.push(...placement.labels)
  assignInks()
 }
@@ -608,6 +630,7 @@ function hoverAt(e){
 
 let drag=null
 function wire(){
+$('refine').onclick=()=>refineCandidates(sel)
 assist.onchange=()=>{
  try{localStorage.setItem('resonance.colorAssist',assist.checked?'on':'off')}catch{}
  C=updatePalette()
@@ -729,7 +752,7 @@ line.setAttribute('x1',x+dx*r);line.setAttribute('y1',y+dy*r);line.setAttribute(
 for(let o of [halo,spark]){o.setAttribute('cx',x+dx*f);o.setAttribute('cy',y+dy*f)}
 }}
 
-function controls(){ $('fillAnswer').disabled=playing||done; $('quick').disabled=playing||done;
+function controls(){ $('refine').disabled=playing||!editable(sel); $('fillAnswer').disabled=playing||done; $('quick').disabled=playing||done;
 busOrder.forEach((bus,k)=>{let m=$('m'+bus),hide=!instruments.slice(0,phase).includes(k);m.parentElement.hidden=hide;m.disabled=hide})
 
 $('steps').textContent=done?(piece?'완성':'완성　·　16마디'):phase+' / '+stages+'　·　'+names[instruments[phase-1]]+'　·　'+paths[phase-1].filter(i=>!given.has(i)).length+'개'
@@ -752,6 +775,30 @@ function change(z,i=sel){
 }
 function toggle(c,i=sel){
  if(allowed(i).includes(c))change(v[i].includes(c)?v[i].filter(x=>x!==c):[...v[i],c].sort(),i)
+}
+// A single, local deduction from the visible board. Ignore the target's old
+// value while checking its peers, then narrow only the user's existing notes.
+function refineCandidates(i){
+ if(playing||!editable(i))return
+ // Use only the colors shown in this node's neighbor and group summaries.
+ const excluded=new Set()
+ for(const [u,w] of edges){
+  const j=u===i?w:w===i?u:-1
+  if(j>=0&&visible(j)&&v[j].length===1)excluded.add(v[j][0])
+ }
+ const limits=[]
+ G.forEach((g,k)=>{
+  if(!g.includes(i)||!g.every(visible))return
+  const fixed=g.filter(j=>j!==i&&v[j].length===1).map(j=>v[j][0])
+  limits.push({used:new Set(fixed),slots:g.length-1-fixed.length,required:types[k]})
+ })
+ const remaining=(v[i].length?v[i]:all).filter(c=>!excluded.has(c)&&limits.every(({used,slots,required})=>{
+  const distinct=used.size+(used.has(c)?0:1)
+  return distinct<=required&&distinct+slots>=required
+ }))
+ if(remaining.length!==v[i].length)change(remaining,i)
+ if(!remaining.length)$('msg').textContent='남는 후보가 없습니다. 이웃 색과 그룹을 확인하세요.'
+ else $('msg').textContent=''
 }
 const keyboardNode=()=>hoverKey.startsWith('0:')?Number(hoverKey.slice(2)):sel
 $('undo').onclick=()=>{if(past.length){let t=past.pop();sel=t[3]??t[0];if(t[2])v=t[2];else v[t[0]]=t[1];draw();$('msg').textContent=''}}
@@ -1069,7 +1116,7 @@ for(let r of issues)if(t>=r.at&&!r.shown){r.shown=true;flagIssue(r);$('msg').tex
 if(t<end){requestAnimationFrame(frame);return}
 finishCheck({issues,missing,extra})}
 frame()}catch(e){stop();$('msg').textContent='재생을 시작하지 못했습니다. 브라우저의 소리 권한을 확인해 주세요.';console.error(e)}}
-$('play').onclick=()=>playing?stop():play();document.onkeydown=e=>{if($('game').hidden)return;if($('manual').open||e.target?.tagName==='BUTTON'&&e.code==='Space')return;if(!$('show').hidden){if(e.key==='Escape'||e.code==='Space'){e.preventDefault();stop()}return}if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Delete'||e.key==='Backspace'||e.code==='KeyF'||e.key.toLowerCase()==='f'){e.preventDefault();change([],keyboardNode());return}if(e.code=='Space'&&e.target.tagName!='INPUT'){e.preventDefault();if(!e.repeat)playing?stop():play()}else{let c=L.indexOf(/^Key[QWERT]$/.test(e.code)?e.code.slice(3):e.key.toUpperCase());if(c>0&&!e.repeat)toggle(c,keyboardNode())}}
+$('play').onclick=()=>playing?stop():play();document.onkeydown=e=>{if($('game').hidden)return;if($('manual').open||e.target?.tagName==='BUTTON'&&e.code==='Space')return;if(!$('show').hidden){if(e.key==='Escape'||e.code==='Space'){e.preventDefault();stop()}return}if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='KeyS'||e.key.toLowerCase()==='s'){e.preventDefault();if(!e.repeat)refineCandidates(keyboardNode());return}if(e.key==='Delete'||e.key==='Backspace'||e.code==='KeyF'||e.key.toLowerCase()==='f'){e.preventDefault();change([],keyboardNode());return}if(e.code=='Space'&&e.target.tagName!='INPUT'){e.preventDefault();if(!e.repeat)playing?stop():play()}else{let c=L.indexOf(/^Key[QWERT]$/.test(e.code)?e.code.slice(3):e.key.toUpperCase());if(c>0&&!e.repeat)toggle(c,keyboardNode())}}
 
 Object.assign(window,{mark,pick,toggle})
 if(saves[index]){
