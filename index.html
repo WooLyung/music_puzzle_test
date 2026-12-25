@@ -1,7 +1,13 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>잔향 · 곡 선택</title>
 <style>
 *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-*{box-sizing:border-box}body{margin:0;background:#0a1521;color:#e9f1f8;font:15px/1.55 "Malgun Gothic",sans-serif}main{max-width:1500px;margin:auto;padding:20px 3vw}header,nav,footer,#keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font:normal 34px Georgia}small,a{color:#8ad9c5;letter-spacing:1px}button{background:#192c40;border:1px solid #3a5168;border-radius:9px;color:inherit;font:inherit;padding:9px 15px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled){border-color:white}#wrap{overflow-x:auto;scrollbar-color:#507078 #112233;background:radial-gradient(ellipse at 45% 44%,#1f3447,#101f31);border:1px solid #2d4459;border-radius:16px;margin:12px 0}svg{display:block;width:100%;min-width:900px}g[role]{cursor:pointer}g[role]:hover .node,g[role]:focus .node{stroke:white;stroke-width:4}.hit .node{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 8px #fff)}.fault{opacity:1!important;stroke:#ff4666!important;stroke-width:9!important;filter:drop-shadow(0 0 5px #fe3655)}rect.fault{stroke-width:3!important}#keys button{width:47px;color:#102030;font-weight:bold;font-size:18px;padding:7px}#keys .on{outline:2px solid white;outline-offset:2px}#quick{margin-left:auto}#play{background:#94ebce;color:#132333;font-weight:bold;margin-left:0}#msg{color:#ffe1a3;min-height:26px;margin:10px 0}p,footer{color:#afc4d6}footer{font-size:13px;justify-content:space-between}p{margin:10px 0}.row{display:flex;gap:20px;flex-wrap:wrap}label{cursor:pointer}input{accent-color:#94ebce}#track{height:3px;background:#29415a}#bar{height:100%;background:#94ebce;width:0}summary{cursor:pointer}details{font-size:14px;color:#bdcede;margin:10px 0}#steps{font-size:14px;letter-spacing:2px;color:#abe4d6}
+*{box-sizing:border-box}body{margin:0;background:#0a1521;color:#e9f1f8;font:15px/1.55 "Malgun Gothic",sans-serif}main{max-width:1500px;margin:auto;padding:20px 3vw}header,nav,footer,#keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font:normal 34px Georgia}small,a{color:#8ad9c5;letter-spacing:1px}button{background:#192c40;border:1px solid #3a5168;border-radius:9px;color:inherit;font:inherit;padding:9px 15px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled){border-color:white}#wrap{overflow-x:auto;scrollbar-color:#507078 #112233;background:radial-gradient(ellipse at 45% 44%,#1f3447,#101f31);border:1px solid #2d4459;border-radius:16px;margin:12px 0}svg{display:block;width:100%;min-width:900px}g[role]{cursor:pointer}g[role]:hover .node,g[role]:focus .node{stroke:white;stroke-width:4}.hit .node{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 8px #fff)}.fault{opacity:1!important;stroke:#ff4666!important;stroke-width:9!important;filter:drop-shadow(0 0 5px #fe3655)}rect.fault{stroke-width:3!important}#keys button{width:47px;color:#102030;font-weight:bold;font-size:18px;padding:7px}#keys .on{outline:2px solid white;outline-offset:2px}#quick{margin-left:auto}#play{background:#94ebce;color:#132333;font-weight:bold;margin-left:0}#msg{color:#ffe1a3;min-height:26px;margin:10px 0}p,footer{color:#afc4d6}footer{font-size:13px;justify-content:space-between}p{margin:10px 0}.row{display:flex;gap:20px;flex-wrap:wrap}label{cursor:pointer}input{accent-color:#94ebce}#track{height:3px;background:#29415a}#bar{height:100%;background:#94ebce;width:0}summary{cursor:pointer}details{font-size:14px;color:#bdcede;margin:10px 0}.clocks{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:12px;color:#acbfd2}
+.clocks time{font:600 15px/1.2 ui-monospace,monospace;color:#ecf6ff;letter-spacing:.02em}
+#clockWarning{color:#ffc280}
+#library header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logButton{margin-left:auto;font-size:13px;padding:7px 12px;color:#baf4df}
+@media(max-width:760px){.clocks span{display:grid;gap:3px}}
+#steps{font-size:14px;letter-spacing:2px;color:#abe4d6}
 .mix{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mix label{font-size:14px}.mix input{vertical-align:middle}#msg:empty,#credit:empty{display:none}dialog{color:#edf7ff;background:#122438;border:1px solid #456180;border-radius:18px;padding:24px;width:min(460px,92vw);line-height:1.65}dialog::backdrop{background:#030912bf}dialog h2{margin:0 0 16px}dialog svg{margin:5px 0 13px}nav{margin-top:14px}#play{margin-left:0}
 #wrap.threeLanes{overflow:auto;overflow-anchor:none}#passed{position:fixed;top:5vh;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;background:#aff5d9;color:#102d2a;border-radius:40px;font-weight:700;box-shadow:0 6px 26px #0005;padding:10px 23px;white-space:nowrap;opacity:0}
 #passed.pop{animation:passed 1.75s both}
@@ -24,7 +30,7 @@
 .song b{font-size:14px;color:#ffcc93}
 
 </style>
-<div id="library"><section><header><h1>곡 선택</h1><small>잔향</small></header>
+<div id="library"><section><header><h1>곡 선택</h1><small>잔향</small><button class="logButton" id="exportLibrary">플레이 로그 ↓ CSV</button></header>
 <div id="cards"><button id="song" class="song"><svg viewBox="0 0 700 260" aria-hidden="true">
 <defs><linearGradient id="frost" x2="0" y2="1"><stop stop-color="#112341"/><stop offset=".7" stop-color="#5b84ac"/><stop offset="1" stop-color="#f6c291"/></linearGradient>
 <radialGradient id="glow"><stop stop-color="#fffada" stop-opacity=".7"/><stop offset="1" stop-color="#ffeebc" stop-opacity="0"/></radialGradient>
@@ -40,9 +46,11 @@
 <main id="game" hidden>
 <div id="wrap"><svg id="board" aria-label="음표 퍼즐"></svg></div>
 <aside>
-<div class="top"><button id="back" style="background:none;border:none;color:#a9e6db;padding:6px 0">← 곡 선택</button><details id="tools"><summary aria-label="메뉴">•••</summary><div><button id="fillAnswer">정답 채우기</button><button id="resetStage">현재 단계 초기화</button><button id="restart">곡 전체 초기화</button></div></details></div>
+<div class="top"><button id="back" style="background:none;border:none;color:#a9e6db;padding:6px 0">← 곡 선택</button><details id="tools"><summary aria-label="메뉴">•••</summary><div><button id="exportGame">플레이 로그 ↓ CSV</button><button id="fillAnswer">정답 채우기</button><button id="resetStage">현재 단계 초기화</button><button id="restart">곡 전체 초기화</button></div></details></div>
 <h1 id="heading"></h1>
 <div id="steps"></div>
+<div class="clocks" title="곡 선택 화면과 숨긴 탭에서 보낸 시간은 제외됩니다."><span>곡 전체 <time id="songClock">00:00</time></span><span>현재 단계 <time id="stageClock">00:00</time></span></div>
+<small id="clockWarning" hidden>기록을 저장하지 못했습니다. 닫기 전에 CSV로 내보내세요.</small>
 <section class="preferences" aria-label="설정">
 <div class="settingsRow"><label title="마우스를 올리면 색과 규칙 정보를 표시합니다"><input type="checkbox" id="infoEnabled" checked>정보 보기</label><button id="rules">규칙 보기</button></div>
 <label><input type="checkbox" id="colorAssist">색약 모드</label>
@@ -270,6 +278,101 @@ flightCard.innerHTML=amberCover()+'<div class="meta"><div><strong>'+flight.title
 cards.push(flightCard)
 // Keep song IDs stable while matching keyboard navigation to the visible order.
 cards.map((_,i)=>i).sort((a,b)=>difficulty[a]-difficulty[b]).forEach(i=>$('cards').append(cards[i]))
+const playLog=(()=>{
+ const prefix='resonance.playtest.v1.',runs=[],ms=()=>performance.now()
+ let active=null,last=null,listening=false,dirty=false
+ const fmt=t=>{let s=Math.floor(t/1000);return [Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+ const tail=r=>r.rows[r.rows.length-1]
+ const total=r=>r.rows.reduce((s,x)=>s+x.elapsed,0)
+ function update(){
+  if(!active)return
+  const now=ms(),row=tail(active)
+  if(last!==null&&row.status==='진행 중'){
+   const delta=Math.max(0,now-last)
+   row.elapsed+=delta
+   if(listening)row.audio+=delta
+   last=now
+   dirty=true
+  }
+  $('songClock').textContent=fmt(total(active))
+  $('stageClock').textContent=fmt(row.elapsed)
+ }
+ function save(){
+  if(!active||!dirty)return
+  try{localStorage.setItem(prefix+active.id,JSON.stringify(active));dirty=false}
+  catch{$('clockWarning').hidden=false}
+ }
+ function attempt(phase,nodes){
+  active.rows.push({phase,nodes,attempt:active.rows.filter(x=>x.phase===phase).length+1,start:new Date().toISOString(),end:'',status:'진행 중',elapsed:0,audio:0,checks:0,plays:0,failures:0,edits:0,undo:0,hints:0,answers:0})
+  listening=false;last=document.hidden?null:ms();dirty=true;update();save()
+ }
+ function enter(index,title,phase,nodes,whole=false){
+  if(!runs[index]||whole){
+   active=runs[index]={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),title,stars:difficulty[index],rows:[]}
+   attempt(phase,nodes)
+  }else{
+   active=runs[index]
+   last=!document.hidden&&tail(active).status==='진행 중'?ms():null
+   update()
+  }
+ }
+ function pause(){update();last=null;save()}
+ function leave(){pause();active=null;listening=false}
+ function count(key){
+  if(!active||tail(active).status!=='진행 중')return
+  update();tail(active)[key]++;dirty=true
+ }
+ function audio(on){update();listening=on}
+ function finish(status){
+  if(!active||tail(active).status!=='진행 중')return
+  update();last=null;listening=false
+  Object.assign(tail(active),{status,end:new Date().toISOString()})
+  dirty=true;save()
+ }
+ function resume(){
+  if(active&&!document.hidden&&tail(active).status==='진행 중'&&last===null)last=ms()
+ }
+ document.addEventListener?.('visibilitychange',()=>document.hidden?pause():resume())
+ window.addEventListener?.('pagehide',pause)
+ window.addEventListener?.('pageshow',resume)
+ window.setInterval?.(()=>{if(last!==null)update()},250)
+ window.setInterval?.(save,5000)
+ function csv(){
+  update();save()
+  const records=new Map()
+  try{
+   for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i)
+    if(!key?.startsWith(prefix))continue
+    try{const r=JSON.parse(localStorage.getItem(key));if(r?.id&&Array.isArray(r.rows))records.set(r.id,r)}catch{}
+   }
+  }catch{}
+  runs.forEach(r=>records.set(r.id,r))
+  const lines=[['플레이 ID','곡 선택명','난이도(별)','단계','시도','입력 노드 수','상태','시작(UTC)','종료(UTC)','시도 시간(초)','재생 제외 시간(초)','재생 시간(초)','곡 누적 시간(초)','일반 검사','재생 검사','검사 실패','수동 변경','취소','후보 정리','정답 채우기']]
+  const sec=n=>(n/1000).toFixed(2)
+  for(const r of [...records.values()].sort((a,b)=>a.id.localeCompare(b.id))){
+   let sum=0
+   for(const x of r.rows){
+    sum+=x.elapsed
+    let status=x.status
+    if(status==='진행 중'&&r!==active)status=runs.includes(r)?'일시정지':'미완료'
+    lines.push([r.id,r.title,r.stars,x.phase,x.attempt,x.nodes,status,x.start,x.end,sec(x.elapsed),sec(x.elapsed-x.audio),sec(x.audio),sec(sum),x.checks,x.plays,x.failures,x.edits,x.undo,x.hints,x.answers])
+   }
+  }
+  return lines.length===1?'':'\uFEFF'+lines.map(line=>line.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ }
+ function download(){
+  const data=csv()
+  if(!data){alert('아직 플레이 기록이 없습니다.');return}
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}))
+  link.href=url;link.download='잔향_플레이로그_'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.csv'
+  document.body.append(link);link.click();link.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),15000)
+ }
+ $('exportGame').onclick=$('exportLibrary').onclick=download
+ return {enter,leave,attempt,finish,audio,count,csv}
+})()
+
 const saves=[]
 const assist=$('colorAssist')
 try{assist.checked=localStorage.getItem('resonance.colorAssist')==='on'}catch{}
@@ -762,9 +865,10 @@ $('erase').onclick=()=>change([])
 $('undo').disabled=playing||!past.length||done;$('play').textContent=playing?'■ 정지':done?'▶ 완성곡 듣기':'▶ 재생 · 검사'}
 function mark(k){if(!playing){marked=marked==k?-1:k;draw()}}
 function pick(i){marked=-1;if(!playing&&editable(i)){sel=i;draw()}}
-function change(z,i=sel){
+function change(z,i=sel,manual=true){
  if(!z.length&&!v[i].length)return
  if(playing||!editable(i))return
+ if(manual)playLog.count("edits")
  const pos=pointer
  past.push([i,v[i],null,sel])
  v[i]=z;$('msg').textContent='';draw()
@@ -780,6 +884,7 @@ function toggle(c,i=sel){
 // value while checking its peers, then narrow only the user's existing notes.
 function refineCandidates(i){
  if(playing||!editable(i))return
+ playLog.count('hints')
  // Use only the colors shown in this node's neighbor and group summaries.
  const excluded=new Set()
  for(const [u,w] of edges){
@@ -796,31 +901,35 @@ function refineCandidates(i){
   const distinct=used.size+(used.has(c)?0:1)
   return distinct<=required&&distinct+slots>=required
  }))
- if(remaining.length!==v[i].length)change(remaining,i)
+ if(remaining.length!==v[i].length)change(remaining,i,false)
  if(!remaining.length)$('msg').textContent='남는 후보가 없습니다. 이웃 색과 그룹을 확인하세요.'
  else $('msg').textContent=''
 }
 const keyboardNode=()=>hoverKey.startsWith('0:')?Number(hoverKey.slice(2)):sel
-$('undo').onclick=()=>{if(past.length){let t=past.pop();sel=t[3]??t[0];if(t[2])v=t[2];else v[t[0]]=t[1];draw();$('msg').textContent=''}}
+$('undo').onclick=()=>{if(past.length){playLog.count('undo');let t=past.pop();sel=t[3]??t[0];if(t[2])v=t[2];else v[t[0]]=t[1];draw();$('msg').textContent=''}}
 $('fillAnswer').onclick=()=>{
  if(playing||done||!v.some((_,i)=>editable(i)&&!correct(i)))return
+ playLog.count('answers')
  past.push([sel,null,v.slice()])
  v=v.map((z,i)=>editable(i)?target(i).slice():z)
  $('msg').textContent=''
  draw()
 }
 
+const inputCount=()=>paths[phase-1].filter(i=>!given.has(i)).length
 function resetPuzzle(whole){
  if(!confirm(whole?'이 곡을 첫 단계부터 다시 풀까요?':'현재 단계만 다시 풀까요? 이전 단계는 유지됩니다.'))return
  if(playing)stop()
  checkedGroups.clear()
+ playLog.finish(whole?'곡 초기화':'단계 초기화')
  const fresh=initial()
  if(whole){phase=1;v=fresh}
  else v=v.map((z,i)=>starts[i]===phase?fresh[i]:z)
  past=[];sel=first(phase);marked=-1;done=false
  $('passed').classList.remove('pop')
  $('credit').innerHTML='';$('msg').textContent='';$('bar').style.width='0%'
- if(whole)overview();else draw()
+ if(whole){overview();playLog.enter(index,title,phase,inputCount(),true)}
+ else {draw();playLog.attempt(phase,inputCount())}
 }
 $('resetStage').onclick=()=>resetPuzzle(false)
 $('restart').onclick=()=>resetPuzzle(true)
@@ -1035,10 +1144,12 @@ animate()
 
 function mix(){if(buses)buses.forEach((b,k)=>b.gain.setTargetAtTime($('m'+k).checked?1:0,ctx.currentTime,.009))}
 for(let i=0;i<6;i++)$('m'+i).onchange=mix
-function stop(){run++;closeShow();if(buses)buses.forEach(b=>b.disconnect());playing=false;draw();$('bar').style.width='0%';$('msg').textContent=done?'완성 · '+reveal:''}
+function stop(){playLog.audio(false);run++;closeShow();if(buses)buses.forEach(b=>b.disconnect());playing=false;draw();$('bar').style.width='0%';$('msg').textContent=done?'완성 · '+reveal:''}
 
 function goNext(){
+playLog.finish('단계 완료')
 marked=-1;const prevPhase=phase++
+playLog.attempt(phase,inputCount())
 past=[]
 sel=first(phase)
 overview()
@@ -1052,6 +1163,8 @@ toast.classList.add('pop')
 $('n'+sel).classList.add('arrive')
 }
 function finishCheck({issues,missing,extra}){
+playLog.audio(false)
+if(issues.length||missing||extra)playLog.count('failures')
 let wrap=$('wrap')
 playing=false;checkedGroups.clear();draw();issues.forEach(flagIssue)
 if(extra||missing||issues.length){
@@ -1064,17 +1177,19 @@ if(el){let box=el.getBBox();setCam(box.x+box.width/2,box.y+box.height/2,Math.max
 }else if(phase<stages){
 goNext()
 }
-else{done=true;if(piece)$('credit').textContent=reveal;past=[];draw();$('msg').textContent='완성';}controls()}
+else{playLog.finish('곡 완료');done=true;if(piece)$('credit').textContent=reveal;past=[];draw();$('msg').textContent='완성';}controls()}
 
 $('rules').onclick=()=>$('manual').showModal()
-$('quick').onclick=()=>{if(!playing&&!done){$('bar').style.width='0%';finishCheck(inspect())}}
+$('quick').onclick=()=>{if(!playing&&!done){playLog.count('checks');$('bar').style.width='0%';finishCheck(inspect())}}
 async function play(){
 if(playing)return
 checkedGroups.clear();playing=true;drag=null;overview();let id=++run
 try{ctx=context??=new AudioContext();await ctx.resume();if(id!=run)return
 buses=Array.from({length:6},(_,k)=>{let b=ctx.createGain(),pan=ctx.createStereoPanner();pan.pan.value=[-.09,.08,.32,-.34,0,.13][k];b.gain.value=$('m'+k).checked?1:0;b.connect(pan);pan.connect(output());return b})
 let {issues,missing,extra}=inspect(),beat=piece?.speed??.325,end=span()*16,t0=ctx.currentTime+.59
-if(phase===stages&&!issues.length&&!missing&&!extra){done=true;past=[];draw();if(piece)$('credit').textContent=reveal;else $('credit').innerHTML='<a target="_blank" href="https://commons.wikimedia.org/wiki/File:Jingle_bells.gif">J. Pierpont · Jingle Bells · 공개 악보 ↗</a>';return finale(id)}
+playLog.count('plays')
+if(phase===stages&&!issues.length&&!missing&&!extra){playLog.finish('곡 완료');done=true;past=[];draw();if(piece)$('credit').textContent=reveal;else $('credit').innerHTML='<a target="_blank" href="https://commons.wikimedia.org/wiki/File:Jingle_bells.gif">J. Pierpont · Jingle Bells · 공개 악보 ↗</a>';return finale(id)}
+playLog.audio(true)
 
 $('msg').textContent=''
 P.forEach(([t,k],i)=>{if(!visible(i)||v[i].length!==1||d[i])return
@@ -1125,11 +1240,13 @@ if(saves[index]){
 }
 $('back').onclick=()=>{clearHover();
  if(playing)stop()
+ playLog.leave()
  saves[index]={phase,sel,v,past,done,mix:busOrder.map(k=>$('m'+k).checked)}
  $('tools').open=false;$('game').hidden=true;$('library').hidden=false
  document.title='잔향 · 곡 선택';cards[index].focus({preventScroll:true})
 }
 wire();overview()
+playLog.enter(index,title,phase,inputCount())
 $('back').focus({preventScroll:true})
 }
 </script></html>
