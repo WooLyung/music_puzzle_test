@@ -105,6 +105,13 @@ aside{position:relative;z-index:2;background:#091522}
 #hoverInfo i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin:0 3px}
 #hoverInfo .vacant{border:2px dashed #aaa}
 #hoverInfo .tally{display:flex;gap:8px}
+#hoverInfo .membership{display:flex;align-items:center;gap:12px;border-top:1px solid #32465a;margin-top:7px;padding-top:7px;flex-wrap:wrap;max-width:calc(100vw - 50px)}
+#hoverInfo .groupKey{border-left:5px solid var(--ink);padding-left:8px;color:var(--ink);font-size:13px;font-weight:700;line-height:1.6;min-width:60px}
+
+#hoverInfo .membership em{color:#ff8393;font-weight:bold;font-style:normal}
+#hoverInfo .membership .tally{gap:5px}
+#hoverInfo .membership i.swatch{margin:0 1px}
+@media(max-width:400px){#hoverInfo .membership{gap:6px}#hoverInfo .membership .tally{gap:2px}}
 #hoverInfo i.swatch{width:22px;height:22px;line-height:22px;vertical-align:middle;font:700 13px/22px Arial,sans-serif;text-align:center;color:#081421}
 #hoverInfo .unused i.swatch{color:white!important}
 #hoverInfo .tally span{display:flex;align-items:center;gap:2px}
@@ -550,6 +557,11 @@ function hoverAt(e){
  node(i,bad?'wrong':'nearby');node(j,bad?'wrong':'nearby')
  return !!bad
  }
+ const tally=g=>{
+ const counts=all.map(c=>g.filter(i=>v[i].length===1&&v[i][0]===c).length)
+ return '<div class="tally">'+counts.map((n,j)=>'<span class="'+(n?'':'unused')+'">'+dot(j+1)+n+'</span>').join('')+'</div>'
+ }
+ const pattern=k=>types[k]===5?'1·1·1·1·1':'2·1·1·1'
  let title='',detail='',warning=''
  if(kind===0){
  node(a,'pointed')
@@ -560,7 +572,16 @@ function hoverAt(e){
  if(v[other].length===1)used.add(v[other][0])
  }
  title=(d[a]?'제외 색':given.has(a)?'고정 색':!v[a].length?'빈 원':v[a].length>1?'후보':'현재 색')+' '+swatches(v[a])
- detail=used.size?'이웃 색 '+swatches([...used]):'확정된 이웃 색 없음'
+ detail='<div class="neighborRow">이웃　'+(used.size?swatches([...used]):'확정 색 없음')+'</div>'
+ G.forEach((g,k)=>{
+  if(!g.includes(a)||!g.every(visible))return
+
+  const color=ink[k]
+  const label='<span class="groupKey" style="--ink:'+color+'">'+pattern(k)+'</span>'
+  const status=groupPossible(g,k)?'':'<em>충돌</em>'
+  detail+='<div class="membership">'+label+tally(g)+status+'</div>'
+ })
+
  if(errors)warning='연결 충돌 '+errors+'곳'
  }else{
  let k=kind===2?a:group(a,b)
@@ -569,9 +590,8 @@ function hoverAt(e){
  light($('rule'+k),'traced')
  let errors=0
  for(let n=1;n<g.length;n++)if(link(g[n-1],g[n]))errors++
- title='그룹　'+(types[k]===5?'1·1·1·1·1':'2·1·1·1')
- const counts=all.map(c=>g.filter(i=>v[i].length===1&&v[i][0]===c).length)
- detail='<div class="tally">'+counts.map((n,j)=>'<span class="'+(n?'':'unused')+'">'+dot(j+1)+n+'</span>').join('')+'</div>'
+ title='그룹　'+pattern(k)
+ detail=tally(g)
  if(errors)warning='연결 충돌 '+errors+'곳'
  if(!groupPossible(g,k))warning+=(warning?' · ':'')+'그룹 충돌'
 
