@@ -14,12 +14,15 @@
 @keyframes passed{0%,100%{opacity:0}10%,80%{opacity:1}}
 .arrive .node{animation:arrive .62s ease-in-out .3s 2 alternate}
 @keyframes arrive{to{stroke:white;stroke-width:5;filter:drop-shadow(0 0 10px #81ffdb)}}
+.song .unrated{display:inline-block;margin-left:12px;border:1px solid #94704b;color:#ffcf92;background:#352c27;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600;vertical-align:middle;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.arrive .node{animation:none}}
 </style><div role="status" aria-live="polite" id="passed"></div><style>
 #game[hidden],#library[hidden]{display:none}
 #library{height:100dvh;overflow:auto;display:grid;align-items:center;justify-items:center;padding:28px 18px;background:radial-gradient(ellipse at 50% 20%,#1d3953 0,transparent 70%),#07111f}
 #library section{width:min(100%,800px)}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,286px),1fr));gap:18px}#cards .meta{padding:18px}#cards strong{font-size:21px}
-#library header{margin:0 0 20px;align-items:baseline}
+#library header{margin:0 0 14px;align-items:baseline}
+
+
 #library h1{font-size:26px}#library small{letter-spacing:5px}
 .song{display:block;width:100%;border:1px solid #456073;overflow:hidden;border-radius:20px;padding:0;text-align:left;box-shadow:0 24px 72px #02081066;background:#102137;transition:border-color .2s,transform .2s}
 .song:hover,.song:focus-visible{border-color:#9df6d8;transform:translateY(-3px)}
@@ -31,6 +34,7 @@
 
 </style>
 <div id="library"><section><header><h1>곡 선택</h1><small>잔향</small><button class="logButton" id="exportLibrary">플레이 로그 ↓ CSV</button></header>
+
 <div id="cards"><button id="song" class="song"><svg viewBox="0 0 700 260" aria-hidden="true">
 <defs><linearGradient id="frost" x2="0" y2="1"><stop stop-color="#112341"/><stop offset=".7" stop-color="#5b84ac"/><stop offset="1" stop-color="#f6c291"/></linearGradient>
 <radialGradient id="glow"><stop stop-color="#fffada" stop-opacity=".7"/><stop offset="1" stop-color="#ffeebc" stop-opacity="0"/></radialGradient>
@@ -42,9 +46,9 @@
 <g transform="translate(382 153)"><path fill="#673e39" d="M17 4H30V32H17Z"/><path fill="#543b41" d="M0 32 48 0 93 32V65H0Z"/><path d="M-10 37 48 -3 102 37" stroke="#edf4ff" stroke-width="10" fill="none"/><path fill="#ffd680" d="M13 38H29V55H13ZM63 38H79V55H63ZM38 31H54V65H38Z"/><circle cx="47" cy="46" r="55" fill="url(#glow)"/></g>
 <path fill="#8caccc" d="M0 217Q130 257 344 222T700 211V260H0Z"/><path fill="#d4e4f0" d="M0 254Q212 201 400 235T700 216V260H0Z"/>
 <use href="#pine" transform="translate(60 268) scale(1.6)"/><use href="#pine" transform="translate(140 255)"/><use href="#pine" transform="translate(652 280) scale(1.9)"/><circle cx="1" cy="5" r="1.3" fill="white" opacity="0.81"/><circle cx="692" cy="259" r="1.2" fill="white" opacity="0.27"/><circle cx="45" cy="14" r="1.3" fill="white" opacity="0.37"/><circle cx="590" cy="191" r="1.0" fill="white" opacity="0.64"/><circle cx="663" cy="14" r="1.3" fill="white" opacity="0.37"/><circle cx="137" cy="23" r="1.6" fill="white" opacity="0.58"/><circle cx="647" cy="49" r="1.4" fill="white" opacity="0.65"/><circle cx="694" cy="16" r="1.6" fill="white" opacity="0.54"/><circle cx="669" cy="131" r="1.8" fill="white" opacity="0.90"/><circle cx="470" cy="163" r="1.7" fill="white" opacity="0.30"/><circle cx="591" cy="158" r="0.5" fill="white" opacity="0.41"/><circle cx="181" cy="249" r="1.3" fill="white" opacity="0.40"/><circle cx="253" cy="205" r="0.5" fill="white" opacity="0.56"/><circle cx="403" cy="172" r="0.8" fill="white" opacity="0.80"/><circle cx="457" cy="255" r="1.4" fill="white" opacity="0.46"/><circle cx="656" cy="31" r="1.6" fill="white" opacity="0.73"/><circle cx="119" cy="175" r="1.2" fill="white" opacity="0.55"/><circle cx="591" cy="27" r="1.4" fill="white" opacity="0.68"/><circle cx="672" cy="50" r="1.4" fill="white" opacity="0.68"/><circle cx="640" cy="224" r="1.0" fill="white" opacity="0.61"/><circle cx="288" cy="46" r="0.8" fill="white" opacity="0.48"/><circle cx="665" cy="64" r="1.8" fill="white" opacity="0.52"/><circle cx="648" cy="191" r="2.0" fill="white" opacity="0.90"/><circle cx="62" cy="83" r="2.0" fill="white" opacity="0.85"/><circle cx="319" cy="75" r="1.9" fill="white" opacity="0.86"/><circle cx="427" cy="27" r="1.0" fill="white" opacity="0.55"/><circle cx="42" cy="82" r="1.9" fill="white" opacity="0.61"/><circle cx="154" cy="76" r="1.9" fill="white" opacity="0.61"/><circle cx="685" cy="8" r="1.4" fill="white" opacity="0.50"/><circle cx="622" cy="38" r="1.9" fill="white" opacity="0.83"/><circle cx="326" cy="161" r="1.1" fill="white" opacity="0.76"/><circle cx="477" cy="64" r="1.3" fill="white" opacity="0.83"/><circle cx="548" cy="131" r="1.3" fill="white" opacity="0.49"/><circle cx="417" cy="90" r="1.8" fill="white" opacity="0.35"/><circle cx="325" cy="55" r="1.2" fill="white" opacity="0.82"/><circle cx="591" cy="232" r="0.8" fill="white" opacity="0.46"/><circle cx="499" cy="0" r="1.2" fill="white" opacity="0.52"/><circle cx="379" cy="241" r="1.4" fill="white" opacity="0.71"/><circle cx="186" cy="95" r="1.6" fill="white" opacity="0.41"/><circle cx="252" cy="58" r="0.8" fill="white" opacity="0.28"/><circle cx="668" cy="71" r="1.0" fill="white" opacity="0.82"/><circle cx="621" cy="138" r="1.2" fill="white" opacity="0.57"/><circle cx="564" cy="55" r="2.0" fill="white" opacity="0.49"/><circle cx="439" cy="58" r="1.6" fill="white" opacity="0.30"/><circle cx="468" cy="133" r="1.0" fill="white" opacity="0.52"/><circle cx="619" cy="251" r="1.8" fill="white" opacity="0.69"/><circle cx="193" cy="127" r="0.7" fill="white" opacity="0.61"/><circle cx="187" cy="244" r="1.4" fill="white" opacity="0.48"/><circle cx="178" cy="2" r="1.4" fill="white" opacity="0.48"/><circle cx="236" cy="178" r="0.8" fill="white" opacity="0.91"/><circle cx="273" cy="53" r="0.9" fill="white" opacity="0.76"/><circle cx="437" cy="165" r="1.5" fill="white" opacity="0.58"/><circle cx="119" cy="188" r="0.5" fill="white" opacity="0.33"/><circle cx="200" cy="254" r="0.6" fill="white" opacity="0.30"/><circle cx="489" cy="207" r="1.5" fill="white" opacity="0.67"/><circle cx="270" cy="240" r="1.2" fill="white" opacity="0.88"/><circle cx="517" cy="256" r="1.2" fill="white" opacity="0.56"/><circle cx="237" cy="150" r="1.5" fill="white" opacity="0.88"/><circle cx="365" cy="18" r="1.6" fill="white" opacity="0.62"/><circle cx="370" cy="27" r="0.9" fill="white" opacity="0.60"/><circle cx="536" cy="63" r="0.6" fill="white" opacity="0.60"/><circle cx="19" cy="254" r="1.9" fill="white" opacity="0.30"/><circle cx="264" cy="114" r="0.6" fill="white" opacity="0.35"/><circle cx="664" cy="168" r="1.6" fill="white" opacity="0.42"/><circle cx="351" cy="62" r="0.7" fill="white" opacity="0.65"/><circle cx="85" cy="139" r="2.0" fill="white" opacity="0.40"/><circle cx="468" cy="65" r="1.0" fill="white" opacity="0.44"/><circle cx="74" cy="70" r="1.2" fill="white" opacity="0.80"/><circle cx="287" cy="229" r="1.8" fill="white" opacity="0.86"/><circle cx="301" cy="101" r="1.9" fill="white" opacity="0.70"/><circle cx="401" cy="143" r="0.9" fill="white" opacity="0.73"/><circle cx="305" cy="79" r="1.6" fill="white" opacity="0.62"/><circle cx="237" cy="60" r="1.3" fill="white" opacity="0.67"/><circle cx="243" cy="60" r="0.5" fill="white" opacity="0.87"/><circle cx="41" cy="249" r="1.0" fill="white" opacity="0.84"/><circle cx="270" cy="40" r="1.6" fill="white" opacity="0.78"/><circle cx="513" cy="248" r="0.7" fill="white" opacity="0.71"/><circle cx="614" cy="23" r="1.2" fill="white" opacity="0.32"/><circle cx="620" cy="144" r="0.8" fill="white" opacity="0.47"/><circle cx="418" cy="39" r="1.3" fill="white" opacity="0.82"/><circle cx="292" cy="74" r="0.9" fill="white" opacity="0.46"/><circle cx="378" cy="107" r="1.4" fill="white" opacity="0.64"/><circle cx="684" cy="7" r="1.2" fill="white" opacity="0.74"/><circle cx="590" cy="57" r="0.8" fill="white" opacity="0.36"/><circle cx="184" cy="188" r="1.5" fill="white" opacity="0.78"/><circle cx="24" cy="168" r="1.1" fill="white" opacity="0.80"/><circle cx="522" cy="112" r="0.7" fill="white" opacity="0.79"/><circle cx="38" cy="21" r="1.8" fill="white" opacity="0.66"/><circle cx="36" cy="253" r="0.7" fill="white" opacity="0.66"/><circle cx="562" cy="27" r="0.8" fill="white" opacity="0.68"/><circle cx="424" cy="13" r="1.4" fill="white" opacity="0.33"/><circle cx="575" cy="194" r="1.3" fill="white" opacity="0.86"/><circle cx="562" cy="162" r="0.6" fill="white" opacity="0.55"/><circle cx="660" cy="7" r="0.5" fill="white" opacity="0.82"/><circle cx="681" cy="213" r="1.7" fill="white" opacity="0.91"/><circle cx="588" cy="80" r="1.0" fill="white" opacity="0.45"/><circle cx="316" cy="152" r="1.9" fill="white" opacity="0.89"/><circle cx="239" cy="196" r="0.9" fill="white" opacity="0.46"/><circle cx="553" cy="226" r="0.7" fill="white" opacity="0.29"/><circle cx="111" cy="138" r="1.1" fill="white" opacity="0.64"/><circle cx="595" cy="229" r="0.9" fill="white" opacity="0.38"/><circle cx="558" cy="104" r="1.7" fill="white" opacity="0.89"/><circle cx="697" cy="128" r="0.9" fill="white" opacity="0.41"/><circle cx="260" cy="77" r="0.9" fill="white" opacity="0.64"/><circle cx="474" cy="249" r="0.7" fill="white" opacity="0.72"/><circle cx="653" cy="119" r="1.5" fill="white" opacity="0.42"/><circle cx="118" cy="154" r="0.8" fill="white" opacity="0.41"/><circle cx="212" cy="40" r="1.0" fill="white" opacity="0.51"/><circle cx="612" cy="53" r="1.0" fill="white" opacity="0.42"/><circle cx="209" cy="6" r="1.6" fill="white" opacity="0.32"/><circle cx="655" cy="62" r="0.6" fill="white" opacity="0.57"/><circle cx="613" cy="204" r="1.0" fill="white" opacity="0.79"/><circle cx="91" cy="35" r="0.9" fill="white" opacity="0.43"/><circle cx="519" cy="182" r="1.9" fill="white" opacity="0.80"/><circle cx="331" cy="126" r="1.2" fill="white" opacity="0.36"/><circle cx="271" cy="4" r="1.3" fill="white" opacity="0.40"/><circle cx="137" cy="235" r="0.7" fill="white" opacity="0.38"/><circle cx="679" cy="185" r="1.4" fill="white" opacity="0.88"/><circle cx="583" cy="28" r="0.7" fill="white" opacity="0.38"/><circle cx="212" cy="46" r="1.1" fill="white" opacity="0.63"/><circle cx="657" cy="91" r="0.6" fill="white" opacity="0.28"/><circle cx="498" cy="107" r="2.0" fill="white" opacity="0.45"/><circle cx="191" cy="96" r="1.3" fill="white" opacity="0.69"/><circle cx="36" cy="101" r="1.6" fill="white" opacity="0.91"/><circle cx="412" cy="96" r="0.6" fill="white" opacity="0.54"/><circle cx="333" cy="232" r="1.7" fill="white" opacity="0.28"/><circle cx="324" cy="190" r="2.0" fill="white" opacity="0.85"/><circle cx="369" cy="180" r="0.7" fill="white" opacity="0.29"/><circle cx="233" cy="22" r="0.8" fill="white" opacity="0.57"/><circle cx="221" cy="233" r="0.5" fill="white" opacity="0.50"/><circle cx="353" cy="33" r="1.7" fill="white" opacity="0.89"/><circle cx="464" cy="227" r="0.6" fill="white" opacity="0.32"/><circle cx="65" cy="215" r="0.7" fill="white" opacity="0.58"/><circle cx="25" cy="193" r="0.8" fill="white" opacity="0.87"/><circle cx="445" cy="251" r="0.7" fill="white" opacity="0.88"/><circle cx="648" cy="107" r="1.0" fill="white" opacity="0.59"/><circle cx="51" cy="216" r="1.7" fill="white" opacity="0.28"/><circle cx="314" cy="229" r="1.5" fill="white" opacity="0.84"/><circle cx="211" cy="33" r="2.0" fill="white" opacity="0.66"/><circle cx="638" cy="90" r="0.5" fill="white" opacity="0.88"/><circle cx="268" cy="197" r="1.6" fill="white" opacity="0.72"/><circle cx="267" cy="168" r="1.9" fill="white" opacity="0.44"/><circle cx="440" cy="83" r="1.1" fill="white" opacity="0.58"/><circle cx="85" cy="116" r="0.7" fill="white" opacity="0.91"/></svg>
-<div class="meta"><div><strong>첫눈이 내리는 밤</strong><span class="rating">난이도 <b role="img" aria-label="어려움, 별 3개" title="어려움">★★★<i>★</i></b></span></div></div></button></div></section></div>
+<div class="meta"><div><strong>첫눈이 내리는 밤</strong><span class="rating">난이도 </span></div></div></button></div></section></div>
 <main id="game" hidden>
-<div id="wrap"><svg id="board" aria-label="음표 퍼즐"></svg></div>
+<div id="wrap"><svg id="board" aria-label="음표 퍼즐"></svg><section id="manuscript" aria-label="악보"><canvas id="paper" aria-label="현재 파트의 오선보"></canvas></section></div>
 <aside>
 <div class="top"><button id="back" style="background:none;border:none;color:#a9e6db;padding:6px 0">← 곡 선택</button><details id="tools"><summary aria-label="메뉴">•••</summary><div><button id="exportGame">플레이 로그 ↓ CSV</button><button id="fillAnswer">정답 채우기</button><button id="resetStage">현재 단계 초기화</button><button id="restart">곡 전체 초기화</button></div></details></div>
 <h1 id="heading"></h1>
@@ -52,7 +56,8 @@
 <div class="clocks" title="곡 선택 화면과 숨긴 탭에서 보낸 시간은 제외됩니다."><span>곡 전체 <time id="songClock">00:00</time></span><span>현재 단계 <time id="stageClock">00:00</time></span></div>
 <small id="clockWarning" hidden>기록을 저장하지 못했습니다. 닫기 전에 CSV로 내보내세요.</small>
 <section class="preferences" aria-label="설정">
-<div class="settingsRow"><label title="마우스를 올리면 색과 규칙 정보를 표시합니다"><input type="checkbox" id="infoEnabled" checked>정보 보기</label><button id="rules">규칙 보기</button></div>
+<div class="settingsRow"><label title="마우스를 올리면 색과 규칙 정보를 표시합니다"><input type="checkbox" id="infoEnabled" checked>정보 보기</label></div>
+<div class="helpLinks"><button id="rules">규칙 보기</button><button id="strategies" aria-haspopup="dialog">풀이법</button></div>
 <label><input type="checkbox" id="colorAssist">색약 모드</label>
 <label><input id="fadeHints" type="checkbox" checked>완료한 단서 흐리게</label>
 <div class="volumeRow"><label for="volume">음량</label><input id="volume" type="range" min="0" max="100" value="100" step="1"><output id="volumeText" for="volume">100%</output></div>
@@ -62,18 +67,30 @@
 <div id="msg" aria-live="polite"></div>
 <div id="keys"></div>
 <button id="refine" aria-keyshortcuts="S" title="빈 원에는 가능한 색을 채우고, 후보가 있으면 불가능한 색만 뺍니다."><kbd>S</kbd> 후보 정리</button>
-<nav><button id="undo">↶ 취소</button><button id="overview">전체 보기</button><button id="play" aria-keyshortcuts="Space">검사</button><button id="halt" hidden aria-keyshortcuts="Escape" title="소리만 정지 (Esc)">■ 정지 · Esc</button></nav>
+<nav><button id="undo">↶ 취소</button><button id="overview">전체 보기</button><button id="play" aria-keyshortcuts="Space">검사</button><button id="listen">▶ 재생</button></nav>
 <div id="track"><div id="bar"></div></div>
 <footer id="credit"></footer></aside>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <header><h2 id="guideTitle">풀이법</h2><form method="dialog"><button autofocus>닫기</button></form></header>
+ <div id="tiers" role="group" aria-label="난이도별 풀이법"></div>
+ <div class="lessonLayout">
+  <div id="lessonList" role="group" aria-label="풀이법 목록"></div>
+  <section id="lessonPane">
+   <select id="lessonSelect" aria-label="풀이법 선택"></select>
+   <article id="lesson" aria-live="polite"></article>
+   <div class="lessonFoot"><button id="prevLesson">‹ 이전</button><span id="lessonCount"></span><button id="nextLesson">다음 ›</button></div>
+  </section>
+ </div>
+</dialog>
 <dialog id="manual" aria-labelledby="ruleTitle"><form method="dialog"><button autofocus style="float:right">닫기</button></form><h2 id="ruleTitle">퍼즐 규칙</h2><p>Q · W · E · R · T 순서로 색을 선택합니다. 마우스를 올린 원이 없으면 클릭해 둔 원에 입력됩니다.</p><b>S　후보 정리</b><p>빈 원에는 이웃과 그룹에 한 색으로 확정된 정보만 반영합니다. 이미 색이 있으면 불가능한 색만 뺍니다. 취소로 되돌릴 수 있습니다.</p>
-<b>이웃한 원은 서로 다른 색</b><p>흰 선과 색 선 모두 적용됩니다. 작은 육각형에서 점선으로 이어진 모든 원에는 그 색을 쓸 수 없습니다.</p><p id="hintRule">작은 테두리 안에 이미 채워진 색은 고정된 단서입니다.</p>
+<b>이웃한 원은 서로 다른 색</b><p>흰 선과 색 선 모두 적용됩니다. 작은 육각형에서 점선으로 이어진 모든 원에는 그 색을 쓸 수 없습니다.</p>
 <b>색 선 하나가 한 그룹</b><p>숫자는 각 색을 몇 번 쓰는지 나타냅니다. 순서와 선의 색은 자유입니다. 숫자판을 누르면 해당 그룹이 강조됩니다. 그룹은 한 단계 안에서만 이어집니다. 단계 사이의 흰 선에도 이웃 규칙이 적용됩니다.</p>
 1·1·1·1·1　다섯 색을 한 번씩
 <svg viewBox="0 0 300 38" style="min-width:0;width:100%;max-width:300px" aria-hidden="true"><path d="M20 19H280" stroke="#ffbb65" stroke-width="4"/><circle cx="20" cy="19" r="13" fill="#ff9381" data-color="1"/><circle cx="85" cy="19" r="13" fill="#ffdc72" data-color="2"/><circle cx="150" cy="19" r="13" fill="#69e1bd" data-color="3"/><circle cx="215" cy="19" r="13" fill="#8abaff" data-color="4"/><circle cx="280" cy="19" r="13" fill="#d5a4ff" data-color="5"/></svg>
 2·1·1·1　한 색만 두 번
 <svg viewBox="0 0 300 38" style="min-width:0;width:100%;max-width:300px" aria-hidden="true"><path d="M20 19H280" stroke="#82ddfe" stroke-width="4"/><circle cx="20" cy="19" r="13" fill="#ff9381" data-color="1"/><circle cx="85" cy="19" r="13" fill="#8abaff" data-color="4"/><circle cx="150" cy="19" r="13" fill="#ff9381" data-color="1"/><circle cx="215" cy="19" r="13" fill="#69e1bd" data-color="3"/><circle cx="280" cy="19" r="13" fill="#ffdc72" data-color="2"/></svg>
 <b>한 원에 한 색으로 확정</b><p>여러 색을 선택해 후보를 메모할 수 있습니다. 다시 누르면 빠집니다. 검사할 때 빈 원과 후보가 여러 개인 원은 가느다란 소리로 들립니다. F 또는 Delete 키로 마우스가 가리키는 원을 비웁니다. 이번 단계의 모든 원을 한 색씩 확정한 뒤 검사하세요.</p>
-<p>빈 곳을 좌클릭한 채 끌어 이동하고 휠로 확대하거나 축소합니다. 빛나는 흰 점에서 재생이 시작됩니다.</p><b>검사 · Space</b><p>충돌과 미완성 원을 모두 표시하고, 연주 순서상 첫 문제 주변을 4초간 들려줍니다. 통과하면 지금까지 완성한 악기가 처음부터 연주됩니다. 재생 중에도 다음 단계를 풀 수 있습니다. 정지 버튼이나 Esc로 소리만 멈춥니다.</p></dialog></main>
+<p>빈 곳을 좌클릭한 채 끌어 이동하고 휠로 확대하거나 축소합니다. 빛나는 흰 점에서 재생이 시작됩니다.</p><b>재생</b><p>재생을 시작할 때 한 색으로 확정된 음만 들려줍니다. 재생 중에는 편집할 수 없습니다. 정지 버튼이나 Esc로 멈춥니다.</p><b>검사 · Space</b><p>충돌이나 미완성 원이 있으면 검사 결과만 표시합니다. 통과하면 지금까지 완성한 악기가 처음부터 연주됩니다. 연주가 끝나면 다음 단계가 열립니다. 건너뛰기 버튼이나 Esc로 남은 연주를 생략할 수 있습니다.</p></dialog></main>
 <div hidden id="show"><canvas id="night"></canvas></div>
 <style>
 body{background:#091522;overflow:hidden}
@@ -91,7 +108,7 @@ h1{font-size:clamp(21px,1.8vw,30px);letter-spacing:-1px;font-family:inherit;font
 #keys,nav{display:grid;gap:8px;grid-template-columns:repeat(5,1fr);margin:0}
 #keys button{width:auto;min-width:0;padding:10px 0;font-size:16px}
 nav{grid-template-columns:1fr 1fr}nav button{padding:11px 3px;font-size:14px}
-#play{margin:0;grid-column:1/-1}nav:has(#halt:not([hidden])) #play{grid-column:auto}#halt{font-size:13px;color:#ffe3c2;padding-inline:2px}#halt[hidden]{display:none}
+#play,#listen{margin:0}#play[hidden]{display:none}#play[hidden]+#listen{grid-column:1/-1}
 #board .pending>.node{stroke:#ffbf68;stroke-width:5;stroke-dasharray:9 4}
 #board .pending>.cross{stroke:#ffbf68}#msg{font-size:13px;margin:0}#track{margin:0}
 details{position:relative;margin:0}summary{list-style:none;padding:3px 9px;color:#bcd0db;letter-spacing:3px}
@@ -130,7 +147,7 @@ aside{position:relative;z-index:2;background:#091522}
 #hoverInfo .unused{color:#aaa}.unused i{background:#575757!important}
 #hoverInfo b{display:block;margin-top:6px;color:#ff8393}
 #board .probe{stroke:transparent;stroke-width:15;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:help}
-#board .unfilled{fill:#353535;stroke:#dedede;stroke-width:4.5}
+#board .unfilled{fill:none;pointer-events:all;stroke:#dedede;stroke-width:4.5}
 #board .cross{stroke:#fff;stroke-width:5;stroke-linecap:round;pointer-events:none}
 #board.examining>line:not(.probe),#board.examining>g{opacity:.31}
 #board.fadeHints>.spent:not(.nearby,.pointed,.traced,.wrong,.clash,.fault){opacity:.065}
@@ -142,6 +159,7 @@ aside{position:relative;z-index:2;background:#091522}
 #board.examining>g.nearby,#board.examining>g.pointed,#board.examining>g.traced,#board.examining>g.wrong,#board.examining>line.traced,#board.examining>line.clash{opacity:1}
 #board .traced rect{stroke-width:5;fill:#203e51}
 #board .traced text{fill:white;font-weight:bold}
+#board line.g-1.traced:not(.silver){stroke:#64b7de}
 #board line.traced,#board .traced line{stroke-width:10;filter:drop-shadow(0 0 5px #d0eeff99)}
 #board .traced line{stroke-width:4}
 #board .nearby>circle:first-of-type,#board .nearby>.node{stroke:#f4ffff;stroke-width:4}
@@ -162,7 +180,73 @@ aside{position:relative;z-index:2;background:#091522}
 #board .errorId{display:none;pointer-events:none}
 #board .groupError .errorId{display:inline}
 #board.examining line.groupError:not(.traced):not(.clash){opacity:.3}
-</style><div id="hoverInfo" hidden></div><script>
+#wrap{display:flex;flex-direction:column}#board{flex:1;min-height:0}#manuscript{flex-shrink:0}
+#manuscript{display:flex;align-items:center;gap:10px;padding:0 15px;background:linear-gradient(180deg,#122c42,#0b1e30);height:clamp(102px,14vh,136px);border-top:1px solid #507892;box-shadow:inset 0 4px 12px #050f1866}
+#paper{flex:1;min-width:0;height:100%}
+#board .rune{display:none;fill:none;stroke:#fff;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+#board .engraved .rune{display:block}
+#board .engraved .node{stroke:#fff;stroke-width:2.5}
+#board .engraved .seal{fill:#07172d;fill-opacity:.49;stroke:none}
+#board .seal{display:none;pointer-events:none}
+#board .engraved .seal{display:block}
+#board#board line.silver:not(.clash):not(.fault){stroke:white;opacity:.94;stroke-width:3.5;transition:stroke .18s,opacity .18s}
+#board#board.examining line.silver:not(.traced):not(.clash):not(.fault){opacity:.24}
+#board .retired{display:none}
+#board.fadeHints>g.contextOnly:not(.nearby,.pointed){opacity:.20}
+#board#board.fadeHints>line.silver.contextOnly:not(.traced){opacity:.13}
+body.concert aside{border-radius:12px}
+#game.checking #board g[id^=n]>circle:not(.node):not(.seal){display:none}
+@media(prefers-reduced-motion:no-preference){
+ #game.checking #board .engraved.hit .rune{animation:scribe .29s ease-out}
+ @keyframes scribe{from{stroke-dasharray:150;stroke-dashoffset:150}to{stroke-dasharray:150;stroke-dashoffset:0}}
+}
+
+
+.helpLinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#strategies,#rules{font-size:13px;padding:6px 3px;color:#bde9e6;border-radius:8px}
+#guide[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:min(700px,93dvh)}
+#guide{width:min(930px,95vw);max-width:95vw;max-height:93dvh;padding:0;background:#0e2031;box-shadow:0 18px 100px #0008;overflow:auto;line-height:1.65}
+#guide header,#guide .lessonFoot{display:flex;align-items:center;justify-content:space-between}
+#guide header{padding:16px 22px 10px}
+#guide h2{margin:0;font-size:22px}
+#guide button,#lessonSelect{font:inherit;font-size:14px;padding:6px 13px;border-radius:8px}
+#tiers{display:flex;gap:6px;padding:0 22px 15px;border-bottom:1px solid #30475e}
+#tiers button{background:transparent;color:#a6bed0;border-color:#344c60}
+#tiers button[aria-pressed=true]{background:#98edd5;color:#0b2532;border-color:#98edd5}
+#guide .lessonLayout{display:grid;grid-template-columns:243px minmax(0,1fr);min-height:0}
+#lessonList{overflow:auto;min-height:0;padding:12px;background:#091a29;border-right:1px solid #284057;scrollbar-color:#41627b transparent}
+#lessonList button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:none;padding:9px 10px;background:none;color:#c2d2df}
+#lessonList button:hover{background:#183248}
+#lessonList button[aria-current=true]{background:#1e4454;color:#a8ffe5}
+#lessonList small,#lessonCount{font:13px Consolas,monospace;color:#90adbe}
+#lesson{min-height:0;overflow:auto;scrollbar-color:#41627b transparent}
+#lessonPane{min-height:0;display:flex;flex-direction:column;min-width:0;padding:22px 26px 16px;gap:16px}
+#lessonSelect{display:none;width:100%;background:#162e42;color:white;border:1px solid #4a687f}
+#lesson h3{font-size:21px;letter-spacing:-.4px;margin:0 0 5px}
+#lesson h3 small{color:#f7cc76;font-size:14px;margin-left:10px}
+#lesson p{margin:0 0 12px;color:#c7dae7;word-break:keep-all}
+#lesson figure{margin:16px 0;background:#091928;border-radius:12px;padding:12px 12px 10px;border:1px solid #294156}
+#lesson figcaption{display:flex;gap:12px;justify-content:space-between;align-items:center;color:#a2bbd0;font-size:13px;flex-wrap:wrap}
+#lesson svg{min-width:0;min-height:0;height:auto;display:block;margin:3px auto;width:100%;max-height:218px}
+#lesson .deduction{border-left:3px solid #86e0ce;padding:8px 12px;background:#163446;color:#e0faf6;border-radius:0 6px 6px 0;word-break:keep-all}
+#lesson .swatch{display:inline-flex;vertical-align:middle;align-items:center;font:bold 13px Consolas;margin:0 2px;gap:4px;color:#ecf6ff}
+#lesson .swatch i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--tone)}
+#guide .lessonFoot{margin-top:auto;border-top:1px solid #2b4357;padding-top:12px}
+@media(max-width:735px){
+ #guide .lessonLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #lessonList{display:none}
+ #lessonSelect{display:block}
+ #lessonPane{padding:12px;gap:10px}
+ #guide header{padding:10px 12px}
+ #tiers{padding:0 12px 10px;gap:4px}
+ #tiers button{flex:1 0 auto;padding:6px 2px;font-size:12px;white-space:nowrap}
+ #lesson h3{font-size:17px}
+ #lesson{font-size:14px}
+ #lesson figure{padding:7px;margin:10px 0}
+ #lesson figcaption{font-size:12px;gap:5px}
+}
+
+</style><div id="hoverInfo" hidden></div><script src="classical.js"></script><script>
 document.ondragstart=document.onselectstart=()=>false;
 const seasons=[
  {title:'새들이 깨어나는 언덕',name:'봄 · 1악장',speed:.315,sky:['#345b78','#ffd7b6','#337367','#99c882','#ffe2ed'],
@@ -204,7 +288,7 @@ function arrange(piece,index){
 }
 
 const $=id=>document.getElementById(id);const puzzles=[{"colors":[[2,16,16,4,8,4,1,2,4,8,16,8,16,8,1,4,1,2,1,2,16,2,4,8,2,16,8,4,8,16,1],[2,8,16,1,4,2,4,16,2,1,16,1,2,1,16,4,8,4,16,8,2,1,16,1,2,4,1,16,8,16,8],[16,8,8,2,1,16,4,16,4,4,2,8,2,1,1,16,1,4,16,16,4,2,16,8,1,4,2,8,4,2,8],[2,16,16,8,2,2,4,16,1,8,16,1,2,16,4,2,4,8,4,2,8,16,1,4,2,16,2,4,2,1,8],[4,2,8,1,8,2,16,4,1,4,8,2,16,4,16,1,16,8,16,4,2,4,2,4,1,1,4,16,4,16,4],[1,4,2,16,1,16,8,2,4,8,1,4,1,16,2,4,16,8,2,8,1,8,2,1,4,16,2,16,1,4,16,1,8,4,1,8,16,1,2,8,16,1,16,4,2,8,16,4,16]],"types":[[4,5,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[5,5,4,4,4,4,4,5,5,5,5]],"pin":[1,2,4,1,2,3,1,3,5,1,5,1,3,2,2,4,3,1,2,4,5,4,1,4,3,4,1,4,2,1,3,2,3,2,3,1,1,4,5,2,2,4,3,5,4,5,2,5,5,2,3,1,2,1,3,5,4,3,1,2,4,1,1,4,1,1,2,5,3,1,5,2,4,5,3,5,4,3,5,1,3,1,4,3,2,5,1,1,3,5,1,3,1,5,1,1,2,2,4,1,5,3,2,4,2,5,3,2,4,1,4,5,1,4,1,4,1,4,4,5,1,4,3,1,2,3,4,5,1,2,5,4,2,3,1,3,5,5,1,3,1,2,4,2,2,2,4,2,1,4,1,2,1,5,4,4,3,4,5,1,3,4,2,1,4,3,2,2,3,1,1,3],"skip":[],"hints":{"0":2,"4":8,"5":4,"9":8,"12":16,"16":1,"18":1,"20":16,"26":8,"29":16,"32":8,"33":16,"40":1,"43":2,"47":8,"49":16,"54":1,"56":4,"58":16,"60":16,"66":1,"69":16,"71":4,"74":2,"75":1,"76":1,"77":16,"80":16,"89":8,"96":8,"97":2,"100":16,"102":8,"105":2,"109":4,"110":8,"121":2,"122":1,"125":2,"130":16,"133":4,"134":8,"137":4,"138":16,"142":16,"146":2,"147":4,"153":16,"154":4,"163":4,"164":8,"168":16,"172":8,"182":16,"184":4,"188":4,"193":2,"200":8}},{"colors":[[2,16,16,4,8,4,1,2,4,8,16,8,16,8,1,4,1,2,1,2,16,2,4,8,2,16,8,4,8,16,1],[2,8,16,1,4,2,4,16,2,1,16,1,2,1,16,4,8,4,16,8,2,1,16,1,2,4,1,16,8,16,8],[16,8,8,2,1,16,4,16,4,4,2,8,2,1,1,16,1,4,16,16,4,2,16,8,1,4,2,8,4,2,8],[2,16,16,8,2,2,4,16,1,8,16,1,2,16,4,2,4,8,4,2,8,16,1,4,2,16,2,4,2,1,8],[4,2,8,1,8,2,16,4,1,4,8,2,16,4,16,1,16,8,16,4,2,4,2,4,1,1,4,16,4,16,4],[1,4,2,16,1,16,8,2,4,8,1,4,1,16,2,4,16,8,2,8,1,8,2,1,4,16,2,16,1,4,16,1,8,4,1,8,16,1,2,8,16,1,16,4,2,8,16,4,16]],"types":[[4,5,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[5,5,4,4,4,4,4,5,5,5,5]],"pin":[1,2,4,1,2,3,1,3,5,1,5,1,3,2,2,4,3,1,2,4,5,4,1,4,3,4,1,4,2,1,3,2,3,2,3,1,1,4,5,2,2,4,3,5,4,5,2,5,5,2,3,1,2,1,3,5,4,3,1,2,4,1,1,4,1,1,2,5,3,1,5,2,4,5,3,5,4,3,5,1,3,1,4,3,2,5,1,1,3,5,1,3,1,5,1,1,2,2,4,1,5,3,2,4,2,5,3,2,4,1,4,5,1,4,1,4,1,4,4,5,1,4,3,1,2,3,4,5,1,2,5,4,2,3,1,3,5,5,1,3,1,2,4,2,2,2,4,2,1,4,1,2,1,5,4,4,3,4,5,1,3,4,2,1,4,3,2,2,3,1,1,3],"skip":[],"hints":{"3":4,"11":8,"15":4,"23":8,"26":8,"38":16,"44":1,"46":4,"57":1,"61":8,"63":8,"69":16,"75":1,"77":16,"99":4,"102":8,"109":4,"110":8,"121":2,"123":8,"135":2,"140":16,"144":2,"152":4,"168":16,"171":16,"175":1,"185":16,"193":2}},{"colors":[[2,16,16,4,8,4,1,2,4,8,16,8,16,8,1,4,1,2,1,2,16,2,4,8,2,16,8,4,8,16,1],[2,8,16,1,4,2,4,16,2,1,16,1,2,1,16,4,8,4,16,8,2,1,16,1,2,4,1,16,8,16,8],[16,8,8,2,1,16,4,16,4,4,2,8,2,1,1,16,1,4,16,16,4,2,16,8,1,4,2,8,4,2,8],[2,16,16,8,2,2,4,16,1,8,16,1,2,16,4,2,4,8,4,2,8,16,1,4,2,16,2,4,2,1,8],[4,2,8,1,8,2,16,4,1,4,8,2,16,4,16,1,16,8,16,4,2,4,2,4,1,1,4,16,4,16,4],[1,4,2,16,1,16,8,2,4,8,1,4,1,16,2,4,16,8,2,8,1,8,2,1,4,16,2,16,1,4,16,1,8,4,1,8,16,1,2,8,16,1,16,4,2,8,16,4,16]],"types":[[4,5,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[5,5,4,4,4,4,4,5,5,5,5]],"pin":[1,2,4,1,2,3,1,3,5,1,5,1,3,2,2,4,3,1,2,4,5,4,1,4,3,4,1,4,2,1,3,2,3,2,3,1,1,4,5,2,2,4,3,5,4,5,2,5,5,2,3,1,2,1,3,5,4,3,1,2,4,1,1,4,1,1,2,5,3,1,5,2,4,5,3,5,4,3,5,1,3,1,4,3,2,5,1,1,3,5,1,3,1,5,1,1,2,2,4,1,5,3,2,4,2,5,3,2,4,1,4,5,1,4,1,4,1,4,4,5,1,4,3,1,2,3,4,5,1,2,5,4,2,3,1,3,5,5,1,3,1,2,4,2,2,2,4,2,1,4,1,2,1,5,4,4,3,4,5,1,3,4,2,1,4,3,2,2,3,1,1,3],"skip":[],"hints":{"29":16,"50":8}},{"colors":[[2,16,16,4,8,4,1,2,4,8,16,8,16,8,1,4,1,2,1,2,16,2,4,8,2,16,8,4,8,16,1],[2,8,16,1,4,2,4,16,2,1,16,1,2,1,16,4,8,4,16,8,2,1,16,1,2,4,1,16,8,16,8],[16,8,8,2,1,16,4,16,4,4,2,8,2,1,1,16,1,4,16,16,4,2,16,8,1,4,2,8,4,2,8],[2,16,16,8,2,2,4,16,1,8,16,1,2,16,4,2,4,8,4,2,8,16,1,4,2,16,2,4,2,1,8],[4,2,8,1,8,2,16,4,1,4,8,2,16,4,16,1,16,8,16,4,2,4,2,4,1,1,4,16,4,16,4],[1,4,2,16,1,16,8,2,4,8,1,4,1,16,2,4,16,8,2,8,1,8,2,1,4,16,2,16,1,4,16,1,8,4,1,8,16,1,2,8,16,1,16,4,2,8,16,4,16]],"types":[[4,5,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[4,4,4,5,5,5],[5,5,4,4,4,4,4,5,5,5,5]],"pin":[1,2,4,1,2,3,1,3,5,1,5,1,3,2,2,4,3,1,2,4,5,4,1,4,3,4,1,4,2,1,3,2,3,2,3,1,1,4,5,2,2,4,3,5,4,5,2,5,5,2,3,1,2,1,3,5,4,3,1,2,4,1,1,4,1,1,2,5,3,1,5,2,4,5,3,5,4,3,5,1,3,1,4,3,2,5,1,1,3,5,1,3,1,5,1,1,2,2,4,1,5,3,2,4,2,5,3,2,4,1,4,5,1,4,1,4,1,4,4,5,1,4,3,1,2,3,4,5,1,2,5,4,2,3,1,3,5,5,1,3,1,2,4,2,2,2,4,2,1,4,1,2,1,5,4,4,3,4,5,1,3,4,2,1,4,3,2,2,3,1,1,3],"skip":[35,42,47,56,58,71,95,100,103,106,107,120,121,123,129,133,151,152,158,159,160,161,171],"hints":{}}]
-const ratings=['쉬움','보통','어려움','매우 어려움']
+const ratings=['1성','2성','3성','4성','5성']
 function cover(piece,i){
  const [top,light,hill,land,spark]=piece.sky
  let dots=''
@@ -261,10 +345,10 @@ function amberCover(){
  return '<svg viewBox="0 0 700 260" aria-hidden="true"><defs><radialGradient id="amber" cx=".72" cy=".5" r=".78"><stop stop-color="#f6b736"/><stop offset=".42" stop-color="#9b4d15"/><stop offset="1" stop-color="#26142c"/></radialGradient></defs><path fill="url(#amber)" d="M0 0H700V260H0Z"/>'+cells+'<path fill="none" stroke="#ffdc85" stroke-width="3" stroke-dasharray="8 10" d="M-10 210C170 230 320 24 212 58S270 285 503 116"/><g transform="translate(503 116) rotate(-19)"><path d="M0 -8Q-91 -15 -67 -57Q-30 -82 0 -8Q5 -79 41 -56Q60 -21 0 -8" fill="#fffbe5" opacity=".85"/><ellipse rx="48" ry="28" fill="#301e26"/><path d="M-26 -21Q-12 0 -26 21M-1 -23Q13 0 -1 23" fill="none" stroke="#ffd354" stroke-width="14"/><circle cx="36" cy="-6" r="5" fill="white"/></g></svg>'
 }
 
-const difficulty=[1,2,3,4,3,4]
+const difficulty=[1,2,3,4,3,5]
 function stars(n){
  const name=ratings[n-1]
- return '<b role="img" aria-label="'+name+', 별 '+n+'개" title="'+name+'">'+'★'.repeat(n)+'<i>'+'★'.repeat(4-n)+'</i></b>'
+ return '<b role="img" aria-label="'+name+', 별 '+n+'개" title="'+name+'">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></b>'
 }
 const cards=seasons.map((piece,i)=>{
  const btn=document.createElement('button')
@@ -273,11 +357,61 @@ const cards=seasons.map((piece,i)=>{
 
  return btn
 })
+$('song').querySelector('.rating').innerHTML='난이도 '+stars(difficulty[4])
 cards.push($('song'))
 const flightCard=document.createElement('button')
 flightCard.className='song'
 flightCard.innerHTML=amberCover()+'<div class="meta"><div><strong>'+flight.title+'</strong><span class="rating">난이도 '+stars(difficulty[5])+'</span></div></div>'
 cards.push(flightCard)
+const classical=window.classicalPieces||[]
+function classicCover(piece,h){
+ const [sky,glow,hill,near,star]=piece.sky
+ const path=(fill,d)=>'<path fill="'+fill+'" d="'+d+'"/>'
+ const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ let s='<svg viewBox="0 0 700 260" aria-hidden="true"><defs><linearGradient id="dawn'+h+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset=".91" stop-color="'+glow+'"/></linearGradient></defs><rect width="700" height="260" fill="url(#dawn'+h+')"/>'
+ s+=repeat(43,i=>circle(i*173%700,(i*47)%146,1+i%3,star))
+ s+=circle([455,273,510,344][h],[125,100,79,110][h],h===2?40:57,h===1?'#fff5d5':star)
+ if(h===3){
+  s+=path(hill,'M0 113L86 41 195 139 293 78 357 156 490 23 593 124 648 79 700 124V260H0Z')
+  s+=path(near,'M0 76L204 164 306 199 463 122 571 79 700 96V260H0Z')
+  s+=path('#08182a','M397 218L411 144 452 115 492 148 510 221Z')
+  s+=path('#b0c5ad','M92 260L240 224 406 199 456 204 297 234 237 260Z')
+  s+=repeat(6,i=>'<ellipse cx="'+(210+i*38)+'" cy="'+(244-i*7+(i%2?4:-4))+'" rx="11" ry="4" fill="'+near+'"/>')
+  s+=circle(449,163,4,star)+circle(468,163,4,star)
+ }else{
+  s+=path(hill,'M0 144Q108 80 243 142T511 140T700 142V260H0Z')
+  s+=path(near,'M0 174Q133 145 310 207T700 159V260H0Z')
+ }
+ if(h===0){
+  s+=path(near,'M129 200V95H114L200 15 286 95H271V216H245V115H155V210Z')
+  s+=path('#ffca77','M167 165Q180 158 180 134Q180 112 200 111Q220 112 220 134Q220 158 233 165Z')+circle(200,169,7,star)
+  s+=repeat(4,i=>'<path transform="translate('+(358+53*i)+' '+(63-i%3*14)+')" d="M0 0Q11 -3 19 5Q26 -5 40 -4Q28 0 19 13Z" fill="'+near+'"/>')
+ }
+ if(h===1){
+  s+=path('#f5d8b8','M247 260L346 176 371 176 483 260Z')
+  s+=path(near,'M210 200V109Q350 -55 490 109V200H465V118Q350 -9 235 118V200Z')
+  for(let i=0;i<24;i++){const a=i/23*Math.PI;s+=circle(350+133*Math.cos(a),122-83*Math.sin(a),12+i%4,near)+circle(349+133*Math.cos(a),120-83*Math.sin(a),6+i%6,i%2?star:'#df6c80')}
+  s+=repeat(26,i=>circle(i*151%700,193+i*23%64,4+i%5,star))
+ }
+ if(h===2){
+  s+='<g transform="translate(178 71) rotate(-9 114 67)">'+path('#f7ddc5','M0 0H228V134H0Z')+path('#ce9b92','M0 134L114 42 228 134Z')+path('#fff0d2','M0 0L114 81 228 0Z')+circle(114,76,17,'#a23959')+circle(114,76,9,'#e66c78')+'</g>'
+  s+=repeat(8,i=>circle(417+i*31,163+Math.sin(i)*20,3+i%3,star))
+ }
+ return s+'</svg>'
+}
+for(const card of cards){
+ const badge=document.createElement('span')
+ badge.className='unrated';badge.textContent='난이도 조정 전'
+ card.querySelector('.rating').append(badge)
+}
+classical.forEach((piece,h)=>{
+ const card=document.createElement('button')
+ card.className='song'
+ card.innerHTML=classicCover(piece,h)+'<div class="meta"><div><strong>'+piece.title+'</strong><span class="rating">난이도 '+stars(piece.stars)+'</span></div></div>'
+ difficulty.push(piece.stars);cards.push(card)
+})
+
 // Keep song IDs stable while matching keyboard navigation to the visible order.
 cards.map((_,i)=>i).sort((a,b)=>difficulty[a]-difficulty[b]).forEach(i=>$('cards').append(cards[i]))
 const playLog=(()=>{
@@ -423,11 +557,105 @@ function output(){
  return outputGain
 }
 cards.forEach((button,index)=>button.onclick=()=>enter(index))
+function makeScore(model){
+ const {paths,P,d,schedule,names,instruments}=model
+ const el=id=>document.getElementById(id),paper=el('paper')
+ let v,palette,phase,sel,track=0,anchor=-1,time=-1,old=[],playingTrack=-1
+ const notePos=n=>Math.floor(n/12)*7+[0,0,1,1,2,3,3,4,4,5,5,6][n%12]
+ const ctx=paper.getContext('2d')
+ let dense=false,events=[],editBeat=0
+ function write(){
+  if(!v||!paper.clientWidth)return
+  const W=paper.clientWidth,H=paper.clientHeight,ratio=Math.min(devicePixelRatio,2)
+  if(paper.width!==Math.round(W*ratio)||paper.height!==Math.round(H*ratio)){
+   paper.width=Math.round(W*ratio);paper.height=Math.round(H*ratio)
+  }
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H)
+  const bass=instruments[track]<2&&!model.carol,base=notePos(bass?50:71)
+  const span=model.meter===3?(W<700?12:24):model.classic?(W<700?16:32):dense?16:W<700?32:64,rh=H
+  const left=35,right=W-8
+  const extent=Math.max(6,...events.map(e=>Math.abs(notePos(e[2])-base)))
+  const gap=Math.min(7,(rh-18)/extent),size=Math.min(gap*.58,Math.max(1.45,(right-left)/span*(dense?.087:.22)))
+  const line=(a,b,c,d,w=1,ink='#749cba88')=>{ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.lineWidth=w;ctx.strokeStyle=ink;ctx.stroke()}
+  const beat=playingTrack>=0?time:editBeat
+  const start=Math.min(model.beats-span,Math.max(0,Math.floor(beat/span)*span)),mid=rh/2
+  const x=t=>left+6+(right-left-7)*(t-start)/span
+  for(let j=-2;j<=2;j++)line(4,mid+j*gap,right,mid+j*gap)
+  ctx.font=(gap*5.2)+'px "Segoe UI Symbol",serif';ctx.fillStyle='#a4c6d8'
+  ctx.fillText(bass?'𝄢':'𝄞',6,mid+gap*(bass?1.2:1.7))
+  for(let j=0;j<=span;j+=model.meter){
+   let u=j===span?right:x(start+j)-6
+   line(u,mid-2*gap,u,mid+2*gap,1,'#7499b1')
+   if(j<span&&rh>68){ctx.fillStyle='#789bb4';ctx.font='10px Consolas';ctx.fillText(1+(start+j)/model.meter,u+2,mid-2*gap-8)}
+  }
+  for(const [i,t,n,len] of events){
+   if(t<start||t>=start+span)continue
+   const step=notePos(n)-base,dx=x(t),dy=mid-step*gap/2,dir=step>0?1:-1
+   const sounding=time>=t&&time<t+len
+   const ink=sounding?'#ffffff':palette[v[i][0]],highlight=i===anchor||sounding
+   for(let b=6;b<=Math.abs(step);b+=2)line(dx-size*1.45,mid-dir*b*gap/2,dx+size*1.45,mid-dir*b*gap/2,1,ink)
+   if([1,3,6,8,10].includes(n%12)){ctx.fillStyle=ink;ctx.font=Math.max(7,gap*1.9)+'px serif';ctx.fillText('♯',dx-size*2.9,dy+gap*.54)}
+   ctx.beginPath();ctx.ellipse(dx,dy,size,size*.68,-.36,0,Math.PI*2)
+   ctx.fillStyle=len>=2?'#102336':ink;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=highlight?2.2:1.55;ctx.stroke()
+   const u=dx-dir*size*.87,b=dy+dir*gap*2.58
+   if(len<4)line(u,dy,u,b,1.12,ink)
+   for(let f=0;f<(len<.5?2:len<1?1:0);f++){
+    const y=b-dir*f*gap*.54;ctx.beginPath();ctx.moveTo(u,y);ctx.quadraticCurveTo(u+size*1.8,y-dir*gap*.5,u+size*1.28,y-dir*gap*1.33);ctx.stroke()
+   }
+   if([.375,.75,1.5,3].includes(len)){ctx.beginPath();ctx.arc(dx+size*1.7,dy-1,1,0,7);ctx.fillStyle=ink;ctx.fill()}
+  }
+  if(time>=start&&time<start+span)line(x(time),mid-rh*.46,x(time),mid+rh*.46,1.7,'#ffffff')
+
+ }
+ function transcribe(){
+  events=[]
+  dense=model.fast&&paths[track].reduce((n,i)=>n+(schedule[i].events?.length||1),0)>105
+  for(const i of paths[track]){
+   if(v[i].length!==1)continue
+   const row=schedule[i],seq=row.events||[[P[i][0],row.note]]
+   seq.forEach(([t,n],j)=>events.push([i,t,n+model.pitchShift(i,v[i][0]),(seq[j+1]?.[0]??P[i][0]+row.length)-t]))
+  }
+  write()
+ }
+ function focus(i){
+  if(!v||!P[i]||d[i]||P[i][1]>=phase)return
+  anchor=i;track=P[i][1];editBeat=P[i][0];time=-1
+ }
+ const ro=new ResizeObserver(write);ro.observe(paper)
+ return {
+  draw(values,k,i,colors){
+   const changed=phase!==k
+   v=values;phase=k;palette=colors
+   let edited=-1
+   for(let l=0;l<phase;l++)for(const j of paths[l]){
+    const c=v[j].join("")
+    if(old[j]!==undefined&&old[j]!==c){edited=j}
+    old[j]=c
+   }
+   if(changed){track=k-1;anchor=-1;time=-1;editBeat=0;playingTrack=-1}
+   else if(edited>=0||sel!==i)focus(edited>=0?edited:i)
+   sel=i
+   transcribe()
+  },
+  play(k){track=playingTrack=k;anchor=-1;time=0;transcribe()},
+  tick(t){if(playingTrack<0)return;time=t;write()},
+  stop(){if(playingTrack<0)return;playingTrack=-1;time=-1;track=phase-1;transcribe()},
+  close(){ro.disconnect()}
+ }
+}
+
 function enter(index){
-const bee=index===5,layoutId=bee?4:index
-const piece=bee?flight:seasons[index],config=puzzles[index],score=bee?flightScore():piece?arrange(piece,index):null
+const custom=classical[index-6],bee=index===5,layoutId=custom?0:bee?4:index
+const piece=custom?custom:bee?flight:seasons[index],config=puzzles[index],score=custom?null:bee?flightScore():piece?arrange(piece,index):null
 const title=piece?.title??'첫눈이 내리는 밤'
-const reveal=bee?"림스키코르사코프 · 왕벌의 비행 (발췌 편곡)":piece?'비발디 · 사계 중 '+piece.name+' (주제 변주)':'Jingle Bells'
+const reveal=custom?custom.reveal+" (발췌 편곡)":bee?"림스키코르사코프 · 왕벌의 비행 (발췌 편곡)":piece?'비발디 · 사계 중 '+piece.name+' (주제 변주)':'Jingle Bells'
+function credit(){
+ $('credit').textContent=reveal
+ if(custom){
+  const a=document.createElement('a');a.href=custom.source;a.target='_blank';a.rel='noopener';a.textContent=custom.plate+' ↗'
+  $('credit').append(' · ',a)
+ }
+}
 $('library').hidden=true;$('game').hidden=false;document.title='잔향 · '+title
 $('heading').textContent=title
 $('passed').classList.remove('pop')
@@ -436,10 +664,10 @@ $('msg').textContent='';$('credit').innerHTML='';$('bar').style.width='0%'
 const levels=[{"rows":[[0,1],[2,3,4],[5,6,7,8],[9,10,11,12,13],[14,15,16,17,18],[19,20,21,22,23,24],[25,26,27,28,29,30]],"p":[[239,-83.00000000000001],[250,89.99999999999999],[403,-160.00000000000003],[424,-2],[410.99999999999994,159],[550.0000000000001,-241.00000000000006],[576,-76.00000000000001],[587,84],[555,240],[690.0000000000001,-322],[728,-162],[775,3],[755,164],[689,320.00000000000006],[835.9999999999999,-385.99999999999994],[890.0000000000001,-198.00000000000003],[926.9999999999999,-2.9999999999999996],[913,205.99999999999997],[828.0000000000001,393.00000000000006],[977.0000000000001,-450.00000000000006],[1045,-276.00000000000006],[1098,-97.00000000000001],[1082.9999999999998,94.99999999999997],[1067,288.00000000000006],[1006,461.99999999999994],[1138.0483134446956,-540.7827995283172],[1215.6331699456418,-331.4151416696445],[1255.0443990039257,-111.64029975270873],[1255.0443990039257,111.64029975270873],[1215.6331699456418,331.4151416696446],[1138.0483134446956,540.7827995283172]],"e":[[0,1],[2,3],[3,4],[2,0],[3,0],[3,1],[4,1],[5,6],[6,7],[7,8],[5,2],[6,2],[6,3],[7,3],[7,4],[8,4],[9,10],[10,11],[11,12],[12,13],[9,5],[10,5],[10,6],[11,6],[11,7],[12,7],[12,8],[13,8],[14,15],[15,16],[16,17],[17,18],[14,9],[14,10],[15,10],[16,10],[16,11],[16,12],[17,12],[17,13],[18,13],[19,20],[20,21],[21,22],[22,23],[23,24],[19,14],[20,14],[20,15],[21,15],[21,16],[22,16],[22,17],[23,17],[23,18],[24,18],[25,26],[26,27],[27,28],[28,29],[29,30],[25,19],[26,19],[26,20],[26,21],[27,21],[28,21],[28,22],[29,22],[29,23],[29,24],[30,24]],"path":[0,1,4,3,2,5,6,7,8,13,12,11,10,9,14,15,16,17,18,24,23,22,21,20,19,25,26,27,28,29,30],"n":31,"G":[[11,7,12,16,10],[4,7,6,5,10],[13,17,18,23,22],[4,1,0,3,2],[30,29,23,17,22],[21,15,20,14,9],[29,28,27,21,16]],"types":[4,5,4,4,5,5,5],"entry":[],"a":[2,16,16,4,8,4,1,2,4,8,16,8,16,8,1,4,1,2,1,4,16,2,4,8,2,16,8,4,8,16,1],"pending":[8,24],"alt":[1,4],"out":[[8,13],[24,30]],"b":[30,28,20,31,31,20,21,27,31,28,23,25,24,26,31,14,31,19,15,29,31,14,15,14,31,28,30,23,31,31,31],"answer":[2,16,16,4,8,4,1,2,5,8,16,8,16,8,1,4,1,2,1,4,16,2,4,8,6,16,8,4,8,16,1],"metrics":{"k":0,"n":31,"left":31,"steps":10,"waves":13}},{"rows":[[0,1],[2,3,4],[5,6,7,8],[9,10,11,12,13],[14,15,16,17,18],[19,20,21,22,23,24],[25,26,27,28,29,30]],"p":[[234,-82],[256,91.00000000000001],[394.00000000000006,-151.00000000000003],[436,-2],[386.99999999999994,153.99999999999997],[540,-235],[578.9999999999999,-77],[577,79],[553.9999999999999,235.99999999999997],[693.0000000000001,-320.00000000000006],[742.9999999999999,-170.99999999999994],[748,-5],[730.9999999999999,166],[672,314],[849.0000000000001,-398.00000000000006],[907.9999999999999,-202.99999999999997],[908.9999999999999,-6],[893.0000000000001,198],[824,386.00000000000006],[993.0000000000001,-458.00000000000006],[1047,-276],[1098.0000000000002,-94.00000000000001],[1078,100],[1069,283],[978.9999999999999,461.00000000000006],[1138.0483134446956,-540.7827995283172],[1215.6331699456418,-331.4151416696445],[1255.0443990039257,-111.64029975270873],[1255.0443990039257,111.64029975270873],[1215.6331699456418,331.4151416696446],[1138.0483134446956,540.7827995283172]],"e":[[0,1],[2,3],[3,4],[2,0],[3,0],[3,1],[4,1],[5,6],[6,7],[7,8],[5,2],[6,2],[6,3],[7,3],[7,4],[8,4],[9,10],[10,11],[11,12],[12,13],[9,5],[10,5],[10,6],[11,6],[11,7],[12,7],[13,7],[13,8],[14,15],[15,16],[16,17],[17,18],[14,9],[15,9],[15,10],[16,10],[16,11],[16,12],[17,12],[17,13],[18,13],[19,20],[20,21],[21,22],[22,23],[23,24],[19,14],[20,14],[20,15],[21,15],[21,16],[22,16],[22,17],[23,17],[23,18],[24,18],[25,26],[26,27],[27,28],[28,29],[29,30],[25,19],[26,19],[26,20],[27,20],[27,21],[28,21],[28,22],[28,23],[29,23],[30,23],[30,24]],"path":[0,1,4,3,2,5,6,7,8,13,12,11,10,9,14,15,16,17,18,24,23,22,21,20,19,25,26,27,28,29,30],"n":31,"G":[[0,3,6,5,10],[1,3,7,11,12],[20,19,26,27,28],[16,15,20,14,9],[1,4,7,13,12],[16,11,6,2,0]],"types":[4,4,4,5,5,5],"entry":[[9,5,2],[25,19,14]],"a":[2,8,16,1,4,2,4,16,2,1,16,1,2,1,16,4,8,4,16,8,2,1,16,1,2,4,1,16,8,16,8],"pending":[8,24],"alt":[8,4],"out":[[8,13],[24,30]],"b":[18,11,23,23,31,22,22,29,31,31,20,31,31,31,27,31,30,13,21,30,11,27,29,29,31,12,31,27,9,25,25],"answer":[2,8,16,1,4,2,4,16,10,1,16,1,2,1,16,4,8,4,16,8,2,1,16,1,6,4,1,16,8,16,8],"metrics":{"k":1,"n":31,"left":31,"steps":8,"waves":13}},{"rows":[[0,1],[2,3,4],[5,6,7,8],[9,10,11,12,13],[14,15,16,17,18],[19,20,21,22,23,24],[25,26,27,28,29,30]],"p":[[248.00000000000003,-88.00000000000001],[238,85],[404.00000000000006,-157.00000000000003],[420.99999999999994,3],[402,159],[533,-232],[600,-81.00000000000001],[585,82.99999999999999],[533,224.99999999999997],[683,-322.99999999999994],[743.9999999999999,-167.99999999999997],[769.9999999999999,3.9999999999999996],[727.9999999999999,157],[694.0000000000001,331.00000000000006],[851,-399.99999999999994],[894.0000000000001,-197.00000000000003],[939,2],[890,199],[841.0000000000001,395.00000000000006],[1000,-458.99999999999994],[1060,-288.99999999999994],[1084,-89],[1103,99],[1060,283],[979.9999999999999,460.00000000000006],[1138.0483134446956,-540.7827995283172],[1215.6331699456418,-331.4151416696445],[1255.0443990039257,-111.64029975270873],[1255.0443990039257,111.64029975270873],[1215.6331699456418,331.4151416696446],[1138.0483134446956,540.7827995283172]],"e":[[0,1],[2,3],[3,4],[2,0],[3,0],[3,1],[4,1],[5,6],[6,7],[7,8],[5,2],[6,2],[6,3],[7,3],[7,4],[8,4],[9,10],[10,11],[11,12],[12,13],[9,5],[10,5],[10,6],[11,6],[11,7],[12,7],[12,8],[13,8],[14,15],[15,16],[16,17],[17,18],[14,9],[14,10],[15,10],[15,11],[16,11],[16,12],[17,12],[17,13],[18,13],[19,20],[20,21],[21,22],[22,23],[23,24],[19,14],[20,14],[20,15],[21,15],[21,16],[22,16],[22,17],[23,17],[23,18],[24,18],[25,26],[26,27],[27,28],[28,29],[29,30],[25,19],[26,19],[26,20],[27,20],[27,21],[27,22],[28,22],[29,22],[29,23],[29,24],[30,24]],"path":[0,1,4,3,2,5,6,7,8,13,12,11,10,9,14,15,16,17,18,24,23,22,21,20,19,25,26,27,28,29,30],"n":31,"G":[[15,21,27,20,19],[9,10,6,11,7],[29,23,22,28,27],[4,3,7,6,2],[12,13,17,18,23],[22,17,16,12,11]],"types":[4,4,4,5,5,5],"entry":[[9,5,2],[25,19,14]],"a":[16,8,8,2,1,16,4,16,4,4,2,8,2,1,1,16,1,4,16,16,4,2,16,8,1,4,2,8,4,2,8],"pending":[8,24],"alt":[8,4],"out":[[8,13],[24,30]],"b":[26,9,30,31,29,26,30,30,31,23,11,11,27,15,21,31,3,31,31,20,20,30,24,31,31,6,22,30,28,22,10],"answer":[16,8,8,2,1,16,4,16,12,4,2,8,2,1,1,16,1,4,16,16,4,2,16,8,5,4,2,8,4,2,8],"metrics":{"k":2,"n":31,"left":30,"steps":11,"waves":16}},{"rows":[[0,1],[2,3,4],[5,6,7,8],[9,10,11,12,13],[14,15,16,17,18],[19,20,21,22,23,24],[25,26,27,28,29,30]],"p":[[247.00000000000003,-89.00000000000001],[246,87.99999999999999],[401,-153.99999999999997],[440,-0.9999999999999999],[406,158.00000000000003],[551,-235],[572,-75.99999999999999],[593,80.00000000000001],[537.9999999999999,230],[699.0000000000001,-323],[730.9999999999999,-166],[762.0000000000001,-1],[730,161.00000000000003],[702,324],[847.0000000000001,-398.00000000000006],[891.0000000000001,-201.00000000000003],[925.9999999999999,4.999999999999999],[917,202],[847.0000000000001,392],[999.0000000000001,-460.99999999999994],[1065,-288],[1076,-90.00000000000003],[1083.0000000000002,96.00000000000001],[1054.0000000000002,284.00000000000006],[979,462],[1138.0483134446956,-540.7827995283172],[1215.6331699456418,-331.4151416696445],[1255.0443990039257,-111.64029975270873],[1255.0443990039257,111.64029975270873],[1215.6331699456418,331.4151416696446],[1138.0483134446956,540.7827995283172]],"e":[[0,1],[2,3],[3,4],[2,0],[3,0],[3,1],[4,1],[5,6],[6,7],[7,8],[5,2],[6,2],[6,3],[7,3],[7,4],[8,4],[9,10],[10,11],[11,12],[12,13],[9,5],[9,6],[10,6],[11,6],[11,7],[12,7],[12,8],[13,8],[14,15],[15,16],[16,17],[17,18],[14,9],[15,9],[15,10],[16,10],[16,11],[17,11],[17,12],[18,12],[18,13],[19,20],[20,21],[21,22],[22,23],[23,24],[19,14],[20,14],[20,15],[21,15],[21,16],[22,16],[22,17],[23,17],[24,17],[24,18],[25,26],[26,27],[27,28],[28,29],[29,30],[25,19],[25,20],[26,20],[27,20],[27,21],[27,22],[28,22],[28,23],[29,23],[29,24],[30,24]],"path":[0,1,4,3,2,5,6,7,8,13,12,11,10,9,14,15,16,17,18,24,23,22,21,20,19,25,26,27,28,29,30],"n":31,"G":[[19,20,26,27,22],[6,2,3,4,1],[23,22,17,11,10],[15,10,9,6,11],[7,12,17,23,29],[21,27,28,29,30]],"types":[4,4,4,5,5,5],"entry":[[9,5,2],[25,19,14]],"a":[2,16,16,8,2,2,4,16,1,8,16,1,2,16,4,2,4,8,4,2,8,16,1,4,2,16,2,4,2,1,8],"pending":[8,24],"alt":[4,16],"out":[[8,13],[24,30]],"b":[10,26,30,30,22,30,31,27,23,31,31,25,31,20,14,31,31,9,12,10,10,28,31,31,31,26,18,30,31,31,29],"answer":[2,16,16,8,2,2,4,16,5,8,16,1,2,16,4,2,4,8,4,2,8,16,1,4,18,16,2,4,2,1,8],"metrics":{"k":3,"n":31,"left":31,"steps":9,"waves":15}},{"rows":[[0,1],[2,3,4],[5,6,7,8],[9,10,11,12,13],[14,15,16,17,18],[19,20,21,22,23,24],[25,26,27,28,29,30]],"p":[[255.00000000000003,-91],[228.00000000000003,81],[403,-155.00000000000003],[432,0],[392,156],[549,-234],[600,-83],[601,86],[539.9999999999999,229.99999999999997],[697,-332],[731.0000000000001,-167.00000000000003],[772,1.0000000000000002],[742,167],[674,312],[844,-390],[910.0000000000001,-207.00000000000003],[924,-4.000000000000001],[892.9999999999999,196],[840,392],[997.0000000000001,-462],[1046,-286],[1080,-87],[1091,101.99999999999999],[1066,289],[996.9999999999998,460.99999999999994],[1138.0483134446956,-540.7827995283172],[1215.6331699456418,-331.4151416696445],[1255.0443990039257,-111.64029975270873],[1255.0443990039257,111.64029975270873],[1215.6331699456418,331.4151416696446],[1138.0483134446956,540.7827995283172]],"e":[[0,1],[2,3],[3,4],[2,0],[3,0],[3,1],[4,1],[5,6],[6,7],[7,8],[5,2],[6,2],[6,3],[7,3],[7,4],[8,4],[9,10],[10,11],[11,12],[12,13],[9,5],[10,5],[10,6],[11,6],[11,7],[12,7],[12,8],[13,8],[14,15],[15,16],[16,17],[17,18],[14,9],[15,9],[15,10],[15,11],[16,11],[17,11],[17,12],[17,13],[18,13],[19,20],[20,21],[21,22],[22,23],[23,24],[19,14],[20,14],[20,15],[21,15],[21,16],[22,16],[22,17],[23,17],[24,17],[24,18],[25,26],[26,27],[27,28],[28,29],[29,30],[25,19],[25,20],[26,20],[27,20],[27,21],[27,22],[28,22],[29,22],[29,23],[29,24],[30,24]],"path":[0,1,4,3,2,5,6,7,8,13,12,11,10,9,14,15,16,17,18,24,23,22,21,20,19,25,26,27,28,29,30],"n":31,"G":[[15,16,22,29,30],[10,9,15,21,16],[0,2,6,5,10],[13,17,11,6,3],[12,11,7,3,2],[25,26,27,22,17]],"types":[4,4,4,5,5,5],"entry":[[9,5,2],[25,19,14]],"a":[4,2,8,1,8,2,16,4,1,4,8,2,16,4,16,1,16,8,16,4,2,4,2,4,1,1,4,16,4,16,4],"pending":[8,24],"alt":[2,2],"out":[[8,13],[24,30]],"b":[31,3,31,15,11,30,31,31,31,21,29,27,31,30,23,23,30,31,24,7,6,6,31,30,31,23,20,22,22,22,23],"answer":[4,2,8,1,8,2,16,4,3,4,8,2,16,4,16,1,16,8,16,4,2,4,2,4,3,1,4,16,4,16,4],"metrics":{"k":4,"n":31,"left":31,"steps":7,"waves":13}},{"rows":[[0,1],[2,3,4],[5,6,7,8],[9,10,11,12,13],[14,15,16,17,18],[19,20,21,22,23,24],[25,26,27,28,29,30,31],[32,33,34,35,36,37,38,39],[40,41,42,43,44,45,46,47,48]],"p":[[245.79697522283075,-84.7575776630451],[244.87587684551752,87.38309298221787],[359.2694250907739,-138.38526003496474],[384.99591206154196,1.7741747099610228],[358.35057871921924,140.74751412227735],[468.4927866864603,-201.5304166193153],[505.22469906026066,-69.62760558477542],[505.3233857025924,68.90773441398987],[468.9373530220232,200.49378778580243],[575.3829887281165,-268.6250477567201],[619.1252506231984,-141.09898667517646],[634.99518052375,2.4740071968457795],[619.0768879145108,141.31102876309487],[576.7719930298445,265.62956924329995],[689.8585278469825,-318.8968666462466],[740.8304913967735,-169.61775560599528],[759.9930304642075,-3.254788139033009],[740.8370289397499,169.58919939584635],[689.952940078305,318.69254851235996],[802.1352894765006,-373.903700672313],[856.3326575405564,-223.42645239435765],[881.8518936213102,-74.58041107763867],[881.2443304798119,81.44587157854083],[855.1585770112771,227.87893312907963],[801.7863283291163,374.6514162585196],[916.4960833878564,-424.4230544335679],[967.3824129211621,-290.29513804201116],[998.3290463492176,-153.09838410467233],[1009.9921848873053,3.973218665961075],[999.720106038545,143.73485861919644],[968.0158685421403,288.1757766548148],[914.2642619791266,429.20957499543636],[1024.1669015756017,-489.19030828199334],[1080.2945872450127,-348.1215373531601],[1113.7255580232654,-218.72444172009256],[1133.0524427380922,-66.46173339029093],[1133.1860949076195,64.1426091457143],[1114.531604742026,214.5793606830912],[1079.2552883902947,351.3303608878428],[1024.8794371427014,487.69574462164377],[1138.0483134446956,-540.7827995283172],[1190.906992807266,-411.51006607706944],[1229.1340193283067,-277.1814613747497],[1252.2597303182888,-139.4473657806658],[1260,0],[1252.2597303182888,139.4473657806658],[1229.1340193283067,277.1814613747497],[1190.906992807266,411.51006607706944],[1138.0483134446956,540.7827995283172]],"e":[[0,1],[2,3],[3,4],[2,0],[3,0],[3,1],[4,1],[5,6],[6,7],[7,8],[5,2],[6,2],[6,3],[7,3],[7,4],[8,4],[9,10],[10,11],[11,12],[12,13],[9,5],[10,5],[10,6],[11,6],[11,7],[12,7],[12,8],[13,8],[14,15],[15,16],[16,17],[17,18],[14,9],[15,9],[15,10],[16,10],[16,11],[16,12],[17,12],[17,13],[18,13],[19,20],[20,21],[21,22],[22,23],[23,24],[19,14],[20,14],[20,15],[21,15],[21,16],[22,16],[22,17],[23,17],[23,18],[24,18],[25,26],[26,27],[27,28],[28,29],[29,30],[30,31],[25,19],[25,20],[26,20],[27,20],[27,21],[28,21],[28,22],[29,22],[30,22],[30,23],[30,24],[31,24],[32,33],[33,34],[34,35],[35,36],[36,37],[37,38],[38,39],[32,25],[33,25],[33,26],[34,26],[34,27],[35,27],[35,28],[36,28],[36,29],[37,29],[37,30],[38,30],[38,31],[39,31],[40,41],[41,42],[42,43],[43,44],[44,45],[45,46],[46,47],[47,48],[40,32],[41,32],[41,33],[42,33],[42,34],[43,34],[43,35],[44,35],[44,36],[45,36],[45,37],[46,37],[47,37],[47,38],[47,39],[48,39]],"path":[0,1,4,3,2,5,6,7,8,13,12,11,10,9,14,15,16,17,18,24,23,22,21,20,19,25,26,27,28,29,30,31,39,38,37,36,35,34,33,32,40,41,42,43,44,45,46,47,48],"n":49,"G":[[39,31,30,38,47],[38,39,48,47,37],[33,42,43,44,45],[30,22,16,17,12],[9,15,10,11,16],[20,26,25,32,41],[7,12,8,4,3],[19,20,25,33,26],[44,35,43,34,42],[3,6,2,0,1],[5,6,11,7,4]],"types":[5,5,4,4,4,4,4,5,5,5,5],"entry":[[9,5,2],[25,19,14]],"a":[1,4,2,16,1,16,8,2,4,8,2,4,1,16,2,4,16,8,2,8,1,8,2,1,4,16,2,16,1,4,16,1,8,4,1,8,16,1,2,8,16,1,16,4,2,8,16,4,16],"pending":[],"alt":[],"out":[[8,13],[24,31]],"b":[15,12,14,31,23,19,31,19,23,26,30,23,31,31,15,31,30,10,10,11,7,29,30,31,23,24,26,27,31,20,20,31,28,31,31,29,31,29,23,31,24,29,21,20,31,30,29,21,27],"answer":[1,4,2,16,1,16,8,2,4,8,2,4,1,16,2,4,16,8,2,8,1,8,2,1,4,16,2,16,1,4,16,1,8,4,1,8,16,1,2,8,16,1,16,4,2,8,16,4,16],"metrics":{"k":5,"n":49,"left":40,"steps":11,"waves":21}}],pinData=[[0,[0,1],1,[199.71668729975113,7.910771314830223]],[0,[5,6],2,[607.1353376181454,-167.27906449072583]],[0,[5,6],4,[518.8646623818546,-149.72093550927423]],[0,[5,2],1,[455.28714684283017,-240.18645689567603]],[0,[11,12],2,[720.2166872997511,79.08922868516977]],[0,[11,12],3,[804.686456895676,62.2871468428301]],[0,[12,13],1,[677.2166872997511,237.58922868516981]],[0,[17,13],3,[822.2128531571699,302.686456895676]],[0,[21,22],5,[1045.7166872997511,-5.410771314830248]],[0,[21,15],1,[1015.2128531571699,-187.186456895676]],[0,[23,18],5,[930.2792455435709,298.92542103699213]],[0,[25,26],1,[1135.2661627321606,-418.8782161425518]],[0,[25,19],2,[1078.737009879518,-455.7049428684827]],[0,[1],2,[263.85141286314513,159.63575490862934]],[0,[2],2,[396.0407830366012,-230.658115593726]],[0,[2],4,[369.53083168535414,-97.38359023126682]],[0,[7],3,[614.1705236979213,149.59544680830135]],[0,[9],1,[662.8294763020788,-256.40455319169865]],[0,[9],2,[644.9580768243812,-376.8837421887543]],[0,[10],4,[700.8294763020787,-96.40455319169864]],[0,[15],5,[844.9580768243814,-143.1162578112457]],[0,[17],4,[873.5545134556082,146.96565752651927]],[0,[23],1,[1106.4454865443918,347.03434247348076]],[0,[27],4,[1309.92814119268,-66.59837657708991]],[1,[0,1],3,[289.3989499438195,-2.8302963027565085]],[1,[2,3],4,[370.6010500561805,-69.16970369724353]],[1,[5,6],1,[602.9666621830081,-167.64685702961341]],[1,[5,6],4,[516.0333378169919,-144.3531429703865]],[1,[17,18],2,[901.1118558272799,306.46477593864233]],[1,[16,10],1,[858.8438832714023,-119.26165359102924]],[1,[20,21],3,[1027.596348454263,-182.0568591846436]],[1,[22,23],2,[1028.5240935635636,190.02764127301998]],[1,[27,28],3,[1300.0203054403623,1.4723587269800191]],[1,[28,29],2,[1279.9538032366054,227.40139936107897]],[1,[29,30],3,[1219.4525975224485,450.56374653762305]],[1,[25,19],1,[1089.2872100016143,-461.17730159546267]],[1,[0],1,[166.7679608058475,-104.82220203652447]],[1,[0],4,[198.5,-20.512196331304878]],[1,[1],5,[188.7679608058475,68.17779796347557]],[1,[7],2,[617,9.717967697244887]],[1,[10],2,[794.8203491615461,-219.53505344362384]],[1,[10],4,[702.9999999999998,-101.71796769724489]],[1,[14],3,[819.6978008838881,-333.3286684305967]],[1,[17],5,[855.5071826038239,137.7066451116129]],[1,[18],4,[842.3761522022791,454.5807336665239]],[1,[20],5,[1088.355916477614,-333.7121146060046]],[1,[25],2,[1205.280352638848,-517.9605974917927]],[1,[25],5,[1073.3769818752921,-570.0849986444291]],[1,[28],5,[1303.5794524475498,163.4606489142551]],[1,[30],2,[1163.0580668471032,607.2321203280873]],[2,[0,1],3,[287.90365154573715,1.4431408153564291]],[2,[2,0],1,[344.5718163411978,-81.5111278785471]],[2,[4,1],2,[300.0970089401449,162.359273368971]],[2,[5,6],1,[610.32446406748,-166.71843183654678]],[2,[10,11],3,[712.3849812381783,-76.12632135009764]],[2,[10,11],5,[793.5781008066225,-108.21149635905107]],[2,[14,9],4,[748.4281836588021,-402.4888721214528]],[2,[16,12],3,[859.711496359051,116.07810080662273]],[2,[19,20],1,[985.0240935635633,-372.5276412730199]],[2,[19,20],2,[1074.3989499438194,-366.6697036972434]],[2,[19,20],4,[1107.8329960126107,-368.8985559200487]],[2,[21,22],1,[1048.8849812381784,10.873678649902331]],[2,[25,26],1,[1219.4525975224483,-450.56374653762293]],[2,[25,26],4,[1133.0162776276884,-425.88053876243396]],[2,[27,28],1,[1300.0203054403619,-1.4723587269799054]],[2,[29,30],1,[1134.7249749910889,420.2477184425254]],[2,[28,22],2,[1181.9653403173193,60.416498330617344]],[2,[1],5,[177.7066451116129,47.50718260382388]],[2,[5],3,[551.3761522022788,-300.5807336665238]],[2,[7],1,[607.8222020365243,150.2320391941525]],[2,[13],5,[723.3021991161121,395.6713315694035]],[2,[14],2,[869.3761522022788,-468.5807336665237]],[2,[16],4,[964.0097534024076,-64.44932079977013]],[2,[16],5,[968.3021991161119,66.67133156940349]],[2,[22],3,[1170.936174522126,141.24542805202958]],[2,[25],5,[1163.058066847103,-607.2321203280871]],[2,[29],4,[1273.3452845516465,290.0592251920306]],[2,[30],3,[1195.7604280507003,499.4268830507033]],[2,[30],5,[1073.3769818752921,570.0849986444292]],[3,[0,1],1,[291.5,-0.5000000000000124]],[3,[0,1],3,[201.5,-0.500000000000018]],[3,[2,3],1,[375.71668729975113,-73.08922868516977]],[3,[8,4],4,[450.78714684283,233.68645689567597]],[3,[11,7],3,[698.7128531571699,79.18645689567597]],[3,[17,18],2,[840.4254210369921,279.77924554357094]],[3,[17,18],5,[910.5476977873641,331.78547040132315]],[3,[18,13],1,[757.2792455435709,399.5745789630079]],[3,[19,20],1,[987,-374.5]],[3,[19,20],3,[1060.547697787364,-409.28547040132315]],[3,[19,20],5,[954.3755913195687,-366.8546630542943]],[3,[25,26],1,[1218.4153206581766,-453.31972505540995]],[3,[25,26],3,[1142.0552712938454,-407.55127281161685]],[3,[27,21],1,[1161.1114281871326,-145.60346257660322]],[3,[0],5,[177.36424509137066,-102.85141286314511]],[3,[4],1,[336.36424509137066,171.85141286314513]],[3,[5],1,[481.3642450913707,-248.8514128631451]],[3,[11],2,[711.2485372669084,-62.84083626901896]],[3,[13],2,[631.3418844062741,330.9592169633987]],[3,[13],4,[674.8294763020787,258.4045531916986]],[3,[14],1,[777.3642450913708,-411.8514128631452]],[3,[14],5,[874.1705236979215,-463.5954468083014]],[3,[17],3,[997,202]],[3,[21],2,[1130.8837421887542,-44.95807682438121]],[3,[26],4,[1270.516912134396,-286.3732184940257]],[3,[30],2,[1200.6647232134287,507.31363121367144]],[4,[3,4],5,[368.17553593252,67.78156816345319]],[4,[4,1],3,[291.42818365880225,159.4888721214529]],[4,[9,10],2,[669.6010500561806,-242.16970369724353]],[4,[14,15],4,[921.3989499438198,-305.8302963027566]],[4,[18,13],1,[775.571816341198,311.0111278785471]],[4,[19,20],4,[977.1010500561806,-366.6697036972436]],[4,[19,20],5,[1051.1705616795034,-407.83279133655407]],[4,[20,21],1,[1018.6010500561806,-179.16970369724345]],[4,[25,26],4,[1218.9565083992486,-451.9502227554366]],[4,[26,27],1,[1279.7377344186036,-228.85801701393325]],[4,[27,28],4,[1300.0203054403623,1.4723587269799054]],[4,[28,29],1,[1279.9538032366056,227.40139936107903]],[4,[29,30],4,[1219.4525975224485,450.56374653762316]],[4,[1],4,[157.60741484245952,71.73264035237631]],[4,[1],5,[184.77793854038092,24.67191283932229]],[4,[5],1,[551.3230548803461,-304.961985710822]],[4,[9],4,[726.3021991161122,-396.6713315694036]],[4,[11],3,[841.2820323027552,41]],[4,[16],1,[866.2878853939955,-45.35591647761396]],[4,[18],2,[906.4493207997701,366.99024659759243]],[4,[18],3,[804.5000000000001,453.4878036686951]],[4,[21],4,[1109.3021991161122,-151.67133156940343]],[4,[21],5,[1137.712114606005,-45.64408352238598]],[4,[23],1,[1091.0097534024078,355.44932079977025]],[4,[26],2,[1174.277253468028,-273.7030270636401]],[5,[0,1],5,[200.36051959773772,2.7851163865663153]],[5,[7,8],4,[532.1062757987443,133.22840237291615]],[5,[9,10],1,[552.3504681299204,-207.80515803130473]],[5,[9,5],3,[507.47311176864616,-277.68958801529743]],[5,[16,17],1,[795.3186812477159,86.11034644376304]],[5,[17,18],3,[759.2194485765074,233.92244211755627]],[5,[17,18],5,[671.5705204415474,254.35930579065]],[5,[19,20],5,[785.7673113255204,-310.3119335629488]],[5,[25,26],1,[986.3381980983289,-350.0287999350331]],[5,[25,26],3,[919.38405393014,-337.5787217847875]],[5,[29,30],1,[1028.843893726779,214.48295891002567]],[5,[29,30],2,[960.0673870816056,197.692474766744]],[5,[29,30],4,[1061.7009833029538,221.05676171695677]],[5,[32,25],2,[1003.1753757531317,-426.0450277667514]],[5,[40,41],2,[1205.4665252474338,-494.71824914389106]],[5,[42,43],2,[1285.3118935851194,-214.18809222761013]],[5,[42,43],4,[1196.2979248794782,-215.64470988046423]],[5,[46,47],2,[1253.4871682507946,355.992620755523]],[5,[40,32],1,[1062.535791168951,-555.9754260266081]],[5,[47,38],4,[1101.2483492622264,411.09077516195936]],[5,[1],1,[174.483291687977,96.65045262984157]],[5,[1],2,[184.5825219571304,49.89027558604177]],[5,[2],1,[390.671922096323,-202.06322468378565]],[5,[2],5,[334.2596716883663,-71.93593923519465]],[5,[4],4,[309.8155252755954,192.56786328382367]],[5,[5],4,[421.6792338143554,-254.9110429503227]],[5,[7],3,[465.3233857025924,-0.3742978887652839]],[5,[11],4,[662.4170793173281,-53.13210277818084]],[5,[14],5,[638.0381786854363,-367.4319200898705]],[5,[18],1,[628.4833586731288,326.7851724300032]],[5,[19],3,[761.2558489402962,-420.5177687360096]],[5,[20],4,[824.9301605350074,-159.74848774553683]],[5,[21],2,[952.8138793321323,-76.90346595798479]],[5,[22],1,[961.2014974779212,78.82834495279866]],[5,[24],4,[831.0885274452282,439.322747827923]],[5,[27],3,[1023.3387997516251,-219.54770490444253]],[5,[35],2,[1164.4549397436413,-130.13969803911186]],[5,[37],2,[1081.5150423576742,141.71025468939706]],[5,[40],3,[1163.058066847103,-607.2321203280873]],[5,[43],1,[1299.0732831903938,-86.06673944965848]],[5,[45],1,[1300.7947837619126,87.62701661911956]],[5,[48],3,[1084.6676871136883,587.5963524004221]]]
 const perm=[[3,5,1,2,4],[5,4,2,1,3],[2,3,4,5,1],[4,1,5,3,2]][index]
 const clues={...config?.hints}
-const instruments=[[0,2,5],[0,1,2,5]][index]??[0,1,2,3,4,5]
+const instruments=custom?custom.parts.map((_,k)=>k):[[0,2,5],[0,1,2,5]][index]??[0,1,2,3,4,5]
 const stages=instruments.length
 // Close the two outgoing candidates when there is no next sector.
-if(stages<6){
+if(!custom&&stages<6){
  levels.length=stages
  let last=levels.at(-1)
  last.answer.forEach((mask,j)=>{
@@ -449,8 +677,8 @@ if(stages<6){
  }
  })
 }
-const given=new Set([...Object.keys(clues).map(Number).filter(i=>i<levels.reduce((n,m)=>n+m.a.length,0)),...[[],[],[],[56,50,33,71,76,98,103,133,138,126,174,160],[]][layoutId]])
-$('hintRule').hidden=!given.size
+const legacyAnchors=new Set([...Object.keys(clues).map(Number).filter(i=>i<levels.reduce((n,m)=>n+m.a.length,0)),...[[],[],[],[56,50,33,71,76,98,103,133,138,126,174,160],[]][layoutId]])
+
 if(config){
  const mask=x=>perm.reduce((z,c,j)=>z|((x&(1<<j))?1<<(c-1):0),0)
  levels.forEach((m,k)=>{
@@ -469,11 +697,105 @@ if(bee){
 }
 
 let C=updatePalette()
+function setupGuide(){
+ const keys='QWERT'
+ const lessons=[
+ [1,'인접 색 소거','주변에서 이미 쓴 색을 지워 보세요.','star','Q W E R ?',5,'⑤는 네 이웃과 연결되어 있습니다. 원의 색도, 점선으로 연결된 육각형의 색도 ⑤에 쓸 수 없습니다.','⑤에는 [T]만 남습니다.'],
+ [1,'그룹 색 소거','다섯 색을 한 번씩 쓰는 그룹에서는 멀리 있는 원도 살펴보세요.','five','Q ? W ? E',24,'①③⑤에서 [QWE]를 이미 썼습니다. 같은 그룹의 빈 원 ②와 ④에는 이 세 색을 쓸 수 없습니다.','②와 ④에는 각각 [RT]만 남습니다.'],
+ [1,'중복 횟수 소진','두 번 나온 색이 있는지 먼저 찾으세요.','four','Q W Q ? ?',45,'[Q]가 두 번 나왔으므로 나머지 세 색은 한 번씩만 쓸 수 있습니다. [W]도 이미 한 번 나왔습니다.','빈 원 ④와 ⑤에는 [QW]를 쓸 수 없습니다. [ERT] 중 서로 다른 두 색을 씁니다.'],
+ [1,'유일 후보','특정 색을 넣을 수 있는 곳이 한 군데뿐인지 찾아보세요.','five','QW QE QWER QR ERT',5,'그룹에 다섯 색이 모두 필요합니다. [T]를 후보로 가진 원은 ⑤뿐입니다.','⑤는 후보가 세 개여도 [T]로 확정됩니다.'],
+ [2,'노출된 후보 쌍','같은 두 후보만 가진 원 두 개를 찾으세요.','five','QW QW QWE ERT ERT',3,'①과 ②는 서로 다른 색이어야 하므로 둘이 [QW]를 하나씩 차지합니다. 어느 쪽이 어떤 색인지는 아직 몰라도 됩니다.','③에서 [QW]를 지우면 [E]만 남습니다.'],
+ [2,'공통 이웃 소거','서로 연결된 두 원이 같은 두 후보를 가지면 공통 이웃을 보세요.','triangle','QW QW QWE',3,'①과 ②가 연결되어 있으므로 둘 중 하나는 [Q], 다른 하나는 [W]입니다. ③은 둘 모두와 연결됩니다.','③에서 [QW]를 지우면 [E]로 확정됩니다. 그룹 없이도 성립합니다.'],
+ [2,'숨겨진 후보 쌍','두 색이 들어갈 수 있는 위치가 같은 두 원으로 한정되는지 살펴보세요.','five','QWER QWT ERT ER RT',12,'③④⑤에는 [QW]가 없습니다. 두 색을 반드시 써야 하므로 그 자리는 ①과 ②입니다.','①과 ②에서 다른 색을 모두 지우고 [QW]만 남깁니다.'],
+ [2,'그룹 외부 소거','한 색이 들어갈 수 있는 모든 자리에 연결된 바깥 원을 찾으세요.','outer','QWE QRT WER ERT WET QET',6,'그룹 안에서 [Q]는 ①과 ②에만 들어갑니다. 바깥 원 ⑥은 두 원과 모두 연결되어 있습니다.','⑥에서 [Q]를 지웁니다. [ET]가 남습니다.'],
+ [2,'그룹 교집합 소거','두 그룹의 공통 구간에 특정 색이 반드시 들어가는지 확인하세요.','double','WE ER WT QWE QRT QWR QET QWT',678,'첫 그룹 ①~⑤에서 [Q]는 ④와 ⑤에만 들어갑니다. 두 원 모두 두 번째 그룹 ④~⑧에도 속합니다.','두 번째 그룹의 나머지 ⑥⑦⑧에서 [Q]를 지웁니다.'],
+ [3,'중복 가능한 색','두 번 등장할 수 있는 색을 찾으세요.','four','QW E QR T Q',13,'[WERT]는 각각 가능한 자리가 하나뿐입니다. 두 번 등장할 수 있는 색은 [Q]뿐이고, ⑤에 이미 하나 있습니다.','①과 ③ 중 정확히 하나는 [Q]입니다.'],
+ [3,'중복 위치 결정','중복될 색을 알았다면 서로 떨어진 두 자리를 찾으세요.','position','QW QE QR RT WT',13,'[W]의 ①⑤, [R]의 ③④, [T]의 ④⑤는 각각 이웃입니다. [E]는 ②에만 있어 두 번 쓸 수 있는 색은 [Q]뿐입니다.','①②③ 중 이웃하지 않는 ①과 ③에 [Q]를 놓으면 ②는 [E]입니다.'],
+ [3,'중복 쌍 독점','세 원이 두 색으로만 채워지는 구간을 찾으세요.','four','QW QW QW QER WET',45,'①②③은 [QW]만 사용합니다. 세 자리를 채우려면 그 안에서 중복이 한 번 생깁니다. 다른 곳에서는 어떤 색도 중복될 수 없습니다.','④에는 [ER], ⑤에는 [ET]만 남습니다.'],
+ [3,'색의 종류 제한','그룹을 완성하려면 서로 다른 색이 몇 종류 더 필요한지 세어 보세요.','four','QW ER QW QWRT QW',24,'①③⑤는 [QW] 두 색만 쓸 수 있습니다. 그룹 전체에 네 종류가 필요하므로 ②와 ④에는 서로 다른 새 색이 하나씩 들어가야 합니다.','④에서 [QW]를 지우면 [RT]가 남습니다. ②가 [R]로 정해지면 ④는 [T]입니다.'],
+ [3,'두 색 연쇄','두 후보가 같은 원들이 이어지면 한 칸씩 건너서 보세요.','chain','QW QW QW QW QW',135,'이웃끼리 색이 달라야 하므로 [QW]가 번갈아 나옵니다. 한 칸을 건너면 원래 색으로 돌아옵니다.','①③⑤는 같은 색이고, ②④는 그 반대입니다. 하나를 확정하면 나머지도 결정됩니다.'],
+ [4,'중복 그룹 외부 소거','필수로 등장하는 색과 외부 원의 연결을 함께 살펴보세요.','multi','R WET ET RT WET QWER',6,'그룹에 쓸 수 있는 색은 [WERT] 네 종류뿐이므로 모두 등장해야 합니다. [WE]가 들어갈 수 있는 ②③⑤는 모두 ⑥에 연결됩니다.','⑥에서 [WE]를 지워 [QR]만 남깁니다.'],
+ [4,'그룹 간 색 조합 공유','두 그룹에서 공통 부분을 제외한 나머지 색을 비교하세요.','double','WE ER WRT QET QRT QWR QET QWT',678,'두 그룹은 다섯 색을 한 번씩 쓰며 ④⑤를 공유합니다. 따라서 ①②③과 ⑥⑦⑧이 쓰는 세 색의 조합은 같습니다.','①②③에 [Q]가 없으므로 ⑥⑦⑧에서도 [Q]를 지웁니다.'],
+ [5,'연쇄 공통 이웃 소거','두 색 연쇄의 양 끝과 연결된 원을 살펴보세요.','ends','QW QW QW QW QWE',5,'①에서 ④까지 선 세 개를 지나면 색이 세 번 바뀝니다. 따라서 ①과 ④는 반드시 [QW]를 하나씩 씁니다.','양 끝에 모두 연결된 ⑤는 [E]입니다.'],
+ [5,'서로 다른 후보 쌍의 연쇄','두 갈래 중 적어도 한쪽에 반드시 등장하는 색을 찾으세요. 이 방법을 XY-Wing이라고 합니다.','wing','QW QE WE ER',4,'①이 [Q]이면 ②가 [E]이고, ①이 [W]이면 ③이 [E]입니다. 어느 쪽이든 ②와 ③ 중 적어도 하나는 [E]입니다.','②와 ③에 모두 연결된 ④에서는 [E]가 사라져 [R]만 남습니다.']
+ ]
+ const glyphs='①②③④⑤⑥⑦⑧'
+ const layouts={
+  star:[[[135,35],[375,35],[135,147],[375,147],[255,91]],['15','25','35','45']],
+  triangle:[[[165,34],[345,34],[255,146]],['12','13','23']],
+  chain:[[[55,44],[155,44],[255,44],[355,44],[455,44]],['12345']],
+  ends:[[[67,35],[193,35],[317,35],[443,35],[255,145]],['1234','451']],
+  wing:[[[255,29],[121,99],[389,99],[255,169]],['12431']],
+  double:[[[42,34],[147,34],[252,34],[362,34],[362,145],[252,145],[147,145],[42,145]],['12345','45678']],
+  outer:[[[55,34],[155,34],[255,34],[355,34],[455,34],[105,146]],['12345','162']],
+  multi:[[[55,34],[155,34],[255,34],[355,34],[455,34],[275,146]],['12345','263','65']],
+  position:[[[55,145],[100,34],[255,34],[410,34],[455,145]],['12345','51']]
+ }
+ const shades=['#ebb769','#7ac6ee','#a9bdce']
+ const tone=k=>C[keys.indexOf(k)+1]
+ function swatches(t){return t.replace(/\[([QWERT]+)\]/g,(_,letters)=>[...letters].map(k=>'<span class="swatch"><i style="--tone:'+tone(k)+'"></i>'+k+'</span>').join(' '))}
+ function diagram(type,data,target){
+  const sets=data.split(' '),[points,routes]=layouts[type]||layouts.chain
+  const rule=['four','position','multi'].includes(type)?'2·1·1·1':type==='double'?'두 그룹 모두 1·1·1·1·1':['outer','five'].includes(type)?'1·1·1·1·1':'이웃 규칙'
+  const height=Math.max(...points.map(p=>p[1]))+60
+  let svg='<svg viewBox="0 0 510 '+height+'" role="img" aria-label="'+sets.map((s,i)=>glyphs[i]+' '+(s==='?'?'빈 원':s)).join(', ')+'">'
+  routes.forEach((route,j)=>{
+   const ink=rule==='이웃 규칙'||j&&type!=='double'?shades[2]:shades[j]
+   for(let b=1;b<route.length;b++){
+    const [x,y]=points[route[b-1]-1],[u,w]=points[route[b]-1],off=type==='double'&&route.slice(b-1,b+1)==='45'?(j?4:-4):0
+    svg+='<line x1="'+(x+off)+'" y1="'+y+'" x2="'+(u+off)+'" y2="'+w+'" stroke="'+ink+'" stroke-width="'+(ink===shades[2]?3:5)+'" '+(type==='star'&&j>1?'stroke-dasharray="5 5"':'')+'/>'
+   }
+  })
+  sets.forEach((s,i)=>{
+   const [x,y]=points[i],pin=type==='star'&&i>=2&&i<4
+   svg+='<g transform="translate('+x+' '+y+')">'
+   if(String(target).includes(i+1))svg+='<circle r="29" fill="none" stroke="#97efd5" stroke-width="2" stroke-dasharray="5 3"/>'
+   svg+=pin?'<path d="M-17 0L-9 -15H9L17 0 9 15H-9Z" fill="'+tone(s)+'"/>':'<circle r="23" fill="'+(s.length===1&&s!=='?'?tone(s):'#0e2236')+'" stroke="#a1bbd2" stroke-width="2"/>'
+   if(s==='?')svg+='<path d="M-9 0H9M0 -9V9" stroke="white" stroke-width="3"/>'
+   if(s.length>1)[...s].forEach((c,k)=>{
+    let t=2*Math.PI*k/s.length+(s.length===2?Math.PI:-Math.PI/2)
+    svg+='<circle cx="'+11*Math.cos(t)+'" cy="'+11*Math.sin(t)+'" r="7" fill="'+tone(c)+'"/>'
+   })
+   svg+='<rect x="-40" y="31" width="80" height="24" rx="5" fill="#091928"/><text y="49" text-anchor="middle" style="fill:#daebf5;font:16px Malgun Gothic">'+glyphs[i]+' '+(s==='?'?'':s)+'</text></g>'
+  })
+  return '<figure><figcaption><strong>'+rule+'</strong><span>점선 원을 살펴보세요</span></figcaption>'+svg+'</svg></figure>'
+ }
+ let tier=0,current=0
+ const dialog=$('guide'),list=$('lessonList'),select=$('lessonSelect')
+ const ids=()=>lessons.flatMap(([stars],i)=>!tier||stars===tier?[i]:[])
+ function show(i){
+  current=i
+  const [rank,title,intro,type,data,target,why,result]=lessons[i],pool=ids(),pos=pool.indexOf(i)
+  $('lesson').innerHTML='<h3>'+title+'<small>'+'★'.repeat(rank)+'</small></h3><p>'+intro+'</p>'+diagram(type,data,target)+'<p>'+swatches(why)+'</p><div class="deduction">'+swatches(result)+'</div>'
+  $('lesson').scrollTop=0;select.value=i
+  for(const btn of list.children)btn.setAttribute('aria-current',String(+btn.value===i))
+  const active=list.querySelector('[aria-current=true]')
+  if(active&&dialog.open)active.scrollIntoView({block:'nearest'})
+  $('lessonCount').textContent=(pos+1)+' / '+pool.length
+  $('prevLesson').disabled=!pos;$('nextLesson').disabled=pos===pool.length-1
+ }
+ function filter(rank){
+  tier=rank
+  for(const b of $('tiers').children)b.setAttribute('aria-pressed',String(+b.value===rank))
+  const pool=ids()
+  list.innerHTML=pool.map(i=>'<button value="'+i+'"><small>'+String(i+1).padStart(2,'0')+'</small>'+lessons[i][1]+'</button>').join('')
+  select.innerHTML=pool.map(i=>'<option value="'+i+'">'+(i+1)+'. '+lessons[i][1]+'</option>').join('')
+  show(pool.includes(current)?current:pool[0])
+ }
+ $('tiers').innerHTML=['전체',...ratings].map((x,i)=>'<button value="'+i+'">'+(i?'★ '+i:x)+'</button>').join('')
+ $('tiers').onclick=e=>{if(e.target.tagName==='BUTTON')filter(+e.target.value)}
+ list.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.value)}
+ select.onchange=()=>show(+select.value)
+ for(const [id,step] of [['prevLesson',-1],['nextLesson',1]])$(id).onclick=()=>{const pool=ids();show(pool[pool.indexOf(current)+step])}
+ $('strategies').onclick=()=>{dialog.showModal();filter(tier)}
+}
+
+setupGuide()
 const L=' QWERT',all=[1,2,3,4,5],ink=[]
 const notes=[76,76,76,76,76,76,76,79,72,74,76,77,77,77,77,77,76,76,76,76,74,74,76,74,79,72,67,72,67,72,67,72,67,69,69,67,67,65,65,67,67]
 const bits=m=>all.filter(c=>m&(1<<c-1)),P=[],d=[],a=[],starts=[],G=[],types=[],edges=[],coords=[],schedule=[],groupInfo=[],pins=[],offsets=[]
 const stride=56,W=64*stride+148,H=282
-const names=bee?['콘트라베이스','첼로','비올라','제2바이올린','피치카토','독주 바이올린']:piece?['콘트라베이스','첼로','비올라','제2바이올린','쳄발로','독주 바이올린']:['베이스','팀파니','저음 건반','현악','벨','피아노'],busOrder=[4,5,1,3,2,0]
+const names=custom?custom.names:bee?['콘트라베이스','첼로','비올라','제2바이올린','피치카토','독주 바이올린']:piece?['콘트라베이스','첼로','비올라','제2바이올린','쳄발로','독주 바이올린']:['베이스','팀파니','저음 건반','현악','벨','피아노'],busOrder=[4,5,1,3,2,0]
 busOrder.forEach((bus,k)=>{
  let el=$('m'+bus)
  el.parentElement.lastChild.textContent=names[k]
@@ -513,6 +835,25 @@ function addGroup(path,t,bridge){
 let g=G.length;G.push(path);types.push(t);bridges.push(bridge)
 for(let u=1;u<5;u++)groupEdge.set(edgekey(path[u-1],path[u]),g)
 }
+const pinSlots=[]
+const extraPins=[[[21,4,[-1241,-517]],[0,3,[-268,6]],[5,4,[-590,-11]],[2,5,[-413,-5]],[28,3,[-1297,-896]],[26,3,[-1385,-324]],[0,2,[-209,17]],[8,4,[-383,-435]],[5,5,[-657,-7]],[7,4,[-527,-492]],[14,2,[-911,-27]],[19,4,[-1040,-39]],[29,1,[-1001,-1030]],[18,4,[-475,-786]],[4,4,[-202,-330]],[18,1,[-434,-725]],[30,1,[-729,-1078]],[23,1,[-876,-789]],[28,4,[-1245,-939]],[5,3,[-559,-117]],[23,3,[-940,-871]],[21,2,[-1196,-478]],[25,2,[-1264,-48]],[19,2,[-1096,-21]],[6,4,[-565,-306]],[21,3,[-1290,-551]],[15,2,[-926,-355]],[60,5,[391,-1382]],[33,3,[-92,-396]],[54,5,[240,-1159]],[32,1,[73,-215]],[47,1,[74,-1135]],[54,2,[385,-1220]],[58,3,[-174,-1555]],[47,3,[-59,-1135]],[60,1,[437,-1333]],[32,4,[39,-267]],[50,1,[-494,-936]],[58,1,[-110,-1575]],[49,5,[411,-748]],[40,1,[-337,-617]],[34,2,[71,-544]],[40,5,[-262,-681]],[49,2,[460,-849]],[56,5,[-590,-1158]],[41,2,[-256,-845]],[45,5,[-458,-850]],[56,4,[-471,-1126]],[48,4,[160,-974]],[43,4,[153,-781]],[43,2,[104,-814]],[43,1,[198,-742]],[66,2,[444,-9]],[70,2,[579,-16]],[86,1,[1076,-35]],[89,3,[1260,-929]],[66,5,[391,-110]],[86,2,[1009,-31]],[75,5,[765,-4]],[75,4,[691,-9]],[74,1,[861,-252]],[89,5,[1309,-875]],[69,3,[682,-217]],[69,1,[659,-344]],[74,4,[753,-311]],[82,2,[880,-778]],[91,3,[1392,-320]],[76,2,[522,-838]],[85,3,[1121,-372]],[76,5,[464,-736]],[77,1,[737,-768]],[77,2,[744,-619]],[71,4,[409,-677]],[71,2,[344,-593]],[67,2,[375,-420]],[72,2,[644,-668]],[71,5,[454,-566]]],[[3,4,[-470,-449]],[15,4,[-1238,-435]],[3,3,[-620,-374]],[15,5,[-1179,-542]],[26,5,[-1792,-405]],[23,3,[-1295,-1122]],[26,2,[-1778,-470]],[23,4,[-1254,-969]],[18,2,[-878,-1091]],[11,2,[-1023,-709]],[11,3,[-1057,-605]],[4,4,[-557,-523]],[4,5,[-443,-619]],[57,1,[-1012,-1733]],[46,5,[-725,-1286]],[61,4,[-104,-1875]],[46,4,[-621,-1379]],[61,2,[-40,-1856]],[38,4,[-230,-959]],[38,2,[-157,-833]],[32,3,[-32,-329]],[75,3,[758,-671]],[63,2,[167,-178]],[63,4,[295,-212]],[69,5,[306,-607]],[77,1,[216,-1142]],[110,2,[1245,-141]],[99,4,[697,-127]],[117,5,[1552,-39]],[109,3,[1152,-336]],[109,4,[1157,-409]],[121,1,[1714,-645]],[117,3,[1492,-10]],[121,3,[1738,-583]],[99,1,[786,-178]],[110,3,[1282,-289]],[100,2,[869,-18]],[104,2,[1014,-303]],[114,4,[1425,-578]],[105,2,[954,-135]],[101,2,[836,150]],[101,1,[769,148]],[123,5,[1830,-201]],[10,4,[-959,-529]],[10,5,[-997,-389]],[30,3,[-1359,-1372]],[37,3,[-400,-793]],[87,4,[119,-1796]],[77,4,[371,-1172]],[118,4,[1335,-1124]],[121,5,[1598,-630]],[94,1,[364,118]]],[[29,4,[1772,436]],[29,5,[1732,323]],[21,1,[1817,-190]],[50,2,[1149,617]]],[[50,4,[509,970]],[33,5,[103,407]],[56,1,[580,1177]],[56,2,[562,1056]],[76,3,[-519,844]],[76,1,[-538,689]],[71,1,[-411,693]],[71,2,[-352,589]],[71,3,[-458,573]],[103,1,[-796,-296]],[98,4,[-659,-7]],[98,2,[-574,-118]],[98,3,[-675,-125]],[133,3,[-268,-696]],[126,5,[-99,-415]],[138,3,[-473,-870]],[131,1,[165,-758]],[138,1,[-420,-779]],[138,4,[-336,-855]],[160,3,[247,-417]],[158,1,[480,-201]],[166,2,[742,-470]],[174,5,[457,-748]],[174,2,[457,-706]]]][index]??[]
+if(custom){
+ const order=[]
+ custom.parts.forEach((path,k)=>{paths.push(path);path.forEach((i,j)=>order[i]=[k,j])})
+ custom.pts.forEach(([x,y],i)=>{
+  const [k,j]=order[i],[t,note,length]=custom.tracks[k][j]
+  insert(t,k,0,x,y,k+1);local[i]=[x,y];a[i]=custom.a[i];schedule[i]={note,length}
+ })
+ edges.push(...custom.edges)
+ custom.G.forEach((g,k)=>{
+  G.push(g);types.push(custom.types[k]);bridges.push(false);groupInfo.push(custom.labels[k])
+  for(const [i,j] of custom.lines[k])groupEdge.set(edgekey(i,j),k)
+ })
+ for(const [i,c,p] of custom.pins){
+  const [t,k]=P[i],id=insert(t,k,c,...p,k+1)
+  local[id]=p;a[id]=c;pinTargets.set(id,[i]);edges.push([i,id])
+ }
+}else{
 levels.forEach((m,k)=>{
 const route=routes[index+'-'+k];if(route)m.path=route
 const part=instruments[k],row=score?.[part]
@@ -533,16 +874,17 @@ edges.push([path[1],path[2]])
 })
 })
 edges.push(...[[1,31],[4,33],[8,36],[18,45],[4,36],[32,62],[35,64],[39,67],[49,76],[35,62],[63,93],[66,95],[70,98],[80,107],[86,112],[94,124],[97,126],[101,129],[111,138],[117,143],[125,155],[128,157],[132,160],[142,169],[148,174],[156,0],[159,2],[168,9],[173,14],[159,0]].filter(pair=>pair.every(i=>i<schedule.length)))
-// In a five-color group, a fixed color is already excluded everywhere else.
+// Preserve the original edge and pin slot indices when importing the old layouts.
+// Legacy anchors never initialize a note or constrain player input.
 // Do not use answers of editable nodes or colors from later stages.
 const forcedColors=schedule.map(()=>new Set())
 G.forEach((g,k)=>{
  if(types[k]!==5)return
- for(const fixed of g)if(given.has(fixed)){
-  for(const i of g)if(!given.has(i))forcedColors[i].add(a[fixed])
+ for(const fixed of g)if(legacyAnchors.has(fixed)){
+  for(const i of g)if(!legacyAnchors.has(i))forcedColors[i].add(a[fixed])
  }
 })
-const redundant=(i,j)=>(starts[j]<starts[i]||starts[j]===starts[i]&&given.has(j))&&forcedColors[i].has(a[j])
+const redundant=(i,j)=>(starts[j]<starts[i]||starts[j]===starts[i]&&legacyAnchors.has(j))&&forcedColors[i].has(a[j])
 for(let k=edges.length-1;k>=0;k--){
  const [u,w]=edges[k]
  if(!groupEdge.has(edgekey(u,w))&&(redundant(u,w)||redundant(w,u)))edges.splice(k,1)
@@ -550,13 +892,13 @@ for(let k=edges.length-1;k>=0;k--){
 const exclusions=forcedColors.map(colors=>new Set(colors))
 for(const [u,w] of edges){
  for(const [i,j] of [[u,w],[w,u]]){
-  if(starts[j]<starts[i]||starts[j]===starts[i]&&given.has(j))exclusions[i].add(a[j])
+  if(starts[j]<starts[i]||starts[j]===starts[i]&&legacyAnchors.has(j))exclusions[i].add(a[j])
  }
 }
-const pinSlots=[]
+
 let slot=0
 for(let [idx,[k,ns,c,p]] of pinData.entries()){if(k>=stages||config?.skip.includes(idx))continue
-ns=ns.filter(j=>!given.has(offsets[k]+j))
+ns=ns.filter(j=>!legacyAnchors.has(offsets[k]+j))
 if(!ns.length)continue
 const position=slot++
 ns=ns.filter(j=>{
@@ -573,12 +915,49 @@ ns.forEach(j=>edges.push([offsets[k]+j,id]))
 }
 
 
+// Replacement exclusion pins use board coordinates and the current song palette.
+
+for(const [i,c,p] of extraPins){
+ const [t,k]=P[i],id=insert(t,k,c,...p,k+1)
+ local[id]=p;a[id]=c
+ pinTargets.set(id,[i]);edges.push([i,id])
+}
+}
+const branches=k=>custom?custom.lines[k]:G[k].slice(1).map((j,n)=>[G[k][n],j])
 for(let [i,j] of edges)nodeLinks.add(edgekey(i,j))
-const initial=()=>d.map((c,i)=>c||given.has(i)?[a[i]]:[])
-const first=stage=>starts.findIndex((p,i)=>p===stage&&!d[i]&&!given.has(i))
-let phase=1,sel=first(1),v=initial(),past=[],playing=false,done=false,ctx=context,buses,run=0
+// Precompute routes along visible note edges. Never route through an exclusion pin.
+const neighbors=P.map(()=>[])
+for(const [a,b] of edges)if(!d[a]&&!d[b]){neighbors[a].push(b);neighbors[b].push(a)}
+function routeBetween(from,to,allowed){
+ const parent=new Map([[from,null]]),queue=[from]
+ for(const u of queue)for(const v of neighbors[u]){
+  if(parent.has(v)||!allowed(v))continue
+  parent.set(v,u)
+  if(v===to){
+   const route=[]
+   for(let x=v;x!=null;x=parent.get(x))route.push(x)
+   return route.reverse()
+  }
+  queue.push(v)
+ }
+ return null
+}
+const travel=paths.map((path,k)=>{
+ const reached=new Set()
+ return path.map((to,n)=>{
+  reached.add(to)
+  if(!n)return null
+  const from=path[n-1]
+  return routeBetween(from,to,i=>reached.has(i))||
+    routeBetween(from,to,i=>starts[i]===k+1)||
+    routeBetween(from,to,i=>starts[i]<=k+1)
+ })
+})
+const initial=()=>d.map(c=>c?[c]:[])
+const first=stage=>starts.findIndex((p,i)=>p===stage&&!d[i])
+let phase=1,sel=first(1),v=initial(),past=[],playing=false,previewing=false,done=false,ctx=context,buses,run=0
 const X=i=>coords[i][0],Y=i=>coords[i][1],visible=i=>starts[i]<=phase,group=(i,j)=>{let n=groupEdge.get(edgekey(i,j));return n!=null&&G[n].every(visible)?n:-1}
-const target=i=>[a[i]],allowed=i=>given.has(i)?[a[i]]:all,editable=i=>!done&&!d[i]&&!given.has(i)&&starts[i]===phase,correct=i=>v[i].length===1&&v[i][0]===a[i]
+const target=i=>[a[i]],allowed=()=>all,editable=i=>!done&&!d[i]&&starts[i]===phase,correct=i=>v[i].length===1&&v[i][0]===a[i]
 const span=()=>4,alias=new Map(),shared=new Map()
 const placement=[{"pins":[[-178.33,-139.02],[-673.88,-201.65],[-575.53,-300],[-499.85,-28.18],[-784.32,-540.21],[-856.32,-540.21],[-495.69,-580.86],[-593.87,-705.43],[-1101.88,-630.53],[-1131.77,-403.85],[-856.98,-788.13],[-1206.31,-161.95],[-1153.65,-50.88],[-178.33,-283.02],[-437.49,7.82],[-401.49,-126.53],[-515.34,-495.34],[-769.22,-315.54],[-922.06,-345.58],[-812.82,-654.85],[-928.98,-860.13],[-1416.07,-703.45],[-23.37,-280.64],[-74.45,-534.08],[-192.03,-642.65],[-140.76,-592.1],[296.2,-1011.17],[-120.63,-836.98],[-187.58,-1217.42],[192.62,-1300.32],[72.47,-1551.72],[206.83,-1515.72],[534.9,-1197.67],[-517.31,-1022.39],[-85.73,-172.64],[-23.37,-208.64],[31.31,-720.09],[-228.63,-899.34],[-254.98,-800.98],[-322.41,-841.35],[152.2,-1011.17],[-376.44,-1154.88],[170.83,-1578.08],[606.9,-1125.67],[261.43,-149.51],[260.35,-253.92],[321.28,-11.27],[461.73,-485.67],[700.55,-485.29],[751.63,-566.57],[1033.38,-510.66],[717.95,-845.33],[762.1,-896.69],[807.7,-921],[1108.36,-628.25],[848.11,-1051.07],[834.83,-972.18],[1380.07,-713.1],[1334.3,-208.95],[1276.11,-645.14],[186.92,-47.27],[346.52,-540.67],[961.38,-635.36],[1059.74,-609.01],[1285.11,-562.36],[671.41,-1088.43],[1398.69,-387.83],[1314.31,-99.6],[1206.31,-37.24],[-326.02,-549.55],[-564.38,-897.68],[237.53,-485.58],[528.56,-969.57]],"labels":[[-648.82,-483.44],[-643.11,-376.5],[-661.91,-759.45],[-170.79,-102.45],[-835.61,-910.32],[-1218.77,-373.84],[-1361.15,-785.86],[1.55,-638.88],[204.02,-651.53],[-520.06,-1223.81],[-140.12,-1107.65],[245.91,-446.75],[-4.36,-767.86],[1118.71,-837.92],[537.26,-503.52],[1238.13,-409.98],[548.4,-289.81],[871.05,-28.02],[1042.4,-447.49]]},{"pins":[[-277.97,-245.6],[-766.43,-368.31],[-855.28,-404.66],[-732.03,-242.31],[-914.43,-729.29],[-986.43,-801.29],[-819.03,-831.26],[-946.21,-873.5],[-1366.5,-720.7],[-1424.06,-577.64],[-951.16,-1009.82],[-1711.84,-119.72],[-1629.23,-151.24],[-293.25,-411.38],[-570.9,-210.38],[-544.55,-308.73],[-662.6,-655.82],[-1009.25,-336.73],[-1009.25,-264.73],[-956.47,-505.75],[-1067.49,-852.8],[-1606.9,-607.27],[-116.29,-333.06],[-277.72,-583.85],[-437.21,-793.68],[-468.85,-884.31],[-194.41,-1292.91],[-477.57,-1208.48],[-722.01,-1506.24],[-379.23,-1579.81],[-651.02,-1791.5],[-444.65,-1819.68],[-369.14,-1805.87],[-1107.82,-1420.54],[-170.24,-296.51],[-242.24,-296.51],[-50.95,-328.05],[-597.54,-1033.02],[-499.19,-1059.37],[-857.13,-1144.01],[-322.21,-1301.81],[-44.33,-1252.67],[-863.39,-1430.11],[-1084.97,-1529.77],[-1156.97,-1457.77],[-494.27,-1903.13],[121.5,-350.7],[106.77,-463.59],[373.73,-283.86],[138.56,-719.82],[299.57,-877.65],[342.49,-954.48],[24.92,-1174.12],[566.13,-909.64],[177.18,-1426.22],[219.25,-1512.51],[205.09,-1445.99],[564.23,-1216.92],[198.4,-1644.9],[238.81,-1731.98],[641.22,-1421.8],[1039.54,-1199.2],[681.51,-1335.33],[5.47,-758.67],[19.4,-1261.9],[435.22,-1035.61],[569.57,-1071.61],[714.27,-1158.25],[68.08,-1679.24],[936.02,-1358.83],[1156.97,-1111.93],[1094.62,-1147.93],[282.21,-16.52],[371.7,-51.28],[477.39,-131.93],[609.33,160.43],[858.59,-192.43],[1262.26,-57.05],[1349.17,-68.5],[1215.19,75.89],[1178.57,-781.47],[1245.07,-850.71],[1127.82,-767.59],[1347.48,-972.72],[1412.64,-1043.22],[1431.07,-722.82],[217.71,-129.78],[546.97,124.43],[566.22,-371],[920.06,-283.11],[1025.4,102.56],[1025.4,30.56],[901.75,-699.39],[973.75,-627.39],[1351.82,-515.65],[1452.91,-868.63],[-570.18,-753.11],[-1122.62,-1164.76],[-111.11,-814.4],[-57.3,-1500.77],[510.89,-404.23],[990.03,-900.3]],"labels":[[-845.69,-665.53],[-703.13,-514.95],[-982.29,-972.48],[-371.25,-290.87],[-1364.49,-1044.54],[-1366.42,-432.6],[-1681.76,-765.86],[-281.93,-819.01],[-14.69,-707.09],[-931.13,-1537.93],[-781.76,-1357.71],[-16.8,-795.5],[-331.77,-913.99],[466.18,-1411.28],[187.76,-838.62],[735.82,-1119.74],[331.51,-496.82],[742.78,-773.06],[608.12,-1037.98],[1408.25,-822.73],[566.12,-186.11],[1409.72,-296.53],[892.42,-486.86],[1151.49,-100.42],[1670.26,-726.64]]},{"pins":[[383.02,0.57],[842.57,-212.37],[785.68,-156.12],[616.3,-268.51],[1204.95,72.69],[1266.18,107.72],[989.75,252.78],[1132.66,350.45],[1807.86,2.95],[1549.42,-234.39],[1295.26,342.44],[1643.92,-533.45],[1411.83,-504.29],[341.77,175.39],[506.94,-243.5],[542.94,-109.14],[907.44,181.12],[908.17,-284.14],[845.81,-392.14],[1103.17,-137.2],[1268.68,-181.56],[1335.85,181.28],[1558.38,407.66],[2086.42,-115.3],[188.46,285.85],[310.34,307.35],[548.09,464.26],[488.46,389.02],[284.89,1164.38],[662.34,721.32],[833.24,843.23],[470.28,1150.93],[835.14,1213.1],[610.13,1402.19],[342.36,1627.2],[1232.65,755.86],[233.22,96.5],[161.22,168.5],[73.89,265.29],[367.3,607.95],[715.11,580.33],[571.11,580.33],[894.45,566.21],[383.53,950.29],[89.67,1294.34],[1015.2,799.06],[1304.65,827.86],[1304.65,683.86],[699.13,1336.7],[127.59,1777.08],[-188.12,283.69],[-134.11,433.06],[-355.22,184.79],[-232.55,739.15],[-377.1,747.02],[-431.26,816.37],[-66.42,1155.89],[-659.08,726.56],[-251.51,1342.22],[-313.7,1415.35],[-313.13,1376.45],[-678.27,981.01],[-342.36,1627.2],[-280.6,1553.71],[-835.14,1213.1],[-1174.88,802.21],[-817.71,1052.37],[-176.68,134.63],[-67.69,829.74],[-526.03,487.03],[-869.14,460.41],[-92.04,1337.03],[-567.11,935.88],[-675.11,873.52],[-862.42,991.6],[-127.59,1777.08],[-1106.86,994.06],[-1304.65,827.86],[-1304.65,683.86],[-385.12,0.28],[-289.12,0.76],[-635.88,63.01],[-612.59,-262.03],[-1138.81,-98.01],[-1201,-304.21],[-1261.16,-379.03],[-1003.15,-441.15],[-1448.43,465.09],[-1397.76,403.18],[-1413.25,455.12],[-1643.92,533.45],[-1582.16,459.96],[-1888.44,89.16],[-265.62,102.23],[-512.6,-117.05],[-662.57,263.27],[-1295.22,63.82],[-853.39,-358.91],[-925.39,-286.91],[-1041.74,439.78],[-1149.74,502.14],[-1382.05,-311.52],[-1779.03,60.16],[-1803.94,396.79],[-1566.13,-596.63],[-156.26,-433.69],[-32.23,-426.35],[-689.67,-476.81],[-900.93,-674.91],[-166.64,-1123.1],[-1012.73,-691.13],[-1059.43,-756.08],[-832.85,-830.83],[-1236.64,-875.71],[-1039.01,-1041.78],[-835.14,-1213.1],[-610.13,-1402.19],[-342.36,-1627.2],[-29.86,-237.98],[-101.86,-237.98],[-668.13,-376.33],[-872.04,-462.58],[-555.72,-756.25],[-595.38,-785.98],[-202.05,-1253.36],[-67.69,-1289.36],[-845.84,-942.45],[-773.84,-1014.45],[-332.5,-1283.67],[-1034.86,-922.06],[128.99,-211.11],[480.58,-408.55],[144.63,-749.21],[43.53,-763.36],[592.81,-681.74],[740.76,-557.41],[678.99,-483.92],[198.45,-1071.49],[272.8,-1318.16],[240.52,-1248.62],[873.63,-813.25],[826.03,-756.6],[883.75,-847.52],[193.01,-1455.28],[291.16,-1670.23],[628.11,-1387.08],[566.34,-1313.58],[1150.02,-948.49],[106.08,-1636.73],[1134.98,-782.61],[209.86,-113.24],[176.31,-156.96],[55.49,-551.42],[55.49,-426.71],[410.77,-188.66],[22.09,-670.63],[317.44,-422.44],[408.9,-661.84],[38.71,-1024.16],[815.46,-524.54],[52.73,-1196.13],[297.92,-957.99],[530.86,-947.45],[677.48,-824.25],[983.19,-535.25],[531.27,-1130.86],[699.32,-1173.39],[849.53,-894.06],[127.59,-1777.08],[743.19,-1288.18],[934.48,-1138.92],[1340.65,-693.5],[738.43,340.34],[1264.7,548.14],[51.75,825.31],[83.86,1503.84],[-540.12,303.97],[-1080.32,590.97],[-753,-319.94],[-1214.55,-510.2],[-147.26,-706.95],[-222.2,-1516.35]],"labels":[[988.89,190.54],[954.65,4.78],[1339.05,309.3],[283.13,3.76],[1627.16,339.05],[1380.18,-322.58],[2076.07,0],[362.67,489.01],[236.17,506.36],[1165.93,793.77],[861.46,707.77],[194.03,611.14],[399.96,700.07],[-594.97,1175.13],[-260.38,773.14],[-924.44,907.36],[-363.2,486.51],[-724.71,579.38],[-711.69,834.43],[-1609.53,398.71],[-713.39,103.87],[-1546.55,-153.65],[-968.95,235.8],[-1208.72,-191.87],[-1972.07,0],[-547.24,-980.97],[-740.58,-587.34],[-384.59,-392.32],[-499.44,-870.12],[-398.7,-634.61],[-984.13,-963.47],[961.17,-615.46],[1262.22,-680.02],[607.14,-1425.68],[544.52,-767.54],[335.96,-755.76],[241.92,-1389.41],[590.47,-313.82],[385.99,-1079.12],[615.29,-1229.61],[192.81,-479.75],[315.52,-592.49]]},{"pins":[[182.86,112.17],[674.29,164.17],[613.9,185.36],[527.04,18.44],[761.71,526.49],[815.69,588.24],[561.57,597.17],[615.29,727.57],[1185.87,678.94],[1202.03,431.95],[722.35,789.09],[1367.86,211.65],[1166.2,51.96],[183.19,288.77],[384.2,29.51],[410.55,127.86],[552.47,524.5],[760.55,138.31],[741.91,-3.23],[812.93,329.28],[1001.86,388.75],[854.54,693.37],[833.24,934.89],[1517.51,750.57],[1.15,310.7],[74.64,575.49],[193.88,661.64],[147.77,626.45],[-338.71,962.84],[146.31,1065.54],[196.56,1295.4],[-197.29,1277.05],[0,1675.14],[-296.11,1543.82],[-500.63,1290.42],[88.22,179.74],[25.86,215.74],[-61.53,212.01],[-37.69,766.73],[130.81,881.22],[265.16,845.22],[-164.41,1066.22],[-449.08,861.56],[380.89,1172.38],[-207.09,1663.14],[-612.36,1137.15],[-267.55,153.09],[-265.95,260.72],[-360.47,9.49],[-480.36,504.46],[-752.69,517.15],[-796.98,602.33],[-1002.83,419.29],[-762.23,872.36],[-783.79,923.6],[-1192.9,676.8],[-867.22,1078.77],[-864.41,1004.83],[-1450.71,837.57],[-1367.86,211.65],[-1371.38,689.35],[-194.11,48.58],[-351.69,547.66],[-692.15,206.59],[-827.76,24.26],[-1038.73,679.8],[-1137.08,581.45],[-1374.19,603.66],[-678.62,1098.89],[-1458.18,403.5],[-1254.98,172.61],[-1192.63,64.61],[-269.9,-155.48],[-186.91,-107.23],[-513.21,-169.59],[-280.71,-441.62],[-729.42,-530.31],[-682.67,-713.72],[-685.68,-809.68],[-454.58,-727.88],[-1204.46,-189.75],[-1129.74,-207.38],[-1187.97,-222.1],[-1367.86,-211.65],[-1282.95,-256.46],[-1356.46,-687.11],[-213.59,-13.57],[-222.88,-319.57],[-907.74,-439.42],[-385.74,-598.64],[-484.1,-572.28],[-871.38,-42.92],[-828.53,-829.16],[-1269.05,-669.68],[-776.98,-1072.54],[115.1,-522.93],[-308.39,-1045.59],[324.35,-773.42],[-435.06,-1126.61],[-380.27,-1065.26],[-198.04,-1278.06],[-500.63,-1290.42],[-296.11,-1543.82],[0,-1675.14],[296.11,-1543.82],[500.63,-1290.42],[86.82,-172.39],[24.47,-208.39],[37.32,-1081.39],[393.03,-914.21],[455.38,-806.21],[-185.15,-1404.66],[-77.15,-1467.01],[393.84,-1186.7],[271.02,-154.31],[593.46,-154.97],[442.81,-492.04],[912.47,-384.5],[842.59,-171.04],[780.14,-163.66],[764.6,-656.72],[678.76,-794.22],[695.93,-851.71],[1097.65,-385.39],[1166.78,-358.99],[1132.11,-391.52],[635.39,-869.2],[805.43,-1080.13],[1215.88,-1034.15],[1177.42,-962.04],[1426.72,-330.1],[638.92,-1013.28],[1276.93,-306.17],[211.47,-14.06],[304.74,-263.28],[459.75,-23.79],[535.68,-280.48],[691.5,-478.61],[1005.73,-692.5],[1103.14,-515.14],[919.79,-14.26],[925.78,-828.17],[1205.53,-879.66],[1273.32,-515.8],[678.62,-1098.89],[1374.69,-958.81],[1517.7,-711.11],[331.56,557.01],[571.96,908.37],[-241.38,494.63],[-523.77,943.88],[-552.46,11.08],[-1044.33,29.41],[-322.62,-540.81],[-545.14,-890.04],[297.6,-516.33],[525.4,-965.43]],"labels":[[685.32,514.32],[683.62,400.16],[669.41,850.82],[274.07,162.06],[981.89,916.95],[1101.76,469.48],[1457.64,841.57],[1.69,683.2],[-9.36,799.93],[527.35,1257.25],[148.92,1180.66],[-226.29,662.82],[-103.83,861.08],[-1204.57,897.82],[-685.64,514.58],[-1309.29,437.79],[-587.67,308.49],[-1067.77,261.55],[-1111.65,478.57],[-1178.43,-381.39],[-371.08,-222.73],[-991.21,-751.55],[-768.43,-209.29],[-769.93,-634.96],[-1360.64,-785.57],[108.39,-1289.74],[-164.1,-960.87],[-85.36,-563.1],[117.88,-1011.56],[6.42,-860.7],[-295.87,-1591.16],[1055.08,-34.3],[1192.61,-43.3],[1202.43,-1068.08],[953.69,-460.22],[652.14,-537.56],[606.23,-752.67],[601.35,-7.4],[857.17,-720.32],[1320.61,-860.06],[381.79,-319.13],[618.63,-374.16]]},{"pins":[[235.72,7.11],[605.67,-176.39],[700.49,-191.33],[529.57,-274.62],[839.77,90.94],[927.09,101.79],[793.31,262.02],[907.39,262.3],[1217.13,-4.9],[1132.07,-127.92],[1079.79,351.03],[1320.13,-489.2],[1250.3,-532.84],[290,176.4],[395.48,-185.6],[431.48,-123.25],[608.92,97.44],[764.4,-311.17],[764.4,-435.87],[808.48,-125.57],[996.4,-167.33],[1023.08,176.61],[1201.72,271.73],[1393.5,-93.5],[166.63,286.94],[283.17,339.04],[447.96,436.98],[514.49,506.19],[196.38,984.51],[521.58,766.18],[773.57,936.57],[408.32,1146.8],[703.93,1219.24],[477.67,1324.34],[236.41,1387.86],[1095.48,822.22],[182.1,125.16],[146.1,187.51],[57.06,237.95],[291.3,563.11],[530.72,647.23],[674.72,647.23],[820.25,622.06],[355.03,949.58],[54.15,989.31],[848.53,829.37],[1167.33,767.26],[1265.69,793.62],[615.77,1253.56],[80.8,1394.57],[-165.79,285.1],[-113.74,393.41],[-336.18,211.74],[-166.27,612.14],[-339.17,763.34],[-374.2,852.72],[-33.91,984.69],[-611,796.48],[-212.89,1204.46],[-230.48,1298.83],[-234.83,1230.89],[-619.55,1051.85],[-236.41,1387.86],[-252.53,1482.5],[-703.93,1219.24],[-1083.72,898.66],[-750.2,1150.71],[-161.08,153.79],[-13.72,634.01],[-386.68,477.19],[-699.04,442.85],[-29.39,1122.91],[-484.28,906.15],[-618.63,942.15],[-703.19,988.29],[-80.8,1394.57],[-1038,1100.99],[-1131.33,829.62],[-1167.33,767.26],[-333.94,0.31],[-237.94,0.85],[-441.27,78.04],[-524.54,-267.18],[-765.15,-2.53],[-978.08,-327.93],[-1060.65,-358.35],[-878.04,-458.74],[-1152.27,417.31],[-1234.49,448.68],[-1258.27,476.14],[-1320.13,489.2],[-1410.14,522.55],[-1346.25,164.6],[-214.52,103.24],[-398.96,-183.28],[-567.16,272.6],[-833.01,52.07],[-742.32,-375.84],[-778.32,-313.49],[-910.52,461.68],[-946.52,399.33],[-1099.72,-171.97],[-1176.16,104.4],[-1374.13,322.09],[-1284.14,-564.95],[-147.68,-412.9],[-12.97,-384.69],[-632.87,-536.7],[-771.85,-676.93],[-133.31,-961.06],[-933.92,-775.66],[-996.74,-837.28],[-773.24,-922.78],[-1083.72,-898.66],[-908.08,-1075.84],[-703.93,-1219.24],[-477.67,-1324.34],[-236.41,-1387.86],[-14.87,-213.67],[-86.87,-213.67],[-553.49,-343.8],[-701.78,-445.29],[-410.76,-713.77],[-539.94,-853.92],[-144.31,-1020.3],[-21.4,-1071.22],[-677.8,-972.14],[-641.8,-1034.5],[-291.95,-1176.16],[-968.46,-1010.36],[119.39,-204.26],[452.07,-444.91],[131.39,-671.71],[18.6,-658.91],[547.22,-744.29],[630.07,-550.75],[690.31,-603.4],[173.84,-966.9],[193.74,-1193.01],[182.2,-1121.94],[819.94,-898.59],[766.02,-839.49],[831.09,-938.47],[151.88,-1240.59],[203.55,-1493.55],[493.55,-1322.24],[527.12,-1412.18],[1082.2,-1049.27],[61.92,-1389.47],[1066.72,-878.22],[193.81,-132.96],[193.81,-257.67],[33.36,-503.54],[105.36,-378.83],[277.24,-278.36],[6.92,-551.53],[290.31,-467.68],[298.78,-636.47],[43.76,-815.63],[684.33,-445.92],[53.62,-960.33],[308.22,-927.5],[400.55,-866.8],[520.94,-838.05],[805.41,-525.81],[389.23,-1029.35],[554.4,-1114.45],[789.99,-995.19],[152.8,-1394.57],[550.22,-1276.53],[830.4,-1114.77],[1167.33,-767.26],[581.45,314.4],[1104.61,571.92],[48.24,631.07],[68.7,1188.52],[-499.17,342.59],[-994.51,655.34],[-588.08,-204.45],[-1063.64,-535.92],[-46.14,-613.52],[-43.14,-1268.96]],"labels":[[778.36,187.84],[726.54,4.64],[949.78,347.42],[335.62,4.06],[1305.93,390.44],[1142.3,-240.28],[1507.85,0],[312.03,525.02],[203.54,524.37],[1089.02,880.45],[785.55,881.18],[138.53,593.35],[370.02,642.77],[-517.54,1233.08],[-212.73,717.29],[-864.18,1001.68],[-312.94,518.47],[-673.58,641.93],[-657.37,905.44],[-1322.77,395.26],[-543.78,89.9],[-1138,-134.73],[-884.92,276.31],[-955.26,-178.54],[-1507.85,0],[-483.13,-1040.54],[-684.77,-650.88],[-354.42,-434.78],[-432.4,-921.45],[-376.47,-676.78],[-963.04,-1154.09],[942.43,-602.19],[1166.81,-732.74],[510.33,-1447.21],[531.42,-924.65],[294.32,-773.21],[325.89,-1233.53],[572.06,-362.53],[324.71,-1078.36],[639.87,-1264.63],[170.22,-452.99],[313.77,-551.55]]},{"pins":[[315.73,0],[775.46,-210],[679.46,-210],[612.53,-304.07],[957.33,105],[861.33,105],[861.33,315],[1031.68,377.53],[1321.06,0],[1210.94,-232.64],[1151.95,414.17],[1502.92,-588],[1387.99,-640.93],[363.73,177],[545.6,-282],[509.6,-147.65],[763.46,167.35],[873.33,-357.65],[945.33,-482.35],[873.33,-147.65],[1055.19,-200.15],[1127.19,200.15],[1335.41,342],[1517.28,-111],[157.87,273.43],[339.73,378.43],[569.6,566.57],[521.6,483.43],[228.6,1183.44],[636.42,829.46],[830.77,934.93],[394.29,1186.93],[751.46,1301.57],[496.85,1448.57],[242.24,1595.57],[1249.06,881.57],[272.8,190.5],[54.93,305.15],[344.8,682.5],[928.26,682.5],[354.26,1013.9],[54.93,1269.85],[1035.89,913.5],[1399.99,954.85],[1426.34,856.5],[636.16,1395.85],[90.93,1699.5],[-157.87,273.43],[-387.73,273.43],[-205.87,776.57],[-339.73,798.43],[-383.73,874.64],[-42.93,1102.5],[-636.42,829.46],[-176.05,1312.93],[-224.05,1396.07],[-226.51,1360.01],[-612.53,1060.93],[-242.24,1595.57],[-194.24,1512.43],[-751.46,1301.57],[-1260.68,1007.57],[-761.67,1141.61],[-236.8,200.15],[-526.66,577.5],[-890.39,577.5],[-54.93,1269.85],[-509.6,1007.35],[-617.6,945],[-808,1075.5],[-90.93,1699.5],[-1145.38,1101.85],[-1399.99,954.85],[-1426.34,856.5],[-411.73,0],[-315.73,0],[-497.6,105],[-612.53,-304.07],[-842.39,-94.07],[-1051.19,-393.75],[-1123.19,-393.75],[-976.26,-514.07],[-1225.06,504],[-1305.06,504],[-1255.06,483.84],[-1502.92,588],[-1414.92,588],[-1358.48,184.18],[-665.11,351],[-909.33,-492],[-945.33,-357.65],[-1127.19,587.35],[-1163.19,525],[-1163.19,-262.5],[-1335.41,90],[-1517.28,405],[-1517.28,-699],[-157.87,-483.43],[-42.93,-472.5],[-703.46,-588.43],[-910.59,-789.69],[-138.93,-1102.5],[-1049.01,-808.93],[-1089.01,-878.21],[-830.77,-934.93],[-1260.68,-1007.57],[-1006.07,-1154.57],[-751.46,-1301.57],[-496.85,-1448.57],[-242.24,-1595.57],[-54.93,-305.15],[-126.93,-305.15],[-708.53,-472.5],[-454.66,-859.5],[-581.6,-882.65],[-162.93,-1207.5],[-28.58,-1243.5],[-817.65,-1039.5],[-745.65,-1111.5],[-1037.38,-1039.5],[157.87,-273.43],[493.82,-505.32],[140.82,-755.77],[42.93,-761.25],[569.6,-776.57],[751.46,-671.57],[703.46,-588.43],[153.32,-1063.56],[198.29,-1305.94],[161.29,-1241.86],[865.13,-920.94],[828.13,-856.86],[863.46,-887.26],[138.93,-1391.25],[194.5,-1623.13],[512.76,-1439.38],[464.76,-1356.24],[1149.29,-1071.88],[42.93,-1548.75],[1158.18,-903.89],[272.8,-190.5],[54.93,-587.35],[481.2,-341.25],[18.93,-682.5],[322.04,-507.5],[350.46,-731.73],[18.93,-997.5],[18.93,-1155],[299.7,-992.9],[472.48,-1017.85],[645.25,-918.1],[1026.79,-656.25],[388.35,-1182.35],[614.07,-1251.1],[830.83,-1001.25],[90.93,-1699.5],[640.33,-1351.87],[922.59,-1230.48],[1435.99,-892.5],[763.46,377.35],[1345.06,630],[28.58,751.5],[54.93,1479.85],[-636.53,400.5],[-1244.48,751.5],[-691.46,-252.65],[-1345.06,-630],[-28.58,-823.5],[-28.58,-1453.5]],"labels":[[818.39,205.5],[779.46,0],[1141.42,380.29],[415.73,0],[1363.99,449.5],[1204.12,-282.14],[1506.92,0],[363.73,573],[220.8,577.5],[1194.25,941.5],[868.41,815.62],[181.87,678],[506.66,682.5],[-503.78,1249.5],[-217.37,810.46],[-854.77,928.5],[-363.73,573],[-739.66,695.63],[-681.26,917.48],[-1363.99,369.5],[-597.6,105],[-1158.12,-152.68],[-960.88,308.21],[-1010.61,-274.89],[-1506.92,0],[-484.5,-1055.25],[-739.66,-695.62],[-402.66,-472.5],[-446.46,-931.87],[-363.73,-687],[-960.07,-1074.89],[1007.84,-735.12],[1317.79,-815.02],[488.76,-1473.81],[511.96,-856.27],[311.27,-816.28],[309.12,-1282.13],[591.91,-502.03],[314.05,-1127.24],[521.2,-1270.31],[186.71,-525.36],[334.48,-597.55]]}][index]
 // Prioritize groups that touch, then nearby paths and labels.
@@ -615,6 +994,7 @@ function assignInks(){
 }
 function layout(){
  if(ink.length)return
+ if(custom){assignInks();return}
  if(bee){
   // Each sector has a common apothem. Straight rows stay parallel to its outer side.
   levels.forEach((m,k)=>{
@@ -632,6 +1012,7 @@ function layout(){
   schedule.forEach((_,i)=>coords[i]=rotate(local[i],P[i][1]).map(v=>v*scale))
  }
  pinSlots.forEach((pos,j)=>coords[schedule.length+j]=placement.pins[pos])
+ extraPins.forEach(([, ,p],j)=>coords[schedule.length+pinSlots.length+j]=p)
  groupInfo.push(...placement.labels)
  assignInks()
 }
@@ -639,23 +1020,32 @@ function setCam(x,y,w,h){
 cam=[x,y,w,h]
 $('board').setAttribute('viewBox',[x-w/2,y-h/2,w,h].join(' '))
 }
-function work(k=phase-1){
-view='work';layout()
-const arm=paths[k].map(i=>coords[i])
-const xs=arm.map(p=>p[0]),ys=arm.map(p=>p[1])
-setCam((Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2,1960,1250);draw()
+function frameBoard(active){
+ layout()
+ const ids=new Set()
+ for(let i=0;i<starts.length;i++)if(active?starts[i]===phase:visible(i))ids.add(i)
+ if(active){
+  // Include completed neighbors that still exclude a color on this part.
+  for(const [i,j] of edges){
+   if(starts[i]===phase&&visible(j))ids.add(j)
+   if(starts[j]===phase&&visible(i))ids.add(i)
+  }
+ }
+ const points=Array.from(ids,i=>coords[i])
+ if(!custom)points.push([0,0])
+ groupInfo.forEach((p,k)=>{if(G[k].every(i=>active?starts[i]===phase:visible(i)))points.push(p)})
+ const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+ const l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys)
+ if(phase===6&&!piece){
+  const radius=Math.max(1335,-l,r,-u,b)+68
+  setCam(0,0,radius*2,radius*2)
+ }else setCam((l+r)/2,(b+u)/2,r-l+145,b-u+145)
+ view=active?'work':'all'
+ $('overview').textContent=custom&&!active&&!done&&!playing?'현재 단계':'전체 보기'
+ draw()
 }
-function overview(){
-view='all';layout()
-let points=local.map((_,i)=>coords[i]).filter((_,i)=>visible(i)).concat([[0,0]],groupInfo.filter((_,i)=>G[i].every(visible)))
-let xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
-let l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys)
-if(phase===6&&!piece){
-const radius=Math.max(1335,-l,r,-u,b)+68
-setCam(0,0,radius*2,radius*2)
-}else setCam((l+r)/2,(b+u)/2,r-l+145,b-u+145)
-draw()
-}
+function work(){frameBoard(!!custom&&!done)}
+function overview(){frameBoard(false)}
 function zoom(f,px=.5,py=.5){
 let [x,y,w,h]=cam
 f=Math.max(370/w,Math.min(6600/w,f))
@@ -674,7 +1064,7 @@ function groupPossible(g,k){
  function can(n,z){
  if(n===5)return new Set(z).size===types[k]&&g.every((j,p)=>g.every((i,q)=>p===q||!nodeLinks.has(edgekey(j,i))||z[p]!==z[q]))
  let i=g[n]
- return (v[i].length?v[i]:allowed(i)).some(c=>c!==z.at(-1)&&can(n+1,[...z,c]))
+ return (v[i].length?v[i]:allowed(i)).some(c=>!z.some((b,j)=>b===c&&nodeLinks.has(edgekey(i,g[j])))&&can(n+1,[...z,c]))
  }
  return can(0,[])
 }
@@ -713,7 +1103,7 @@ function hoverAt(e){
  if(link(i,j))errors++
  if(v[other].length===1)used.add(v[other][0])
  }
- title=(d[a]?'제외 색':given.has(a)?'고정 색':!v[a].length?'빈 원':v[a].length>1?'후보':'현재 색')+' '+swatches(v[a])
+ title=(d[a]?'제외 색':!v[a].length?'빈 원':v[a].length>1?'후보':'현재 색')+' '+swatches(v[a])
  detail='<div class="neighborRow">이웃　'+(used.size?swatches([...used]):'확정 색 없음')+'</div>'
  G.forEach((g,k)=>{
   if(!g.includes(a)||!g.every(visible))return
@@ -731,7 +1121,7 @@ function hoverAt(e){
  const g=G[k]
  light($('rule'+k),'traced')
  let errors=0
- for(let n=1;n<g.length;n++)if(link(g[n-1],g[n]))errors++
+ for(const [u,w] of branches(k))if(link(u,w))errors++
  title='그룹　'+pattern(k)
  detail=tally(g)
  if(errors)warning='연결 충돌 '+errors+'곳'
@@ -760,7 +1150,7 @@ assist.onchange=()=>{
  draw()
 }
 let b=$('board')
-$('overview').onclick=overview
+$('overview').onclick=()=>custom&&view==='all'&&!done?work():overview()
 $('tools').onclick=e=>{if(e.target.tagName==='BUTTON')$('tools').open=false}
 $('wrap').onpointerdown=()=>$('tools').open=false
 b.onpointerleave=clearHover;b.onpointercancel=clearHover
@@ -803,8 +1193,8 @@ function errorBadges(k,x,y){
  const g=G[k],c=ink[k],n=G.slice(0,k+1).filter(h=>starts[h[0]]===starts[g[0]]).length
  // Choose a free spot on the path away from labels and other nodes.
  let best=-Infinity,u,w
- for(let j=1;j<g.length;j++)for(let t of [.5,.38,.62]){
-  let a=g[j-1],b=g[j],px=X(a)*(1-t)+X(b)*t,py=Y(a)*(1-t)+Y(b)*t
+ for(const [a,b] of branches(k))for(let t of [.5,.38,.62]){
+  let px=X(a)*(1-t)+X(b)*t,py=Y(a)*(1-t)+Y(b)*t
   const clear=Math.min(...coords.map(([l,r],i)=>Math.hypot(px-l,py-r)-(d[i]?12:27)),...groupInfo.map(([l,r])=>Math.hypot(Math.max(0,Math.abs(px-l)-48),Math.max(0,Math.abs(py-r)-17))))
   if(clear>best){best=clear;u=px;w=py}
  }
@@ -812,41 +1202,106 @@ function errorBadges(k,x,y){
  return stamp(u,w)+stamp(x-37,y)
 }
 const badgeCache=new Map()
+let manuscript
+const pitchShift=(i,c)=>[0,-2,3,-4,1][(c-a[i]+5)%5]
+const glyphs=[
+ 'M-8 14V-14L9-5-8 4M-8-4L8 13',
+ 'M0 15V-15M-11-9L0 2 11-9',
+ 'M-9 13V-13L9 13V-13',
+ 'M0 15V-15M-10-4L0-15 10-4M-8 6L0-2 8 6',
+ 'M-9-12L9 12M9-12L-9 12M0-14V14',
+ 'M-8 14V-14L9-4-8 6M-8-5L7-14',
+ 'M0-15L10 0 0 15-10 0ZM0-8V8',
+ 'M-9-13V13L9-13V13M-9 0H9',
+ 'M7-14L-8 0H8L-7 14',
+ 'M-8 14V-14L8-7-8 0 8 7Z',
+ 'M0-14V14M-10 6L0-4 10 6M-9-11L0-3 9-11',
+ 'M-10 12L9-7 0-15-9-7 10 12'
+]
+let stamps=[],stampIndex=0
+function prepareRunes(){
+ stamps=[];stampIndex=0
+ const later=(id,ids,cls)=>{
+  const el=$(id)
+  if(!el)return
+  let beat=-1
+  for(const i of ids)if(starts[i]===phase&&(!done||playing&&!previewing))beat=Math.max(beat,P[i][0])
+  if(beat<0)el.classList.add(cls)
+  else if(playing&&!previewing)stamps.push({beat,el,cls})
+ }
+ for(let k=0;k<phase;k++){
+  later('lead'+k,[paths[k][0]],'silver')
+  for(const i of paths[k])later('n'+i,[i],'engraved')
+ }
+ for(const [i,j] of edges)if(visible(i)&&visible(j)){
+  if(d[j])later('e'+i+'-'+j,[i],'retired')
+  else later('e'+i+'-'+j,[i,j],'silver')
+ }
+ for(const [id,ns] of pinTargets)if(visible(id))later('n'+id,ns,'retired')
+ G.forEach((g,k)=>{if(g.every(visible))later('rule'+k,g,'retired')})
+ stamps.sort((a,b)=>a.beat-b.beat)
+}
+function stampThrough(t){
+ while(stampIndex<stamps.length&&stamps[stampIndex].beat<=t){
+  const {el,cls}=stamps[stampIndex++]
+  el.classList.add(cls)
+ }
+}
+
+function rimPoint(i,j){
+ const [x,y]=coords[i],[u,w]=j==null?center:coords[j]
+ if(v[i].length)return [x,y]
+ const f=26/Math.max(26,Math.hypot(u-x,w-y))
+ return [x+(u-x)*f,y+(w-y)*f]
+}
 function draw(){
 const spent=spentClues()
 const groupFade=k=>spent.groups[k]&&k!==marked?' spent':''
 const pinFade=i=>spent.pins.has(i)?' spent':''
 clearHover()
 layout()
-const b=$('board'),near=new Set(edges.filter(([i,j])=>visible(i)&&visible(j)&&(i===sel||j===sel)).flat()),focus=!done
+const b=$('board'),near=new Set(edges.filter(([i,j])=>visible(i)&&visible(j)&&(i===sel||j===sel)).flat()),focus=!done&&!playing
 setCam(...cam)
 let s=''
 for(let k=0;k<phase;k++){
 const i=paths[k][0]
-s+='<line x1="0" y1="0" x2="'+X(i)+'" y2="'+Y(i)+'" stroke="#9fd8ef" stroke-width="3" opacity=".7"/>'
+const [ex,ey]=rimPoint(i)
+if(!custom)s+='<line id="lead'+k+'" x1="0" y1="0" x2="'+ex+'" y2="'+ey+'" stroke="#9fd8ef" stroke-width="3" opacity=".7"/>'
 }
-s+='<circle r="45" fill="#7ffff42a"/><circle r="26" fill="#b6f3ed"/><circle r="13" fill="white"/>'
+if(!custom)s+='<circle r="45" fill="#7ffff42a"/><circle r="26" fill="#b6f3ed"/><circle r="13" fill="white"/>'
 for(let [i,j] of edges)if(visible(i)&&visible(j)){
 if(d[j]){
+const [sx,sy]=rimPoint(i,j)
 const lit=focus&&i===sel
 // Stop at the outer rim of the pin's 12-unit backing circle.
 const dx=X(i)-X(j),dy=Y(i)-Y(j),cut=12/Math.max(12,Math.hypot(dx,dy))
-s+='<line class="silent'+pinFade(j)+'" id="e'+i+'-'+j+'" x1="'+X(i)+'" y1="'+Y(i)+'" x2="'+(X(j)+dx*cut)+'" y2="'+(Y(j)+dy*cut)+'" stroke="'+(lit?'#c4fcff':'#b0c9dc')+'" stroke-width="'+(lit?3:2)+'" stroke-dasharray="4 4"/>'
+s+='<line class="silent'+pinFade(j)+'" id="e'+i+'-'+j+'" x1="'+sx+'" y1="'+sy+'" x2="'+(X(j)+dx*cut)+'" y2="'+(Y(j)+dy*cut)+'" stroke="'+(lit?'#c4fcff':'#b0c9dc')+'" stroke-width="'+(lit?3:2)+'" stroke-dasharray="4 4"/>'
 continue}
-let k=group(i,j),lit=focus&&(i==sel||j==sel||k>=0&&(k===marked||G[k].includes(sel)));s+='<line id="e'+i+'-'+j+'" class="g'+k+groupFade(k)+'" style="--group-ink:'+(ink[k]||'#abb2bb')+'" x1="'+X(i)+'" y1="'+Y(i)+'" x2="'+X(j)+'" y2="'+Y(j)+'" stroke="'+(ink[k]||'#d8e3ef')+'" stroke-width="'+(lit?(k<0?6:10):(k<0?2.6:7))+'" opacity="'+(focus&&!lit?(k<0?.34:.92):1)+'"/>'}
+const [sx,sy]=rimPoint(i,j),[ex,ey]=rimPoint(j,i)
+let k=group(i,j),lit=focus&&(i==sel||j==sel||k>=0&&(k===marked||G[k].includes(sel)));s+='<line id="e'+i+'-'+j+'" class="g'+k+groupFade(k)+'" style="--group-ink:'+(ink[k]||'#abb2bb')+'" x1="'+sx+'" y1="'+sy+'" x2="'+ex+'" y2="'+ey+'" stroke="'+(ink[k]||(lit?'#64b7de':'#7696b4'))+'" stroke-width="'+(lit?(k<0?6:10):(k<0?2.6:7))+'" opacity="'+(!lit?(k<0?.57:.92):1)+'"/>'}
 
-for(let [i,j] of edges)if(visible(i)&&visible(j)&&group(i,j)>=0)s+='<line class="probe" data-hover="1:'+i+':'+j+'" x1="'+X(i)+'" y1="'+Y(i)+'" x2="'+X(j)+'" y2="'+Y(j)+'"/>'
+for(let [i,j] of edges)if(visible(i)&&visible(j)&&group(i,j)>=0&&starts[i]===phase&&!done)s+='<line class="probe" data-hover="1:'+i+':'+j+'" x1="'+X(i)+'" y1="'+Y(i)+'" x2="'+X(j)+'" y2="'+Y(j)+'"/>'
 G.forEach((g,k)=>{if(!g.every(visible))return;if(!badgeCache.has(k))badgeCache.set(k,errorBadges(k,...groupInfo[k]));let i=g[2],[x,y]=groupInfo[k],c=ink[k],on=marked==k||g.includes(sel);
 s+='<g class="tag'+groupFade(k)+'" data-hover="2:'+k+'" id="rule'+k+'" onclick="mark('+k+')"><line x1="'+x+'" y1="'+y+'" x2="'+((X(g[1])+X(g[2]))/2)+'" y2="'+((Y(g[1])+Y(g[2]))/2)+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="3 4"/><rect class="g'+k+'" x="'+(x-47)+'" y="'+(y-16)+'" width="94" height="32" rx="5" stroke-width="'+(on?4:1.5)+'" fill="#0c1826" stroke="'+c+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" fill="'+c+'">'+(types[k]==5?'1·1·1·1·1':'2·1·1·1')+'</text>'+badgeCache.get(k)+'</g>'})
 P.forEach((p,i)=>{if(!visible(i)||alias.has(i)&&alias.get(i)!==i)return;let marker=shared.get(i);let z=v[i],c=C[z[0]],one=z.length==1
 s+='<g class="'+(d[i]?'silent'+pinFade(i):'')+'" id="n'+i+'" data-hover="0:'+i+'" text-anchor="middle" font-weight="bold" transform="translate('+(marker?.x??X(i))+' '+(marker?.y??Y(i))+')" '+(editable(i)?'role="button" tabindex="0" aria-label="음표 '+(i+1)+'" onclick="pick('+i+')" onkeydown="if(event.key===&quot;Enter&quot;)pick('+i+')"':'')+'>'
-if(d[i])s+='<circle r="12" fill="#0c1a2b"/>';if(focus&&(near.has(i)||marked>=0&&G[marked].includes(i)||marker?.ids.some(j=>near.has(j)))&&sel!=i)s+='<circle r="'+(d[i]?13:30)+'" stroke="#c4fcff" stroke-width="2" fill="#a5efef30"/>';if(sel==i&&focus)s+='<circle r="33" stroke="white" stroke-width="2" stroke-dasharray="5 4" fill="none"/>'
-if(given.has(i))s+='<circle r="19" fill="'+c+'" stroke="#101e2f" stroke-width="4"/><circle r="20" stroke="#d8e8f4" stroke-width="1.5" fill="none"/>';else s+=d[i]?'<path class="node" d="M-11 0 -5 -10 5 -10 11 0 5 10 -5 10Z" fill="'+c+'" stroke="#0a1627" stroke-width="2"/>':'<circle class="node'+(!z.length?" unfilled":"")+'" r="26" stroke="'+(!z.length?"#79f2d1":"#849ab1")+'" stroke-width="'+(!z.length?3:2)+'" fill="'+(one?c:'#0d1a2e')+'"/>'
-if(!given.has(i)&&!d[i]&&!editable(i)&&!done)s+='<circle r="21" stroke="#162738" fill="none"/>'
+if(d[i])s+='<circle r="12" fill="#0c1a2b"/>';if(focus&&(near.has(i)||marked>=0&&G[marked].includes(i)||marker?.ids.some(j=>near.has(j)))&&sel!=i)s+='<circle r="'+(d[i]?13:30)+'" stroke="#c4fcff" stroke-width="2" fill="none"/>';if(sel==i&&focus)s+='<circle r="33" stroke="white" stroke-width="2" stroke-dasharray="5 4" fill="none"/>'
+s+=d[i]?'<path class="node" d="M-11 0 -5 -10 5 -10 11 0 5 10 -5 10Z" fill="'+c+'" stroke="#0a1627" stroke-width="2"/>':'<circle class="node'+(!z.length?" unfilled":"")+'" r="26" stroke="'+(!z.length?"#79f2d1":"#849ab1")+'" stroke-width="'+(!z.length?3:2)+'" fill="'+(one?c:'#0d1a2e')+'"/>'
+if(!d[i]&&one)s+='<circle class="seal" r="23"/><path class="rune" d="'+glyphs[(i*7+schedule[i].note)%glyphs.length]+'"/>'
 if(!z.length)s+='<path class="cross" d="M-10 0H10 M0 -10V10"/>'
 if(z.length>1)z.forEach((u,k)=>{let t=k*2*Math.PI/z.length+(z.length===2?Math.PI:-Math.PI/2);s+='<circle cx="'+14*Math.cos(t)+'" cy="'+14*Math.sin(t)+'" r="'+(z.length<4?8:6.8)+'" fill="'+C[u]+'"/>'})
 s+='</g>'})
-b.innerHTML=s+rays();controls()
+b.innerHTML=s+rays();prepareRunes()
+if(custom&&view==='work'&&!playing&&!done&&phase>1){
+ const relevant=new Set()
+ for(const [i,j] of edges){
+  if(starts[i]===phase)relevant.add(j)
+  if(starts[j]===phase)relevant.add(i)
+  if(starts[i]<phase&&starts[j]<phase)$('e'+i+'-'+j)?.classList.add('contextOnly')
+ }
+ for(const path of paths.slice(0,phase-1))for(const i of path)if(!relevant.has(i))$('n'+i)?.classList.add('contextOnly')
+}
+controls();manuscript?.draw(v,phase,sel,C)
 pending=pending.filter(i=>visible(i)&&v[i].length!==1)
 for(const i of pending)$('n'+i).classList.add('pending')
 reported=reported.filter(r=>r.type==='그룹'?!groupPossible(G[r.k],r.k):conflict(...r.ids))
@@ -862,33 +1317,49 @@ for(let k=0;k<phase;k++)layer+='<g id="flow'+k+'" pointer-events="none" visibili
 return layer
 }
 function flow(t,layers=phase){
+ stampThrough(t);manuscript?.tick(t)
 for(let k=0;k<layers;k++){
 const p=paths[k],g=$('flow'+k)
 if(!g?.children)continue
 const z=p.findIndex(i=>P[i][0]>t),tail=z<0?p.length:z
-let i=p[tail-1],j=p[tail]
-
-if(j===undefined||t< -1.7){g.setAttribute('visibility','hidden');continue}
-let [x,y]=i===undefined?center:coords[i],u=i===undefined?-1.7:P[i][0],f=(t-u)/(P[j][0]-u),r=Math.max(0,f-.40),dx=X(j)-x,dy=Y(j)-y
+const i=p[tail-1],j=p[tail],route=travel[k][tail]
+if(j===undefined||t< -1.7||(!route&&(custom||tail!==0))){
+ g.setAttribute('visibility','hidden');continue
+}
+const u=tail?P[i][0]:-1.7
+const progress=Math.max(0,Math.min(1,(t-u)/(P[j][0]-u)))
+// Each frame draws only on the current segment, including the short light trail.
+let [x,y]=center,target=j,f=progress
+if(route){
+ const position=progress*(route.length-1),segment=Math.min(route.length-2,Math.floor(position))
+ ;[x,y]=coords[route[segment]]
+ target=route[segment+1];f=position-segment
+}
+const r=Math.max(0,f-.40),dx=X(target)-x,dy=Y(target)-y
 g.setAttribute('visibility','visible')
 let [line,halo,spark]=g.children
 line.setAttribute('x1',x+dx*r);line.setAttribute('y1',y+dy*r);line.setAttribute('x2',x+dx*f);line.setAttribute('y2',y+dy*f)
 for(let o of [halo,spark]){o.setAttribute('cx',x+dx*f);o.setAttribute('cy',y+dy*f)}
 }}
 
-function controls(){ $('halt').hidden=!playing||done; $('refine').disabled=!editable(sel); $('fillAnswer').disabled=done;
+function controls(){ $('refine').disabled=!editable(sel); $('fillAnswer').disabled=done;
 busOrder.forEach((bus,k)=>{let m=$('m'+bus),hide=!instruments.slice(0,phase).includes(k);m.parentElement.hidden=hide;m.disabled=hide})
 
-$('steps').textContent=done?(piece?'완성':'완성　·　16마디'):phase+' / '+stages+'　·　'+names[instruments[phase-1]]+'　·　'+paths[phase-1].filter(i=>!given.has(i)).length+'개'
+$('steps').textContent=done?(piece?'완성':'완성　·　16마디'):phase+' / '+stages+'　·　'+names[instruments[phase-1]]+'　·　'+paths[phase-1].length+'개'
 $('keys').innerHTML=all.map(c=>'<button aria-keyshortcuts="'+L[c]+'" style="background:'+C[c]+';color:'+(assist.checked&&c===4?'white':'#081421')+'" class="'+(v[sel].includes(c)?'on':'')+'" onclick="toggle('+c+')" '+(!editable(sel)||!allowed(sel).includes(c)?'disabled':'')+'>'+L[c]+'</button>').join('')
 $('keys').innerHTML+='<button id="erase" title="비우기 (F)" aria-label="선택한 원 비우기" aria-keyshortcuts="F" '+(!editable(sel)||!v[sel].length?'disabled':'')+'><strong>F</strong>비우기</button>'
 $('erase').onclick=()=>change([])
-$('undo').disabled=!past.length||done;$('play').textContent=done?(playing?'■ 정지':'▶ 완성곡 듣기'):'검사'}
+$('undo').disabled=!past.length||done;
+ $('play').hidden=done||playing
+ $('play').textContent=playing&&!previewing?'연주 중…':'검사'
+ $('listen').title=playing&&!previewing?'연주 건너뛰기 (Esc)':''
+ $('listen').textContent=previewing?'■ 정지':playing?'건너뛰기':done?'▶ 완성곡 듣기':'▶ 재생'
+}
 function mark(k){marked=marked==k?-1:k;draw()}
 function pick(i){marked=-1;if(editable(i)){sel=i;draw()}}
 function change(z,i=sel,manual=true){
  if(!z.length&&!v[i].length)return
- if(!editable(i))return
+ if(playing||!editable(i))return
  if(manual)playLog.count("edits")
  const pos=pointer
  past.push([i,v[i],null,sel])
@@ -937,7 +1408,7 @@ $('fillAnswer').onclick=()=>{
  draw()
 }
 
-const inputCount=()=>paths[phase-1].filter(i=>!given.has(i)).length
+const inputCount=()=>paths[phase-1].length
 function resetPuzzle(whole){
  if(!confirm(whole?'이 곡을 첫 단계부터 다시 풀까요?':'현재 단계만 다시 풀까요? 이전 단계는 유지됩니다.'))return
  if(playing)stop()
@@ -949,17 +1420,16 @@ function resetPuzzle(whole){
  past=[];sel=first(phase);marked=-1;done=false
  $('passed').classList.remove('pop')
  $('credit').innerHTML='';$('msg').textContent='';$('bar').style.width='0%'
- if(whole){overview();playLog.enter(index,title,phase,inputCount(),true)}
- else {draw();playLog.attempt(phase,inputCount())}
+ if(whole){work();playLog.enter(index,title,phase,inputCount(),true)}
+ else {if(custom)work();else draw();playLog.attempt(phase,inputCount())}
 }
 $('resetStage').onclick=()=>resetPuzzle(false)
 $('restart').onclick=()=>resetPuzzle(true)
 function inspect(){
 let issues=[],missing=false,extra=false
-const earliest=ids=>Math.min(...ids.filter(editable).map(i=>P[i][0]))
-for(let [i,j] of edges)if(visible(i)&&visible(j)&&conflict(i,j))issues.push({ids:[i,j],at:earliest([i,j]),q:'#e'+i+'-'+j,type:'연결'})
+for(let [i,j] of edges)if(visible(i)&&visible(j)&&conflict(i,j))issues.push({ids:[i,j],q:'#e'+i+'-'+j,type:'연결'})
 G.forEach((g,k)=>{if(!g.every(visible))return
-if(!groupPossible(g,k))issues.push({at:earliest(g),q:'.g'+k,k,type:'그룹'})})
+if(!groupPossible(g,k))issues.push({q:'.g'+k,k,type:'그룹'})})
 P.forEach((_,i)=>{if(visible(i)&&!d[i]){if(!v[i].length)missing=true;else if(v[i].length>1)extra=true}})
 return {issues,missing,extra}}
 let concert
@@ -968,136 +1438,157 @@ document.body.classList.remove('concert')
 if(concert){concert.disconnect();concert=null}
 $('show').hidden=true
 }
-function scenery(){
- const canvas=$('night'),g=canvas.getContext('2d'),tau=2*Math.PI
- const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
- const palette=[
- ['#321e36','#ffbad8','#fff3de','#e683aa'],
- ['#112440','#75b4fb','#dbf4ff','#6e93df'],
- ['#321e1b','#fca543','#ffdc89','#e26337'],
- ['#102c42','#80dfff','#efffff','#6d9aff'],
- ['#0c1b31','#deeeff','#ffdc91','#a3cfee'],
- ['#221425','#ffdb60','#fff7b8','#ff8830']
+function scenery(index){
+ if(!done)return ()=>{}
+ $('passed').classList.remove('pop')
+ const canvas=$('night'),g=canvas.getContext('2d')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const [base,deep,accent,shine]=[
+  ['#30203a','#73395a','#ff93c4','#fff2de'],
+  ['#0a193b','#2d5180','#6bbafa','#d9fbff'],
+  ['#2a1922','#86422b','#fba23c','#ffe799'],
+  ['#071a34','#275680','#51ead6','#eafaff'],
+  ['#121a36','#273857','#e34d57','#ffdf8c'],
+  ['#2b1626','#713d28','#f7a22b','#fff097'],
+  ['#321b42','#be6247','#ffb656','#fff1b9'],
+  ['#0b2934','#20594e','#f47a94','#ffdcc0'],
+  ['#151539','#534388','#baa6ff','#fff5d4'],
+  ['#071923','#1e4947','#66c8a2','#ffb54c']
  ][index]
- const rand=Math.random, sin=Math.sin,cos=Math.cos
- const seeds=Array.from({length:[94,260,72,60,310,92][index]},()=>[rand(),rand(),.42+rand()*.58,rand()*tau])
- const line=(x,y,u,v)=>{g.moveTo(x,y);g.lineTo(u,v)}
- function glow(x,y,r,color,alpha){
- const grad=g.createRadialGradient(x,y,0,x,y,r)
- grad.addColorStop(0,color);grad.addColorStop(1,color+'00')
- g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r)
+ const tau=2*Math.PI,{sin,cos}=Math
+ const intensity=done?1:.38+.38*phase/stages
+ let seed=1747+index*11
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const dots=Array.from({length:180},()=>[rand(),rand(),.36+.64*rand(),rand()*tau])
+ function orb(x,y,r,c){
+  g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()
  }
- function leaf(fall,color){
- g.fillStyle=color;g.beginPath()
- if(fall){
- g.moveTo(0,9)
- for(let [x,y] of [[-8,3],[-5,2],[-10,-4],[-4,-3],[-4,-8],[-1,-6],[0,-13],[3,-6],[5,-8],[4,-2],[10,-4],[6,2],[8,3]])g.lineTo(x,y)
- }else{
- g.moveTo(0,9);g.bezierCurveTo(-13,0,-6,-13,-1,-7)
- g.lineTo(0,-5);g.bezierCurveTo(7,-13,11,-1,0,9)
+ function path(c,draw,weight=0){
+  g.beginPath();draw()
+  if(weight){g.lineWidth=weight;g.strokeStyle=c;g.stroke()}
+  else{g.fillStyle=c;g.fill()}
  }
- g.closePath();g.fill()
- g.strokeStyle=fall?'#713628':'#ffece9';g.lineWidth=.9;g.beginPath()
- line(0,fall?13:8,0,-5)
- if(fall){line(0,3,5,-1);line(0,3,-5,-1)}
- g.stroke()
+ function petal(color,r){
+  path(color,()=>{g.moveTo(0,0);g.bezierCurveTo(-r*.85,-r*.61,-r*.24,-r*1.5,0,-r);g.bezierCurveTo(r*.36,-r*1.4,r*.74,-r*.6,0,0)})
  }
- function crystal(r){
- g.beginPath()
- for(let k=0;k<6;k++){
- g.rotate(tau/6);line(0,0,0,r)
- for(let m of [-1,1]){
- line(0,.55*r,m*.25*r,.8*r);line(0,.31*r,m*.15*r,.46*r)
- }}
- g.stroke()
+ function spark(r){
+  path(shine,()=>{for(let j=0;j<8;j++){let a=j*tau/8,b=j%2?r*.22:r;g.lineTo(cos(a)*b,sin(a)*b)}})
  }
- // Keep each bolt's branches still as its light fades.
- function bolt(x,y,span,side,alpha){
- g.save();g.translate(x,y);g.scale(side,1)
- glow(0,0,120,palette[1],alpha*.42)
- g.globalAlpha=alpha;g.lineWidth=1.6;g.strokeStyle=palette[2]
- g.beginPath();g.moveTo(0,0)
- for(let i=1;i<=18;i++){
- let u=sin(i*41)*6+cos(i*5)*3,v=span*i/18
- g.lineTo(u,v)
- if(i%5===0){g.lineTo(u+9,v+4);g.lineTo(u+6,v+11);g.lineTo(u+15,v+20);g.moveTo(u,v)}
- }
- g.stroke();g.restore()
- }
- return (time,beat)=>{
- const w=canvas.clientWidth||1280,h=canvas.clientHeight||800
- const scale=Math.min(2,globalThis.devicePixelRatio||1)
- if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){
- canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
- }
- g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,w,h)
- const rect=$('wrap').getBoundingClientRect?.()??{left:24,right:w-300,top:24,bottom:h-24}
- const {left:L,right:R,top:T,bottom:B}=rect
- const t=reduced?4:Math.max(0,time),p=t/beat
- const fade=reduced?1:Math.max(0,Math.min(1,(time+.7)*1.6,(64*beat+3-time)/2))
- canvas.style.opacity=fade
- g.globalAlpha=1;g.fillStyle=palette[0];g.fillRect(0,0,w,h)
- const swell=.5-.5*cos(p*tau/8)
- glow(L,T,270,palette[3],.4+.16*swell);glow(R,B,260,palette[1],.32+.12*swell)
- if(bee){
- // A glowing trail follows the perimeter, never crossing the puzzle.
- const width=R-L+L,height=B-T+T,total=2*(width+height)
- for(let j=0;j<38;j++){
- let u=((p/16-j*.0028+2)%1)*total,x=L/2,y=T/2
- if(u<width)x+=u
- else if(u<width+height){x+=width;y+=u-width}
- else if(u<2*width+height){x+=2*width+height-u;y+=height}
- else y+=total-u
- x+=sin(u*.03)*5;y+=cos(u*.036)*5
- if(!j)glow(x,y,38,palette[1],.85)
- g.globalAlpha=1-j/38;g.fillStyle=j<4?palette[2]:palette[1]
- g.beginPath();g.arc(x,y,5-j*.11,0,tau);g.fill()
- }
- }
- if(index===1&&!reduced){
- for(let n of [0,12,24,32,44,56,60]){
- let age=(p-n)*beat
- if(age>=0&&age<.85)bolt(n%8?L*.5:R+L*.5,T,(B-T)*.72,n%8?1:-1,Math.exp(-age*4))
- }}
- if(index===4){
- for(let j=0;j<24;j++){
- const x=L+(R-L)*(j+.5)/24,y=T*(.42+.19*sin(j*1.7))
- glow(x,y,17,palette[2],.4+.3*sin(t*2+j))
- g.globalAlpha=.95;g.fillStyle=palette[2];g.beginPath();g.arc(x,y,2.3,0,tau);g.fill()
- }}
- seeds.forEach(([a,b,z,q],i)=>{
- const side=i%4
- let x,y
- if(side<2){
- x=(side?R+L*.5:L*.5)+sin(q+t*1.6)*L*.34
- y=(a*(h+40)+t*z*[49,395,72,0,40,47][index])%(h+40)-20
- }else{
- x=(a*(R+60)+t*z*[70,245,94,0,29,92][index])%(R+60)-30
- y=(side===2?T*.5:B+(h-B)*.5)+cos(q+t*1.7)*T*.35
- }
- g.save();g.translate(x,y);g.globalAlpha=.44+.5*z
- if(bee){
- g.rotate(t*.45+q);g.strokeStyle=palette[1+i%3];g.lineWidth=1.5
- g.beginPath()
- for(let j=0;j<6;j++)g.lineTo(9*z*cos(j*tau/6),9*z*sin(j*tau/6))
- g.closePath();g.stroke()
- }else if(index===1){
- g.strokeStyle=palette[i%3+1];g.lineWidth=z;g.beginPath();line(0,0,-6*z,24*z);g.stroke()
- }else if(index===3){
- const growth=Math.min(1,Math.max(0,(p-5*b)/6))*(.94+.06*cos(q+t))
- g.rotate(q);g.strokeStyle=palette[i%3+1];g.lineWidth=.7+z*.75;crystal(growth*z*Math.min(19,T*.72))
- }else if(index===4){
- g.fillStyle=palette[1];g.beginPath();g.arc(0,0,z*2.6,0,tau);g.fill()
- }else{
- g.rotate(q+t*(.65+b));g.scale(z*(.24+.76*Math.abs(cos(t+q))),z)
- leaf(index===2,palette[1+i%3])
- }
- g.restore()
- })
+ $('show').hidden=false;document.body.classList.add('concert')
+ const rect=$('wrap').getBoundingClientRect()
+ let last=-1
+ return (elapsed,beat)=>{
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  const scale=Math.min(2,devicePixelRatio||1)
+  if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){
+   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);last=-1
+  }
+  if(last>=0&&(reduced||elapsed-last<1/32))return
+  last=Math.max(0,elapsed)
+  const t=reduced?2:last,p=t/beat,pulse=.5+.5*cos(p*Math.PI),band=Math.max(7,rect.top)
+  canvas.style.opacity=reduced?1:Math.min(1,.24+t*2)
+  g.setTransform(scale,0,0,scale,0,0)
+  const sky=g.createLinearGradient(0,0,w,h)
+  sky.addColorStop(0,deep);sky.addColorStop(.39,base);sky.addColorStop(.8,deep);sky.addColorStop(1,base)
+  g.globalAlpha=1;g.fillStyle=sky;g.fillRect(0,0,w,h)
+  // Paint the exposed margins as one moving panorama, behind both UI panels.
+  const halo=(x,y,r,c)=>{
+   const gradient=g.createRadialGradient(x,y,0,x,y,r)
+   gradient.addColorStop(0,c+'95');gradient.addColorStop(1,c+'00')
+   g.fillStyle=gradient;g.fillRect(x-r,y-r,2*r,2*r)
+  }
+  g.globalAlpha=intensity*(.65+.24*pulse)
+  halo(w*(.5+.43*sin(t*.27)),0,w*.36,accent)
+  halo(w*(.5-.4*cos(t*.37)),h,w*.4,accent)
+  if(index===1){
+   const flash=Math.pow(Math.max(0,cos(p*Math.PI/4)),60)
+   if(!reduced&&flash>.01){
+    g.globalAlpha=flash*intensity*.78
+    path(shine,()=>{for(let i=0;i<=36;i++)g.lineTo(w*i/36,band*(.45+.34*sin(i*33+Math.round(p))))},2)
+   }
+  }
+  if(index===3||index===8){
+   for(let j=0;j<5;j++){
+    g.globalAlpha=.13*intensity
+    path(j%2?shine:accent,()=>{for(let x=0;x<=w+10;x+=8)g.lineTo(x,band*(.55+.43*sin(x*.012+t+j*.44)+.2*cos(x*.029-t)))},band*.33)
+   }
+  }
+  if(index===6||index===9){
+   for(let row=0;row<2;row++){
+    g.globalAlpha=.9
+    path(row?base:deep,()=>{
+     g.moveTo(0,h)
+     for(let x=0;x<=w+45;x+=22)g.lineTo(x,h-band*(.25+.24*row+.29*Math.abs(sin(x*.089+row))+.2*sin(x*.014)))
+     g.lineTo(w+45,h)
+    })
+   }
+  }
+  const margin=Math.max(5,Math.min(13,band*.43))
+  for(let j=0;j<dots.length*intensity;j++){
+   let [a,b,z,q]=dots[j],x,y
+   const speed=t*(.012+z*.023)
+   if(j%4<2){
+    x=((a+speed*(j%2?1:-1)+99)%1)*w
+    y=(j%2?h-band:0)+band*(.48+.34*sin(q+t*z))
+   }else{
+    y=((b+speed*(index===9?-1:1)+99)%1)*h
+    x=[band*.5,rect.right+band*.48,w-band*.5][j%3]+band*.28*sin(q+t*z)
+   }
+   g.save();g.translate(x,y);g.globalAlpha=.38+.58*z
+   const r=margin*z
+   if(index===0){g.rotate(q+t*z);petal(j%3?accent:shine,r)}
+   if(index===1){path(j%3?accent:shine,()=>{g.moveTo(0,0);g.lineTo(-r*.6,r*1.65)},1.25)}
+   if(index===2){
+    g.rotate(q+t*z)
+    path(j%3?accent:shine,()=>{for(let k=0;k<14;k++){const u=k*tau/14,d=k%2?.38*r:r;g.lineTo(sin(u)*d,cos(u)*d)}})
+   }
+   if(index===3){
+    g.rotate(q+t*.24)
+    for(let k=0;k<3;k++){g.rotate(tau/6);path(shine,()=>{g.moveTo(-r,0);g.lineTo(r,0)},1.2)}
+   }
+   if(index===4)orb(0,0,r*.24,shine)
+   if(index===5){
+    g.rotate(q+t*.18);path(accent,()=>{for(let k=0;k<7;k++)g.lineTo(r*cos(k*tau/6),r*sin(k*tau/6))},1.3)
+   }
+   if(index===6){g.rotate(.78);g.fillStyle=j%3?shine:accent;g.fillRect(-r*.3,-r*.3,r*.6,r*.6)}
+   if(index===7){
+    g.rotate(q+t*.16)
+    if(j%4===0){for(let k=0;k<5;k++){g.rotate(tau/5);petal(accent,r*.84)}orb(0,0,r*.23,shine)}
+    else petal(j%3?accent:shine,r*.65)
+   }
+   if(index===8)spark(r*(.52+.38*sin(q+t*1.5)))
+   if(index===9){
+    g.globalAlpha=.25+.55*Math.abs(sin(q+t*1.5));orb(0,0,r*.67,accent+'39');orb(0,0,r*.24,shine)
+   }
+   g.restore()
+  }
+  g.globalAlpha=intensity
+  if(index===4||index===7){
+   path(base,()=>{for(let i=0;i<=w+5;i+=5)g.lineTo(i,band*(.3+.17*cos(i*.033)))},1.6)
+   for(let i=0;i<w;i+=32){
+    const y=band*(.3+.17*cos(i*.033))
+    if(index===4){let c=[shine,'#ff8186','#6de0c5'][i/32%3];halo(i,y,16,c);orb(i,y,3.4,c)}
+    else{g.save();g.translate(i,y);g.rotate(i*.53);petal('#8ae2b5',margin);g.restore()}
+   }
+  }
+  if(index===5){
+   for(let i=0;i<26;i++){
+    const x=(w+110)*((p/12+1-i*.002)%1)-55,y=band*(.5+.25*sin(x*.042+t))
+    g.globalAlpha=(1-i/26)*intensity;orb(x,y,4.8-i*.14,shine)
+   }
+  }
+  if(index===6){
+   const x=w*.5,y=band*.84;halo(x,y,100,shine)
+   for(let i=0;i<=18;i++){let a=i*Math.PI/18;path(shine,()=>{g.moveTo(x,y);g.lineTo(x+cos(a)*105,y-sin(a)*70)},1)}
+   orb(x,y,margin*1.3,shine)
+  }
+  g.globalAlpha=1
  }
 }
+
 function finale(id){
-let paint=scenery(),master=ctx.createGain(),lim=ctx.createDynamicsCompressor()
+let paint=scenery(index),master=ctx.createGain(),lim=ctx.createDynamicsCompressor()
 concert=master;master.gain.value=.67;lim.threshold.value=-15;lim.knee.value=12;lim.ratio.value=5;lim.attack.value=.006;lim.release.value=.24;master.connect(lim);lim.connect(output())
 let wet=ctx.createConvolver(),ir=ctx.createBuffer(2,Math.floor(ctx.sampleRate*2.65),ctx.sampleRate)
 for(let k=0;k<2;k++){let data=ir.getChannelData(k);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length)**3}
@@ -1156,7 +1647,6 @@ o.connect(g);g.connect(p);p.connect(master);p.connect(wet);o.start(time);o.stop(
 }else{
 upper.forEach((t,j)=>sound(highNotes[j],t,(upper[j+1]??64)-t,true))
 lower.forEach((t,j)=>sound(lowNotes[j],t,(lower[j+1]??64)-t,false))}
-$('show').hidden=false;document.body.classList.add('concert')
 $('wrap').scrollLeft=0;$('wrap').scrollTop=0
 let previous=-1
 
@@ -1166,23 +1656,34 @@ animate()
 
 function mix(){if(buses)buses.forEach((b,k)=>b.gain.setTargetAtTime($('m'+k).checked?1:0,ctx.currentTime,.009))}
 for(let i=0;i<6;i++)$('m'+i).onchange=mix
-let previewTimeout
+function lockForPlayback(on){
+ $('game').classList.toggle('checking',on)
+ for(const el of document.querySelectorAll('#game > #wrap,#game > aside > :not(nav),#game nav > :not(#listen)'))el.inert=on
+}
+function finishPlayback(){
+ if(!playing)return
+ const advance=!previewing&&!done
+ stop()
+ if(advance)goNext()
+}
 function stop(){
- if(previewTimeout!=null){clearTimeout(previewTimeout);previewTimeout=null}
+ const restore=custom&&!done&&previewing
+ lockForPlayback(false)
+ manuscript?.stop()
  playLog.audio(false);run++;closeShow()
  if(buses)buses.forEach(b=>b.disconnect())
- buses=null;playing=false
+ buses=null;playing=false;previewing=false;stamps=[]
  $('bar').style.width='0%'
  for(let k=0;k<phase;k++)$('flow'+k)?.setAttribute('visibility','hidden')
  document.querySelectorAll('#board .hit').forEach(n=>n.classList.remove('hit'))
- controls()
+ if(restore)work();else draw()
 }
 function goNext(){
  playLog.finish('단계 완료')
  marked=-1;const prevPhase=phase++
  playLog.attempt(phase,inputCount())
  past=[];sel=first(phase)
- overview()
+ work()
  $('msg').textContent=''
  const toast=$('passed')
  toast.classList.remove('pop')
@@ -1199,43 +1700,122 @@ function finishCheck({issues,missing,extra}){
   const count=type=>issues.filter(r=>r.type===type).length
   $('msg').textContent=[count('그룹')?'그룹 충돌 '+count('그룹')+'곳':'',count('연결')?'연결 충돌 '+count('연결')+'곳':'',unfinished.length?'미완성 '+unfinished.length+'개':''].filter(Boolean).join('　·　')
   draw()
-  return Math.min(...issues.map(r=>r.at),...unfinished.map(i=>P[i][0]))
+  return false
  }
- if(phase<stages)goNext()
+ if(phase<stages){marked=-1;clearHover();$('msg').textContent='';overview()}
  else{
   playLog.finish('곡 완료');done=true;past=[];marked=-1
-  if(piece)$('credit').textContent=reveal;else $('credit').innerHTML='<a target="_blank" href="https://commons.wikimedia.org/wiki/File:Jingle_bells.gif">J. Pierpont · Jingle Bells · 공개 악보 ↗</a>'
+  if(piece)credit();else $('credit').innerHTML='<a target="_blank" href="https://commons.wikimedia.org/wiki/File:Jingle_bells.gif">J. Pierpont · Jingle Bells · 공개 악보 ↗</a>'
   $('msg').textContent='완성'
-  overview()
+  // Draw the final board only after playback has been armed.
  }
- return null
+ return true
 }
 $('rules').onclick=()=>$('manual').showModal()
-async function play(){
- if(playing)stop()
- const layers=phase,beat=piece?.speed??.325
- const snapshot=v.slice()
- let at=null
- if(!done){
-  playLog.count('checks')
-  at=finishCheck(inspect())
- }else overview()
- const preview=at!==null
- const duration=preview?Math.min(64,4/beat):64
- const playable=([,k],i)=>k<layers&&!d[i]&&snapshot[i].length===1
- let from=preview?Math.max(0,Math.min(64-duration,at-duration/2)):0
- if(preview){
-  const notes=P.filter(playable)
-  if(!notes.length)return
-  if(!notes.some(([t])=>t>=from&&t<from+duration)){
-   const nearest=notes.reduce((a,b)=>Math.abs(b[0]-at)<Math.abs(a[0]-at)?b:a)
-   from=Math.min(nearest[0],64-duration)
+function playClassic(id,layers,beat,snapshot){
+ const {tracks,kinds,beats}=custom
+ const final=done,paint=scenery(index)
+
+ const master=ctx.createGain(),lim=ctx.createDynamicsCompressor()
+ master.gain.value=final?.91:.77;lim.threshold.value=-14;lim.ratio.value=4
+ master.connect(lim);lim.connect(output());concert=master
+ const room=ctx.createConvolver(),ir=ctx.createBuffer(2,Math.floor(ctx.sampleRate*(final?1.8:.75)),ctx.sampleRate)
+ for(let c=0;c<2;c++){
+  const v=ir.getChannelData(c)
+  for(let i=0;i<v.length;i++)v[i]=(Math.random()*2-1)*(1-i/v.length)**3
+ }
+ room.buffer=ir
+ const wet=ctx.createGain();wet.gain.value=final?.29:.12;room.connect(wet);wet.connect(master)
+ buses=Array.from({length:6},(_,b)=>{
+  const g=ctx.createGain();g.gain.value=final||$('m'+b).checked?1:0;g.connect(master);g.connect(room);return g
+ })
+ const colors={
+  bass:[[1,.65,.37,.19,.12,.07],.026,.53,.14,.145],
+  viola:[[1,.53,.37,.17,.09,.07,.02],.058,.74,.19,.091],
+  horn:[[1,.78,.56,.3,.18,.045],.034,.75,.18,.134],
+  violin:[[1,.55,.46,.26,.21,.12,.14,.07],.023,.76,.10,.105],
+  flute:[[1,.23,.065,.03],.035,.79,.13,.112],
+  piano:[[1,.58,.27,.17,.085,.02],.004,.25,.23,.14],
+  harp:[[1,.45,.22,.1,.02],.006,.14,.28,.097],
+  pluck:[[1,.6,.28,.07],.004,.04,.09,.112],
+  drum:[[1,.14,.21,.095],.006,.025,.11,.18]
+ }
+ const waves={}
+ const speedup=index===9
+ const seconds=t=>beat*(speedup?t*(1.13-.13*t/beats):t)+.32*Math.max(0,(t-beats+3)/3)**2
+ const zero=ctx.currentTime+.085,total=seconds(beats),finish=total+(final?1.85:.65)
+ for(let k=0;k<layers;k++){
+  const kind=kinds[k],bus=buses[busOrder[k]],pan=ctx.createStereoPanner()
+  pan.pan.value=[-.08,.28,-.31,.18,0][k];pan.connect(bus)
+  const [partials,rise,hold,release,level]=colors[kind]
+  const wave=waves[kind]??=ctx.createPeriodicWave(new Float32Array(partials.length+1),Float32Array.from([0,...partials]))
+  for(const i of paths[k]){
+   if(snapshot[i].length!==1)continue
+   const t=P[i][0],at=zero+seconds(t),last=t+schedule[i].length>=beats-.03
+   const dur=seconds(t+schedule[i].length)-seconds(t)
+   const hz=440*2**((schedule[i].note+pitchShift(i,snapshot[i][0])-69)/12)
+   const accent=t%custom.meter===0?1.12:.94
+   function note(ratio,amp,cents=0){
+    const osc=ctx.createOscillator(),env=ctx.createGain()
+    osc.setPeriodicWave(wave);osc.frequency.value=hz*ratio;osc.detune.value=cents
+    if(kind==='drum')osc.frequency.setValueAtTime(hz*1.35,at).exponentialRampToValueAtTime(hz,at+.08)
+    const peak=level*amp*accent*(speedup?.66+.5*t/beats:1),end=at+dur+(last&&final?.82:release)
+    env.gain.setValueAtTime(0,at).linearRampToValueAtTime(peak,at+Math.min(rise,dur*.24))
+    env.gain.exponentialRampToValueAtTime(peak*hold,at+dur*.94).exponentialRampToValueAtTime(.00001,end)
+    osc.connect(env);env.connect(pan);osc.start(at);osc.stop(end+.01)
+   }
+   note(1,1)
+   if(final&&kind!=='drum'){
+    note(1,.32,-4)
+    if(k===tracks.length-1)note(index===6||index===9?2:.5,.43,3)
+    if(k===0)note(.5,.32)
+   }
   }
  }
- const end=from+duration
+ function frame(){
+  if(id!==run)return
+  const elapsed=ctx.currentTime-zero
+  if(elapsed>=finish){finishPlayback();return}
+  if(elapsed>=0){
+   let lo=0,hi=beats
+   for(let j=0;j<18;j++){const mid=(lo+hi)/2;if(seconds(mid)>elapsed)hi=mid;else lo=mid}
+   const t=Math.min(beats,hi)
+   $('bar').style.width=100*elapsed/finish+'%'
+   paint?.(elapsed,beat);flow(t,layers)
+   for(const path of paths.slice(0,layers))for(const i of path){
+    $('n'+i).classList.toggle('hit',elapsed<total&&snapshot[i].length===1&&t>=P[i][0]&&t<P[i][0]+schedule[i].length)
+   }
+  }
+  requestAnimationFrame(frame)
+ }
+ frame()
+}
+
+async function play(preview=false){
+ if(playing){
+  if(!previewing)return
+  stop()
+  if(preview)return
+ }
+ const layers=phase,beat=piece?.speed??.325
+ const snapshot=v.slice()
+ if(preview){
+  if(!paths.slice(0,layers).some(path=>path.some(i=>snapshot[i].length===1))){
+   $('msg').textContent='재생할 음표가 없습니다.'
+   return
+  }
+  playLog.count('plays')
+  overview()
+ }else if(!done){
+  playLog.count('checks')
+  if(!finishCheck(inspect()))return
+ }else overview()
+ const from=0,duration=64,end=64
+ const playable=([,k],i)=>k<layers&&!d[i]&&snapshot[i].length===1
  const audible=([t,k],i)=>playable(P[i],i)&&t<end&&t+schedule[i].length>from
  const id=++run
- playing=true;controls()
+ playing=true;previewing=preview;drag=null;clearHover();$('tools').open=false
+ lockForPlayback(true);playLog.audio(true);if(done&&!preview)overview();else draw()
  try{
  if(context?.state==='closed'){context=null;outputGain=null}
  ctx=context??=new AudioContext()
@@ -1251,17 +1831,16 @@ async function play(){
  if(!gainLevel()||(!done&&!instruments.slice(0,layers).some(k=>$('m'+busOrder[k]).checked))){
   $('msg').textContent+=!gainLevel()?'  음량이 0%입니다.':'  재생할 악기가 모두 꺼져 있습니다.'
  }
+ manuscript?.play(layers-1)
+ if(custom)return playClassic(id,layers,beat,snapshot)
  if(done)return finale(id)
- if(preview){
-  playLog.audio(true)
-  previewTimeout=window.setTimeout?.(()=>{if(id===run&&playing)stop()},duration*beat*1000+250)
- }
+ const paint=scenery(index)
  buses=Array.from({length:6},(_,k)=>{let b=ctx.createGain(),pan=ctx.createStereoPanner();pan.pan.value=[-.09,.08,.32,-.34,0,.13][k];b.gain.value=$('m'+k).checked?1:0;b.connect(pan);pan.connect(output());return b})
  const t0=ctx.currentTime+.06,limit=t0+duration*beat
  const boost=layers===1?2.1:layers===2?1.45:1
  P.forEach(([t,k],i)=>{
  if(!audible(P[i],i))return
- const detune=snapshot[i][0]===a[i]?1:.86
+ const detune=2**(pitchShift(i,snapshot[i][0])/12)
  let when=t0+Math.max(0,t-from)*beat,len=schedule[i].length*beat
  let f=440*2**((schedule[i].note-69)/12)*detune
  function voice(bus,mul,amp,attack,decay,type='sine',cents=0){
@@ -1301,9 +1880,10 @@ if(k===5){voice(0,1,.119,.006,len*1.45);voice(0,2,.042,.003,len*.96);voice(0,3,.
  function frame(){
   if(id!==run)return
   let elapsed=(ctx.currentTime-t0)/beat,t=from+elapsed
-  if(t>=end){stop();return}
+  if(t>=end){finishPlayback();return}
   $('bar').style.width=Math.max(0,100*elapsed/duration)+'%'
   if(elapsed>=0){
+   paint(elapsed*beat,beat)
    for(let k=0;k<layers;k++)for(const i of paths[k]){
     let start=Math.max(from,P[i][0])
     $('n'+i).classList.toggle('hit',audible(P[i],i)&&t>=start&&t<start+.68)
@@ -1318,24 +1898,24 @@ if(k===5){voice(0,1,.119,.006,len*1.45);voice(0,2,.042,.003,len*.96);voice(0,3,.
   stop();$('msg').textContent+='  소리를 재생하지 못했습니다. 브라우저의 소리 권한을 확인해 주세요.';console.error(e)
  }
 }
-$('play').onclick=()=>done&&playing?stop():play()
-
-$('halt').onclick=()=>{if(playing)stop()}
-document.onkeydown=e=>{if($('game').hidden)return;if(e.key==='Escape'&&playing&&!$('manual').open){e.preventDefault();stop();return}if($('manual').open||e.target?.tagName==='BUTTON'&&e.code==='Space')return;if(!$('show').hidden){if(e.key==='Escape'||e.code==='Space'){e.preventDefault();stop()}return}if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='KeyS'||e.key.toLowerCase()==='s'){e.preventDefault();if(!e.repeat)refineCandidates(keyboardNode());return}if(e.key==='Delete'||e.key==='Backspace'||e.code==='KeyF'||e.key.toLowerCase()==='f'){e.preventDefault();change([],keyboardNode());return}if(e.code=='Space'&&e.target.tagName!='INPUT'){e.preventDefault();if(!e.repeat)$('play').onclick()}else{let c=L.indexOf(/^Key[QWERT]$/.test(e.code)?e.code.slice(3):e.key.toUpperCase());if(c>0&&!e.repeat)toggle(c,keyboardNode())}}
+$('play').onclick=()=>play(done)
+$('listen').onclick=()=>playing?finishPlayback():play(true)
+document.onkeydown=e=>{if($('game').hidden||$('guide').open)return;if(playing&&e.key==='Escape'&&!$('manual').open){e.preventDefault();if(!e.repeat)finishPlayback();return}if(playing){if(e.code==='Space')e.preventDefault();return}if($('manual').open||e.target?.tagName==='BUTTON'&&e.code==='Space'||!$('show').hidden)return;if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='KeyS'||e.key.toLowerCase()==='s'){e.preventDefault();if(!e.repeat)refineCandidates(keyboardNode());return}if(e.key==='Delete'||e.key==='Backspace'||e.code==='KeyF'||e.key.toLowerCase()==='f'){e.preventDefault();change([],keyboardNode());return}if(e.code=='Space'&&e.target.tagName!='INPUT'){e.preventDefault();if(!e.repeat)$('play').onclick()}else{let c=L.indexOf(/^Key[QWERT]$/.test(e.code)?e.code.slice(3):e.key.toUpperCase());if(c>0&&!e.repeat)toggle(c,keyboardNode())}}
 
 Object.assign(window,{mark,pick,toggle})
 if(saves[index]){
  ;({phase,sel,v,past,done}=saves[index])
- if(done)$('credit').textContent=reveal
+ if(done)credit()
 }
 $('back').onclick=()=>{clearHover();
  if(playing)stop()
- playLog.leave()
+ manuscript?.close();playLog.leave()
  saves[index]={phase,sel,v,past,done,mix:busOrder.map(k=>$('m'+k).checked)}
  $('tools').open=false;$('game').hidden=true;$('library').hidden=false
  document.title='잔향 · 곡 선택';cards[index].focus({preventScroll:true})
 }
-wire();overview()
+if(typeof ResizeObserver!=='undefined')manuscript=makeScore({classic:!!custom,meter:custom?.meter??4,beats:custom?.beats??64,paths,P,d,schedule,names,instruments,pitchShift,fast:bee,carol:!piece})
+wire();work()
 playLog.enter(index,title,phase,inputCount())
 $('back').focus({preventScroll:true})
 }
